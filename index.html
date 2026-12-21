@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111111" />
+    <title>Aynzenix</title>
+    <link rel="stylesheet" href="./dist/output.css" />
+  </head>
+  <body class="min-h-screen bg-[#080a0b] font-sans text-white">
+    <header class="site-header text-white">
+      <div class="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <a href="./" class="flex shrink-0 items-center" aria-label="Aynzenix home">
+          <img src="./images/aynzenixLogo2-BY5WS16M.webp" alt="Aynzenix Technology Limited" width="56" height="56" class="h-14 w-14 object-contain" />
+        </a>
+
+        <nav aria-label="Main navigation" class="hidden items-center gap-7 lg:flex xl:gap-10">
+          <a class="nav-link nav-chevron" href="#turnkey">TURNKEY</a>
+          <a class="nav-link nav-chevron" href="#products">PRODUCTS</a>
+          <a class="nav-link nav-chevron" href="#platforms">PLATFORMS</a>
+          <a class="nav-link nav-chevron" href="#services">SERVICES</a>
+          <a class="nav-link nav-chevron" href="#company">COMPANY</a>
+          <a class="nav-link" href="#contact">CONTACT US</a>
+        </nav>
+
+        <div class="flex shrink-0 items-center gap-3">
+          <details class="nav-dropdown relative">
+            <summary class="icon-button flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full bg-[#1b1b1b] text-neutral-300 hover:bg-neutral-800" aria-label="Notifications">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Z"/><path d="M10 21h4"/></svg>
+            </summary>
+            <div class="dropdown-panel"><p class="font-semibold text-white">Notifications</p><p class="mt-2 text-neutral-400">You're all caught up.</p></div>
+          </details>
+          <details class="nav-dropdown relative">
+            <summary class="icon-button h-10 w-10 cursor-pointer list-none overflow-hidden rounded-full border-2 border-[#eee4da] bg-[#eee4da]" aria-label="Profile menu">
+              <svg viewBox="0 0 40 40" class="h-full w-full" role="img" aria-label="Profile avatar">
+                <rect width="40" height="40" fill="#e9e0d5"/><path d="M5 40c1-10 8-13 15-13s14 3 15 13" fill="#35484b"/><path d="M16 26h8v7c-3 3-5 3-8 0" fill="#d7956b"/><ellipse cx="20" cy="19" rx="10" ry="12" fill="#efb58b"/><path d="M10 18C7 7 15 3 21 4c9 0 12 7 9 16l-3-7c-6 2-10-1-12-3l-3 8" fill="#292724"/><path d="M12 24c3 8 13 11 17-2-4 2-5 5-9 4-3 1-5-1-8-2" fill="#634133"/><circle cx="16" cy="19" r="1" fill="#322a25"/><circle cx="24" cy="19" r="1" fill="#322a25"/><path d="M18 24h4" stroke="#fff0df" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </summary>
+            <div class="dropdown-panel"><p class="font-semibold text-white">Welcome to Aynzenix</p><p class="mt-2 text-neutral-400">Your space starts here.</p></div>
+          </details>
+          <button id="menu-toggle" class="icon-button flex h-10 w-10 items-center justify-center rounded-full bg-[#1b1b1b] lg:hidden" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-navigation" aria-label="Mobile navigation" class="hidden border-t border-white/10 px-4 py-3 lg:hidden">
+        <a class="mobile-link" href="#turnkey">TURNKEY</a>
+        <a class="mobile-link" href="#products">PRODUCTS</a>
+        <a class="mobile-link" href="#platforms">PLATFORMS</a>
+        <a class="mobile-link" href="#services">SERVICES</a>
+        <a class="mobile-link" href="#company">COMPANY</a>
+        <a class="mobile-link" href="#contact">CONTACT US</a>
+      </nav>
+    </header>
+    <main id="home">
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="hero-grain" aria-hidden="true"></div>
+        <div class="hero-shell">
+          <div class="hero-stage">
+            <div class="hero-copy">
+              <div class="hero-kicker">GLOBAL MARKETS. ONE CONNECTED WORLD.</div>
+              <h1 id="hero-heading">Trade smarter.<br /><span class="headline-gradient">Think global.</span></h1>
+              <p class="hero-description">Your gateway to a world of trading opportunities. Connect forex, digital assets, and global indices through one powerful trading ecosystem.</p>
+              <div class="hero-actions">
+                <a href="#features" class="hero-button hero-button-primary">Explore Our Platforms <span aria-hidden="true">↗</span></a>
+                <a href="#market-preview" class="hero-button hero-button-secondary"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 14 7 9l4 3 6-8M12 4h5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Explore the Markets</a>
+              </div>
+              <div class="market-preview" id="market-preview">
+                <div class="market-preview-heading"><span>A WORLD OF MARKETS</span><span class="demo-label">Illustrative prices</span></div>
+                <div class="market-selectors" role="group" aria-label="Illustrative market prices">
+                  <div class="market-selector is-featured"><span class="market-asset"><span class="asset-symbol forex-symbol">↗</span><span>EUR / USD<small>Forex</small></span></span><span class="market-quote">1.0842<small>+0.24% ↗</small></span></div>
+                  <div class="market-selector"><span class="market-asset"><span class="asset-symbol crypto-symbol">₿</span><span>BTC / USD<small>Digital assets</small></span></span><span class="market-quote">67,432<small>+1.82% ↗</small></span></div>
+                  <div class="market-selector"><span class="market-asset"><span class="asset-symbol index-symbol">▥</span><span>NAS 100<small>Indices</small></span></span><span class="market-quote">18,246<small class="negative">−0.32% ↘</small></span></div>
+                </div>
+              </div>
+              <div class="hero-assurance"><span></span>Technology that connects you to the bigger picture.</div>
+            </div>
+            <div class="globe-visual" role="group" aria-label="A rotating purple and cyan Earth connecting global financial hubs">
+              <div class="globe-fallback" aria-hidden="true"></div>
+              <canvas id="globe-canvas" aria-hidden="true"></canvas>
+            </div>
+          </div>
+          <div class="features-panel" id="features">
+            <p class="features-eyebrow">ONE ECOSYSTEM. <span>EVERY MARKET OPPORTUNITY.</span></p>
+            <div class="features-grid">
+              <article class="feature">
+                <div class="feature-icon"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 15v-3m4 3V8m4 7v-5"/></svg></div>
+                <h2>ADVANCED TRADING PLATFORMS</h2>
+                <p>A clear view of charts, instruments, and your trading workspace.</p>
+              </article>
+              <article class="feature">
+                <div class="feature-icon"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 6.5c4 2 10 2 14 0M5 17.5c4-2 10-2 14 0"/></svg></div>
+                <h2>CONNECTED GLOBAL MARKETS</h2>
+                <p>Explore forex, digital assets, and indices in one connected ecosystem.</p>
+              </article>
+              <article class="feature">
+                <div class="feature-icon"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="m14 3 2.3 6.7L23 12l-6.7 2.3L14 21l-2.3-6.7L5 12l6.7-2.3ZM5 2l1 3 3 1-3 1-1 3-1-3-3-1 3-1Z"/></svg></div>
+                <h2>SMARTER MARKET ANALYSIS</h2>
+                <p>Bring market movements into focus with intuitive tools and visual insights.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="recurring-section" id="recurring-investing" aria-labelledby="recurring-heading">
+        <div class="recurring-art" id="recurring-art" role="img" aria-label="Six rising black graphite pillars with floating dark frames">
+          <div class="recurring-fallback" aria-hidden="true">
+            <span style="--height: 20%; --order: 0"><i></i></span><span style="--height: 34%; --order: 1"><i></i></span><span style="--height: 48%; --order: 2"><i></i></span><span style="--height: 62%; --order: 3"><i></i></span><span style="--height: 77%; --order: 4"><i></i></span><span style="--height: 92%; --order: 5"><i></i></span>
+          </div>
+          <canvas id="recurring-canvas" aria-hidden="true"></canvas>
+        </div>
+        <div class="recurring-copy">
+          <h2 id="recurring-heading">SET IT, AND<br />FORGET IT</h2>
+          <p>Make recurring investing part of your routine. Set an amount and a schedule, spread your purchases over time, and manage your investment plan in one place.</p>
+        </div>
+      </section>
+
+      <section class="companion-section" id="ai-companion" aria-labelledby="companion-heading">
+        <div class="companion-grid">
+          <article class="companion-card companion-intro">
+            <svg class="companion-mark" width="37" height="37" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M9 14c0-7 8-10 15-7 6 3 6 11 1 14-3 2-6 1-8 5l-3 7" stroke="#b7a1f9" stroke-width="6" stroke-linecap="round"/><circle cx="8" cy="19" r="4" fill="#f3d9b9"/></svg>
+            <h3>Effortless<br />market<br />perspective.</h3>
+            <p>A little clarity.<br />A bigger picture.</p>
+          </article>
+          <div class="companion-card companion-main">
+            <p class="companion-brand"><span aria-hidden="true">✦</span> AYNZENIX INTELLIGENCE</p>
+            <h2 id="companion-heading">Your AI Trading<br />Companion</h2>
+          </div>
+          <div class="companion-orb" aria-hidden="true">
+            <div class="companion-orb-glass"><span class="orb-ribbon orb-ribbon-one"></span><span class="orb-ribbon orb-ribbon-two"></span><span class="orb-ribbon orb-ribbon-three"></span><span class="orb-highlight"></span></div>
+          </div>
+          <div class="companion-card companion-mini" aria-hidden="true"><span class="companion-mini-orb"></span><span class="companion-mini-line"></span></div>
+          <article class="companion-card companion-context"><strong>AI</strong><p>MORE CONTEXT.<br />CLEARER PERSPECTIVE.</p><div class="context-brackets" aria-hidden="true"></div></article>
+          <article class="companion-card companion-perspective"><strong>360°</strong><p>A world of possibilities.</p><div class="companion-tokens" aria-label="Forex, digital assets, and equities"><span>FX</span><span>₿</span><span>EQ</span></div></article>
+          <div class="companion-card companion-cta"><a href="#ai-capabilities"><span aria-hidden="true">✦</span> Explore the tools <span aria-hidden="true">↗</span></a></div>
+          <article class="companion-card companion-feature companion-feature-one" id="ai-capabilities"><span class="companion-feature-icon icon-peach" aria-hidden="true">✦</span><h3>Clarity from complexity.</h3><p>Turn market questions into a clearer view of the bigger picture.</p></article>
+          <article class="companion-card companion-feature companion-feature-two"><span class="companion-feature-icon icon-violet" aria-hidden="true">↗</span><h3>Stay in perspective.</h3><p>Bring forex, digital assets, and equities into one connected market view.</p></article>
+          <article class="companion-card companion-connections">
+            <div><h3>Connected thinking.</h3><p>A world of insights,<br />brought together.</p></div>
+            <div class="companion-network" aria-hidden="true"><span class="network-track network-track-one"></span><span class="network-track network-track-two"></span><span class="network-pill">MARKET CONTEXT</span><span class="network-node node-one">✦</span><span class="network-node node-two">↗</span><span class="network-node node-three"></span></div>
+          </article>
+        </div>
+      </section>
+      <section class="broker-section" id="broker-platform" aria-labelledby="broker-heading">
+        <div class="broker-scroll-track">
+        <div class="broker-sticky-content">
+        <div class="broker-heading">
+          <h2 id="broker-heading">Designed for Brokers, Built for Traders</h2>
+          <p class="broker-intro-copy">Bring your trading experience together in one intuitive workspace. Explore flexible accounts, interactive charts, smart alerts, and mobile access—all designed around the way you trade.</p>
+        </div>
+        <div class="broker-layout">
+          <div class="broker-tabs" role="tablist" aria-label="Trading platform features" aria-orientation="vertical">
+            <button class="broker-tab" id="broker-tab-overview" type="button" role="tab" aria-selected="true" aria-controls="broker-preview-panel" tabindex="0" data-preview="platform-overview.svg" data-title="Aynzenix Platform" data-description="Deliver a premium trading experience."><span class="broker-tab-title"><span class="broker-tab-indicator" aria-hidden="true"></span>Aynzenix Platform</span><span class="broker-tab-description">Deliver a premium trading experience.</span></button>
+            <button class="broker-tab" id="broker-tab-design" type="button" role="tab" aria-selected="false" aria-controls="broker-preview-panel" tabindex="-1" data-preview="platform-design.svg" data-title="Intuitive Design" data-description="A clear workspace that puts your markets first."><span class="broker-tab-title"><span class="broker-tab-indicator" aria-hidden="true"></span>Intuitive Design</span><span class="broker-tab-description">A clear workspace that puts your markets first.</span></button>
+            <button class="broker-tab" id="broker-tab-accounts" type="button" role="tab" aria-selected="false" aria-controls="broker-preview-panel" tabindex="-1" data-preview="platform-accounts.svg" data-title="Flexible Accounts" data-description="Keep your trading accounts organized in one place."><span class="broker-tab-title"><span class="broker-tab-indicator" aria-hidden="true"></span>Flexible Accounts</span><span class="broker-tab-description">Keep your trading accounts organized in one place.</span></button>
+            <button class="broker-tab" id="broker-tab-chart" type="button" role="tab" aria-selected="false" aria-controls="broker-preview-panel" tabindex="-1" data-preview="platform-chart.svg" data-title="Chart Trading" data-description="Bring analysis and order planning into one view."><span class="broker-tab-title"><span class="broker-tab-indicator" aria-hidden="true"></span>Chart Trading</span><span class="broker-tab-description">Bring analysis and order planning into one view.</span></button>
+            <button class="broker-tab" id="broker-tab-alerts" type="button" role="tab" aria-selected="false" aria-controls="broker-preview-panel" tabindex="-1" data-preview="platform-alerts.svg" data-title="Smart Alerts" data-description="Keep the market moves that matter in focus."><span class="broker-tab-title"><span class="broker-tab-indicator" aria-hidden="true"></span>Smart Alerts</span><span class="broker-tab-description">Keep the market moves that matter in focus.</span></button>
+            <button class="broker-tab" id="broker-tab-mobile" type="button" role="tab" aria-selected="false" aria-controls="broker-preview-panel" tabindex="-1" data-preview="platform-mobile.svg" data-title="Mobile Access" data-description="Your trading workspace, wherever you go."><span class="broker-tab-title"><span class="broker-tab-indicator" aria-hidden="true"></span>Mobile Access</span><span class="broker-tab-description">Your trading workspace, wherever you go.</span></button>
+          </div>
+          <div class="broker-preview-panel" id="broker-preview-panel" role="tabpanel" aria-labelledby="broker-tab-overview" tabindex="0" aria-busy="false">
+            <div class="broker-preview-frame">
+              <img class="broker-preview-image is-active" id="broker-preview-a" src="./images/platform-overview.svg" alt="Aynzenix platform preview with a watchlist and candlestick chart. Illustrative demo workspace." width="1280" height="660" decoding="async" draggable="false" />
+              <img class="broker-preview-image" id="broker-preview-b" alt="" width="1280" height="660" decoding="async" draggable="false" aria-hidden="true" />
+            </div>
+            <p class="broker-preview-status sr-only" id="broker-preview-status" aria-live="polite" aria-atomic="true"></p>
+          </div>
+        </div>
+        </div>
+        </div>
+      </section>
+      <section class="project-section" id="contact" aria-label="Build your next trading experience">
+        <div class="project-grid">
+          <article class="project-main-card">
+            <p class="project-availability"><span aria-hidden="true"></span> Your next chapter starts here</p>
+            <h2>Built for <span>bold ideas.</span></h2>
+            <a class="project-start-button" href="#broker-platform">Explore the platform <span aria-hidden="true">↗</span></a>
+            <div class="project-photo"><img src="./images/project-team.jpg" alt="A team collaborating around a laptop in a shared workspace." width="1200" height="720" loading="lazy" decoding="async" draggable="false" /></div>
+          </article>
+          <div class="project-side-cards">
+            <article class="project-stat-card">
+              <p>One connected trading experience.<br />Six ways to explore what matters.</p>
+              <div class="project-stat-bottom">
+                <div class="project-detail"><div class="project-stars" aria-hidden="true"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><p>Every detail, considered.</p></div>
+                <div class="project-stat-number"><strong>06</strong><span>FEATURE VIEWS</span></div>
+              </div>
+            </article>
+            <article class="project-quote-card">
+              <div class="project-quote-art"><img src="./images/aynzenixLogo2-BY5WS16M.webp" alt="Aynzenix Technology Limited" width="1024" height="1024" loading="lazy" decoding="async" /></div>
+              <div class="project-quote-copy"><span class="project-quote-mark" aria-hidden="true">“</span><blockquote>Good trading technology should feel clear, connected, and effortless.</blockquote><p><strong>Aynzenix</strong><span aria-hidden="true">|</span> Our approach</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="global-markets-section" id="global-markets" aria-labelledby="global-markets-heading">
+        <div class="global-markets-grid">
+          <div class="global-markets-intro">
+            <div><p class="global-markets-eyebrow">GLOBAL MARKETS</p><h2 id="global-markets-heading">Trade a Wide Range<br />of Global Markets</h2></div>
+            <div class="global-markets-intro-details"><p>From forex and stocks to crypto and commodities, explore the markets that matter to you in one connected trading experience.</p><button class="global-markets-button" id="view-all-markets" type="button">View All Markets <span aria-hidden="true">→</span></button></div>
+          </div>
+          <article class="asset-market-card market-forex">
+            <span class="asset-market-icon" aria-hidden="true">$</span><h3>Forex</h3><p>Explore major, minor and exotic currency pairs.</p><p class="asset-market-coverage"><strong>120+</strong> Pairs</p>
+            <svg class="asset-market-chart" viewBox="0 0 160 64" fill="none" aria-hidden="true"><defs><linearGradient id="forex-chart-fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#54b964" stop-opacity=".17"/><stop offset="1" stop-color="#54b964" stop-opacity="0"/></linearGradient></defs><path d="M0 54 7 57 15 40 23 42 31 50 39 35 47 27 55 35 63 46 71 38 79 36 87 26 95 30 103 21 111 26 119 16 127 20 135 12 143 16 151 7 159 1V64H0Z" fill="url(#forex-chart-fill)"/><path class="asset-market-line" d="M0 54 7 57 15 40 23 42 31 50 39 35 47 27 55 35 63 46 71 38 79 36 87 26 95 30 103 21 111 26 119 16 127 20 135 12 143 16 151 7 159 1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </article>
+          <article class="asset-market-card market-stocks">
+            <span class="asset-market-icon" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="15" width="4" height="6" rx=".6"/><rect x="10" y="10" width="4" height="11" rx=".6"/><rect x="17" y="4" width="4" height="17" rx=".6"/></svg></span><h3>Stocks</h3><p>Discover global stocks and leading companies.</p><p class="asset-market-coverage"><strong>500+</strong> Stocks</p>
+            <svg class="asset-market-chart" viewBox="0 0 160 64" fill="none" aria-hidden="true"><defs><linearGradient id="stocks-chart-fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a283e6" stop-opacity=".17"/><stop offset="1" stop-color="#a283e6" stop-opacity="0"/></linearGradient></defs><path d="M0 57 7 60 15 49 23 53 31 43 39 47 47 28 55 36 63 21 71 29 79 46 87 41 95 32 103 38 111 27 119 31 127 20 135 24 143 12 151 15 159 2V64H0Z" fill="url(#stocks-chart-fill)"/><path class="asset-market-line" d="M0 57 7 60 15 49 23 53 31 43 39 47 47 28 55 36 63 21 71 29 79 46 87 41 95 32 103 38 111 27 119 31 127 20 135 24 143 12 151 15 159 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </article>
+          <article class="asset-market-card market-crypto">
+            <span class="asset-market-icon" aria-hidden="true">₿</span><h3>Crypto</h3><p>Explore the world of digital assets and cryptocurrencies.</p><p class="asset-market-coverage"><strong>100+</strong> Coins</p>
+            <svg class="asset-market-chart" viewBox="0 0 160 64" fill="none" aria-hidden="true"><defs><linearGradient id="crypto-chart-fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e59938" stop-opacity=".17"/><stop offset="1" stop-color="#e59938" stop-opacity="0"/></linearGradient></defs><path d="M0 55 8 58 16 43 24 46 32 39 40 48 48 30 56 25 64 34 72 19 80 24 88 41 96 33 104 35 112 22 120 29 128 18 136 25 144 19 152 10 159 0V64H0Z" fill="url(#crypto-chart-fill)"/><path class="asset-market-line" d="M0 55 8 58 16 43 24 46 32 39 40 48 48 30 56 25 64 34 72 19 80 24 88 41 96 33 104 35 112 22 120 29 128 18 136 25 144 19 152 10 159 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </article>
+          <article class="asset-market-card market-commodities">
+            <span class="asset-market-icon" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor"><path d="m8 4 8 0 2 6H6l2-6ZM4 12h7l1 7H2l2-7Zm9 0h7l2 7H12l1-7Z"/></svg></span><h3>Commodities</h3><p>Discover gold, silver, oil and other global commodities.</p><p class="asset-market-coverage"><strong>25+</strong> Commodities</p>
+            <svg class="asset-market-chart" viewBox="0 0 160 64" fill="none" aria-hidden="true"><defs><linearGradient id="commodities-chart-fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d9ad3f" stop-opacity=".17"/><stop offset="1" stop-color="#d9ad3f" stop-opacity="0"/></linearGradient></defs><path d="M0 57 8 59 16 44 24 48 32 35 40 39 48 24 56 34 64 43 72 28 80 36 88 24 96 29 104 19 112 25 120 41 128 33 136 22 144 28 152 13 159 4V64H0Z" fill="url(#commodities-chart-fill)"/><path class="asset-market-line" d="M0 57 8 59 16 44 24 48 32 35 40 39 48 24 56 34 64 43 72 28 80 36 88 24 96 29 104 19 112 25 120 41 128 33 136 22 144 28 152 13 159 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </article>
+          <article class="asset-market-card market-indices">
+            <span class="asset-market-icon" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M4 16l5-5 4 3 7-9"/></svg></span><h3>Indices</h3><p>Follow the performance of global market indices.</p><p class="asset-market-coverage"><strong>15+</strong> Indices</p>
+            <svg class="asset-market-chart" viewBox="0 0 160 64" fill="none" aria-hidden="true"><defs><linearGradient id="indices-chart-fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5e9edf" stop-opacity=".17"/><stop offset="1" stop-color="#5e9edf" stop-opacity="0"/></linearGradient></defs><path d="M0 59 8 62 16 47 24 49 32 39 40 44 48 27 56 35 64 24 72 29 80 43 88 32 96 36 104 26 112 29 120 17 128 21 136 11 144 16 152 4 159 0V64H0Z" fill="url(#indices-chart-fill)"/><path class="asset-market-line" d="M0 59 8 62 16 47 24 49 32 39 40 44 48 27 56 35 64 24 72 29 80 43 88 32 96 36 104 26 112 29 120 17 128 21 136 11 144 16 152 4 159 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </article>
+        </div>
+        <p class="global-markets-demo">Sample coverage · Chart visuals are illustrative.</p>
+        <dialog class="market-directory" id="market-directory" aria-labelledby="market-directory-heading">
+          <button class="market-directory-close" id="market-directory-close" type="button" aria-label="Close market directory">×</button>
+          <p class="global-markets-eyebrow">GLOBAL MARKETS</p><h2 id="market-directory-heading">Find your market.</h2><p class="market-directory-intro">Explore a sample selection across five asset classes.</p>
+          <div class="market-directory-grid">
+            <div class="market-forex"><h3>Forex</h3><ul><li>EUR / USD</li><li>GBP / USD</li><li>USD / JPY</li><li>AUD / USD</li></ul></div>
+            <div class="market-stocks"><h3>Stocks</h3><ul><li>Apple</li><li>Microsoft</li><li>NVIDIA</li><li>Amazon</li></ul></div>
+            <div class="market-crypto"><h3>Crypto</h3><ul><li>Bitcoin</li><li>Ethereum</li><li>Solana</li><li>Litecoin</li></ul></div>
+            <div class="market-commodities"><h3>Commodities</h3><ul><li>Gold</li><li>Silver</li><li>Crude oil</li><li>Natural gas</li></ul></div>
+            <div class="market-indices"><h3>Indices</h3><ul><li>S&amp;P 500</li><li>Nasdaq 100</li><li>Dow Jones</li><li>FTSE 100</li></ul></div>
+          </div>
+        </dialog>
+      </section>
+      <section class="platform-gallery-section" id="platform-gallery" aria-labelledby="platform-gallery-heading" aria-roledescription="carousel">
+        <h2 class="platform-gallery-heading" id="platform-gallery-heading">Your Markets.<br class="gallery-heading-break" /> <span>One Powerful Workspace.</span></h2>
+        <div class="platform-gallery-stage" id="platform-gallery-stage">
+          <div class="gallery-ambient" aria-hidden="true"></div>
+          <img class="gallery-back-image gallery-back-previous" id="gallery-back-previous" src="./images/showcase-mobile.svg" alt="" aria-hidden="true" width="1280" height="660" loading="lazy" decoding="async" draggable="false" />
+          <img class="gallery-back-image gallery-back-next" id="gallery-back-next" src="./images/showcase-design.svg" alt="" aria-hidden="true" width="1280" height="660" loading="lazy" decoding="async" draggable="false" />
+          <div class="gallery-front-frame">
+            <img class="gallery-front-image is-active" id="gallery-front-a" src="./images/showcase-overview.svg" alt="Aynzenix trading platform overview in a light interface. Illustrative demo workspace." width="1280" height="660" loading="lazy" decoding="async" draggable="false" />
+            <img class="gallery-front-image" id="gallery-front-b" alt="" aria-hidden="true" width="1280" height="660" decoding="async" draggable="false" />
+          </div>
+          <button class="gallery-arrow gallery-arrow-previous" id="gallery-previous" type="button" aria-label="Previous image"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>
+          <button class="gallery-arrow gallery-arrow-next" id="gallery-next" type="button" aria-label="Next image"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button>
+        </div>
+        <p class="sr-only" id="gallery-announcement" aria-live="polite" aria-atomic="true"></p>
+      </section>
+      <section class="academy-section" id="academy" aria-labelledby="academy-heading">
+        <div class="academy-panel">
+          <div class="academy-badge"><span><img src="./images/aynzenixLogo2-BY5WS16M.webp" alt="Aynzenix Technology Limited" width="89" height="89" /></span></div>
+          <div class="academy-grid">
+            <div class="academy-photo"><img src="./images/learning-workspace.jpg" alt="Learners working together on a laptop in a bright workspace." width="1000" height="650" loading="lazy" decoding="async" /></div>
+            <div class="academy-intro"><p class="academy-eyebrow"><span aria-hidden="true">✦</span> AYNZENIX ACADEMY</p><h2 id="academy-heading">Your next step<br />in digital finance.</h2><p>Build your understanding of trading, digital assets, and global markets. Start with the essentials and explore new ideas at your own pace.</p><a href="#academy-topics">Explore what you'll learn <span aria-hidden="true">↗</span></a></div>
+            <article class="academy-dark-card"><div><p class="academy-card-eyebrow">KNOWLEDGE THAT MATTERS</p><h3>Relevant. Practical.<br />Easy to follow.</h3></div><div><h4>Put learning into perspective.</h4><p>Connect the basics with real market concepts—from reading a chart to understanding risk.</p></div></article>
+            <article class="academy-lime-card" id="academy-topics"><p class="academy-card-eyebrow">A CLEARER PLACE TO START</p><h3>Start curious.<br />Build confidence.</h3><div class="academy-topics" aria-label="Learning topics"><span class="academy-topic topic-one">Market basics</span><span class="academy-topic topic-two">Digital assets</span><span class="academy-topic topic-three">Reading charts</span><span class="academy-topic topic-four">Risk &amp; mindset</span><span class="academy-topic topic-five">Trading tools</span><span class="academy-topic topic-six">Your next chapter</span></div></article>
+          </div>
+        </div>
+      </section>
+      <section class="course-section" id="financial-future" aria-labelledby="course-heading">
+        <div class="course-intro">
+          <p class="course-eyebrow">PERSPECTIVE. PURPOSE. POSSIBILITY.</p>
+          <h2 id="course-heading">Charting a Course<br />Towards Financial <span>Confidence.</span></h2>
+          <p class="course-description">Bring your goals into focus with a connected view of the markets.<br class="course-desktop-break" /> Explore the tools, build your knowledge, and take your next step.</p>
+          <div class="course-actions"><a class="course-primary" href="#broker-platform">Get Started <span aria-hidden="true">↗</span></a><a class="course-secondary" href="#contact">Contact Us <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <div class="course-collage">
+          <div class="course-left-column">
+            <article class="course-quote-card"><span class="course-quote-mark" aria-hidden="true">“</span><h3>A clearer view.<br />A more considered approach.</h3><p>We bring trading tools, market perspectives, and learning together—so every next step starts with a bigger picture.</p><div class="course-brand-signature"><img src="./images/aynzenixLogo2-BY5WS16M.webp" alt="" width="48" height="48" loading="lazy"/><div>Aynzenix<span>Built around your next move.</span></div></div></article>
+            <article class="course-portfolio-card" aria-label="Illustrative portfolio overview"><div class="course-card-label"><h3>Portfolio overview</h3><span>DEMO</span></div><div class="course-demo-balance"><span>Sample balance</span><strong>$34,852</strong><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></div><p class="course-list-title">A CONNECTED VIEW</p><ul class="course-asset-list"><li><span class="course-asset-dot asset-dot-violet"></span><span>Global stocks</span><span>40%</span></li><li><span class="course-asset-dot asset-dot-blue"></span><span>Forex</span><span>25%</span></li><li><span class="course-asset-dot asset-dot-gold"></span><span>Commodities</span><span>20%</span></li><li><span class="course-asset-dot asset-dot-green"></span><span>Digital assets</span><span>15%</span></li></ul></article>
+          </div>
+          <figure class="course-team-photo"><img src="./images/project-team.jpg" alt="A team sharing ideas and reviewing work together around a laptop." width="1200" height="720" loading="lazy" decoding="async"/><figcaption><span class="course-photo-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 18 18 6M6 6h12v12"/></svg></span><span>Better perspectives.<br /><strong>Built together.</strong></span></figcaption></figure>
+          <div class="course-right-column">
+            <article class="course-balance-card" aria-label="Illustrative market performance chart"><div class="course-card-label"><h3>Market pulse</h3><span>DEMO</span></div><p class="course-market-status"><span></span> ILLUSTRATIVE OVERVIEW</p><div class="course-market-row"><strong>+3.50%</strong><span>Sample movement</span><svg width="56" height="23" viewBox="0 0 56 23" fill="none" aria-hidden="true"><path d="M1 16C7 18 8 4 14 6s6 15 12 11S31 2 37 5s7 12 18-4" stroke="#73ad97" stroke-width="1.5"/></svg></div><div class="course-market-row"><strong>$62,462</strong><span>Sample value</span><svg width="56" height="23" viewBox="0 0 56 23" fill="none" aria-hidden="true"><path d="M1 17 8 15 13 19 20 6 27 13 34 8 40 13 47 4 55 7" stroke="#b9ad5d" stroke-width="1.5"/></svg></div><svg class="course-pulse-chart" viewBox="0 0 250 96" fill="none" aria-hidden="true"><defs><linearGradient id="course-pulse-fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d2de55" stop-opacity=".25"/><stop offset="1" stop-color="#d2de55" stop-opacity="0"/></linearGradient></defs><path d="M0 77 14 70 24 75 38 57 49 65 60 20 70 64 81 50 92 61 104 36 114 43 126 13 136 48 148 43 162 53 174 36 186 42 198 26 211 34 224 14 237 21 250 4V96H0Z" fill="url(#course-pulse-fill)"/><path d="M0 77 14 70 24 75 38 57 49 65 60 20 70 64 81 50 92 61 104 36 114 43 126 13 136 48 148 43 162 53 174 36 186 42 198 26 211 34 224 14 237 21 250 4" stroke="#bac63b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></article>
+            <article class="course-lime-card"><svg class="course-lime-mark" width="57" height="70" viewBox="0 0 57 70" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="12" height="30" rx="6"/><rect x="0" y="34" width="12" height="31" rx="6"/><rect x="22" y="17" width="12" height="30" rx="6"/><rect x="43" y="0" width="12" height="30" rx="6"/><rect x="43" y="34" width="12" height="31" rx="6"/></svg><div><strong>One<br />connected world.</strong><h3>Your markets. Your perspective.</h3><p>Tools, insights, and learning.<br />Brought together by Aynzenix.</p></div></article>
+          </div>
+        </div>
+        <p class="course-demo-note">Portfolio figures and charts are illustrative demo data.</p>
+      </section>
+      <section class="case-section" id="connected-experience" aria-labelledby="case-heading">
+        <div class="case-layout">
+          <div class="case-copy">
+            <p class="case-introduction">INTRODUCTION TO</p>
+            <h2 id="case-heading">A More Connected<br />Trading Experience</h2>
+            <dl class="case-details"><div><dt>COMPANY NAME</dt><dd>AYNZENIX</dd></div><div><dt>INDUSTRY</dt><dd>Trading Technology<br />and Digital Finance</dd></div></dl>
+            <div class="case-overview"><h3>OVERVIEW</h3><p>Bring markets, tools, and insights together in one clear workspace. Aynzenix connects the pieces of your trading experience, with room to explore what matters to you.</p><p>From forex and digital assets to interactive charts and learning, discover a more considered approach to your next market move.</p></div>
+          </div>
+          <div class="case-visual">
+            <img class="case-photo" src="./images/financial-workspace.jpg" alt="A bright modern workspace with large windows and a collaborative meeting area." width="1200" height="1500" loading="lazy" decoding="async" />
+            <article class="case-highlight case-highlight-lime"><strong>05</strong><p>asset classes.<br />A broader market<br />perspective.</p><span>GLOBAL MARKETS</span></article>
+            <article class="case-highlight case-highlight-orange"><strong>06</strong><p>feature views.<br />One connected<br />workspace.</p><span>BUILT TO CONNECT</span></article>
+          </div>
+        </div>
+      </section>
+      <section class="editorial-section" id="perspectives" aria-labelledby="editorial-heading">
+        <div class="editorial-header"><p>INDIVIDUAL PERSPECTIVES. SHARED POSSIBILITIES.</p><h2 id="editorial-heading">A world of <span>bold perspectives.</span></h2></div>
+        <div class="editorial-collage">
+          <div class="editorial-column editorial-column-one"><figure class="editorial-image editorial-orange editorial-notch-right"><img src="./images/style-orange.jpg" alt="Creative streetwear portrait in a sunlit architectural setting." width="650" height="1000" loading="lazy" decoding="async" /></figure><figure class="editorial-image editorial-yellow editorial-short"><img src="./images/style-detail.jpg" alt="A relaxed portrait with a confident individual style." width="650" height="1000" loading="lazy" decoding="async" /></figure></div>
+          <div class="editorial-column editorial-column-two"><figure class="editorial-image editorial-green editorial-notch-left"><img src="./images/style-green.jpg" alt="Expressive portrait with violet and blue studio lighting." width="650" height="1000" loading="lazy" decoding="async" /></figure></div>
+          <div class="editorial-column editorial-column-center"><figure class="editorial-image editorial-gold"><img src="./images/style-yellow.jpg" alt="A thoughtful portrait in warm natural light." width="650" height="1000" loading="lazy" decoding="async" /></figure></div>
+          <div class="editorial-column editorial-column-four"><figure class="editorial-image editorial-blue editorial-notch-right"><img src="./images/style-blue.jpg" alt="A professional portrait in a tailored suit." width="650" height="1000" loading="lazy" decoding="async" /></figure></div>
+          <div class="editorial-column editorial-column-five"><figure class="editorial-image editorial-mint editorial-notch-left"><img src="./images/style-portrait.jpg" alt="An individual portrait in soft natural light." width="650" height="1000" loading="lazy" decoding="async" /></figure><figure class="editorial-image editorial-forest editorial-short"><img src="./images/style-blue.jpg" alt="A detail of a tailored professional look." width="650" height="1000" loading="lazy" decoding="async" /></figure></div>
+        </div>
+      </section>
+    </main>
+    <script src="./src/navigation.js"></script>
+    <script type="module" src="./dist/globe.js"></script>
+
+    <script type="module" src="./dist/recurring.js"></script>
+    <script type="module" src="./dist/broker-tabs.js"></script>
+    <script type="module" src="./dist/platform-gallery.js"></script>
+
+  </body>
+</html>
