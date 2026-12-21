@@ -56,7 +56,7 @@ function initialize() {
     key.position.set(-4, 7, 6); scene.add(key);
     const fill = new THREE.DirectionalLight(0xffffff, 2.1);
     fill.position.set(5, 3, 2); scene.add(fill);
-    const rim = new THREE.DirectionalLight(0xe9f0ff, 1.2);
+    const rim = new THREE.DirectionalLight(0xcab4f0, 1.45);
     rim.position.set(-6, 3, -3); scene.add(rim);
     scene.add(new THREE.HemisphereLight(0xffffff, 0x171b24, .85));
 
@@ -68,7 +68,7 @@ function initialize() {
     const bottom = new THREE.MeshBasicMaterial({ color: 0x020203 });
     const capTop = new THREE.MeshPhysicalMaterial({ color: 0x25282e, metalness: .85, roughness: .18, clearcoat: 1, clearcoatRoughness: .12, envMapIntensity: .95 });
     const capSide = new THREE.MeshPhysicalMaterial({ color: 0x15181e, metalness: .75, roughness: .23, clearcoat: 1, envMapIntensity: .9 });
-    const outline = new THREE.LineBasicMaterial({ color: 0x9aa4b4, transparent: true, opacity: .6 });
+    const outline = new THREE.LineBasicMaterial({ color: 0xb29bd1, transparent: true, opacity: .6 });
     const bodyGeometry = new THREE.BoxGeometry(.98, 1, .98);
     const capGeometry = frameGeometry();
     const capEdges = new THREE.EdgesGeometry(capGeometry, 24);

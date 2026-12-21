@@ -17,6 +17,20 @@ let pinTop = 24;
 let scrollStart = 0;
 let scheduled = false;
 let manualTarget = null;
+let manualTimer = null;
+
+function getScrollStart() {
+  // Images and sections above this component can settle after initialization.
+  // Read its current position instead of relying on an old document offset.
+  return track.getBoundingClientRect().top + window.scrollY - pinTop;
+}
+
+function cancelManualScroll() {
+  manualTarget = null;
+  window.clearTimeout(manualTimer);
+  manualTimer = null;
+  scheduleScroll();
+}
 
 function loadImage(source) {
   if (!imageCache.has(source)) {
@@ -35,6 +49,10 @@ function loadImage(source) {
 async function activateTab(tab, focus = false) {
   const revision = ++request;
   const index = tabs.indexOf(tab);
+  const featureLabel = document.querySelector('#broker-feature-label');
+  const featureStep = document.querySelector('#broker-feature-step');
+  if (featureLabel) featureLabel.textContent = tab.dataset.title;
+  if (featureStep) featureStep.textContent = `${String(index + 1).padStart(2, '0')} / ${String(tabs.length).padStart(2, '0')}`;
   const direction = index >= activeTab ? 1 : -1;
   activeTab = index;
   tabs.forEach((item) => {
@@ -73,8 +91,14 @@ async function activateTab(tab, focus = false) {
 
 function chooseTab(index, focus = false) {
   activateTab(tabs[index], focus);
-  const top = Math.max(0, scrollStart + index * stepDistance);
+  scrollStart = getScrollStart();
+  // Land inside the selected segment, away from either transition boundary.
+  const top = Math.max(0, scrollStart + (index + .5) * stepDistance);
+  window.clearTimeout(manualTimer);
   manualTarget = top;
+  // Scrollbar gestures and browser scroll restoration can end a smooth scroll
+  // before its target. Never leave the sequence locked to a clicked tab.
+  manualTimer = window.setTimeout(cancelManualScroll, 1800);
   window.scrollTo({ top, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
   scheduleScroll();
 }
@@ -96,11 +120,14 @@ tablist.addEventListener('keydown', (event) => {
 function syncScroll() {
   scheduled = false;
   const position = window.scrollY;
+  scrollStart = getScrollStart();
   if (manualTarget !== null) {
     if (Math.abs(position - manualTarget) > 2) return;
     manualTarget = null;
+    window.clearTimeout(manualTimer);
+    manualTimer = null;
   }
-  const index = Math.max(0, Math.min(tabs.length - 1, Math.round((position - scrollStart) / stepDistance)));
+  const index = Math.max(0, Math.min(tabs.length - 1, Math.floor((position - scrollStart + .5) / stepDistance)));
   if (index !== activeTab) activateTab(tabs[index]);
 }
 
@@ -119,14 +146,15 @@ function measureScroll() {
   const frameHeight = Math.max(1, Math.min(naturalFrameHeight, viewport - 32 - headingHeight - headingGap));
   const groupHeight = headingHeight + headingGap + frameHeight;
   pinTop = Math.max(12, (viewport - groupHeight) / 2);
-  stepDistance = Math.max(180, Math.min(420, viewport * .48));
+  stepDistance = Math.max(280, Math.min(520, viewport * .65));
   section.style.setProperty('--broker-frame-height', `${frameHeight.toFixed(2)}px`);
   section.style.setProperty('--broker-group-height', `${groupHeight.toFixed(2)}px`);
   section.style.setProperty('--broker-heading-gap', `${headingGap.toFixed(2)}px`);
   section.style.setProperty('--broker-pin-top', `${pinTop.toFixed(2)}px`);
-  track.style.height = `${groupHeight + (tabs.length - 1) * stepDistance}px`;
-  scrollStart = track.getBoundingClientRect().top + window.scrollY - pinTop;
-  manualTarget = null;
+  // Give every tab, including the first and last, a full reading interval.
+  track.style.height = `${groupHeight + tabs.length * stepDistance}px`;
+  scrollStart = getScrollStart();
+  cancelManualScroll();
   tablist.setAttribute('aria-orientation', portraitMobile ? 'horizontal' : 'vertical');
   scheduleScroll();
 }
@@ -136,15 +164,18 @@ window.addEventListener('scroll', scheduleScroll, { passive: true });
 window.addEventListener('resize', measureScroll, { passive: true });
 window.addEventListener('pageshow', measureScroll);
 // Native wheel and touch scrolling remain uninterrupted in both directions.
-const cancelManualScroll = () => { manualTarget = null; scheduleScroll(); };
 window.addEventListener('wheel', cancelManualScroll, { passive: true });
 window.addEventListener('touchstart', cancelManualScroll, { passive: true });
-window.addEventListener('pointerdown', () => { manualTarget = null; }, { passive: true });
+window.addEventListener('pointerdown', cancelManualScroll, { passive: true });
+window.addEventListener('scrollend', cancelManualScroll);
 window.addEventListener('keydown', (event) => {
   if (!event.defaultPrevented && ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) cancelManualScroll();
 });
 mobile.addEventListener('change', measureScroll);
 measureScroll();
 document.fonts?.ready.then(measureScroll);
+if ('ResizeObserver' in window) {
+  new ResizeObserver(measureScroll).observe(heading);
+}
 // Local previews preload once so tab changes need no network round-trip later.
 Promise.allSettled(tabs.map((tab) => loadImage(`/images/${tab.dataset.preview}`)));

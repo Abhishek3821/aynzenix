@@ -1,0 +1,165 @@
+/* Aynzenix: one purple/cyan palette shared by every page and illustration. */
+:root {
+  --brand-primary: #7543d6;
+  --brand-primary-hover: #6536bf;
+  --brand-violet: #b899f5;
+  --brand-purple-soft: #eee7fb;
+  --brand-purple-ink: #593c87;
+  --brand-cyan: #3acac8;
+  --brand-cyan-soft: #e1f6f5;
+  --brand-cyan-ink: #167a7f;
+  --brand-background: #0b0c14;
+  --brand-surface: #151621;
+  --brand-raised: #1e1d30;
+  --brand-paper: #f7f7fb;
+  --brand-white: #ffffff;
+  --brand-ink: #222033;
+  --brand-muted: #6c687b;
+  --brand-border: #e5e0ed;
+  --brand-text: #f3f0fa;
+  --brand-muted-dark: #b4aec4;
+  --brand-positive: #20bba8;
+  --brand-negative: #dc7d9e;
+}
+
+body { background: var(--brand-background); color: var(--brand-text); }
+.hero, .companion-section, .project-section, .platform-gallery-section,
+.academy-section, .photo-footer, .photo-footer-shell, .photo-footer-directory { background-color: var(--brand-background); }
+.hero::before { background: radial-gradient(ellipse at 79% 28%, #7543d62b, transparent 48%), radial-gradient(ellipse at 65% 66%, #3acac812, transparent 45%); }
+.site-header { background: #0b0c149c; border-bottom-color: #b899f51a; }
+.site-header.is-scrolled, .site-header.has-open-menu { background: #10111be8; }
+.mega-panel, #mobile-navigation { background: #151621f7; border-color: #b899f51f; }
+.mobile-submenu a { background: var(--brand-raised); }
+.mega-introduction > p, .mega-card p, .mobile-submenu small { color: var(--brand-muted-dark); }
+.mega-category, .mega-introduction > a { color: var(--brand-violet); }
+.hero-button-primary, .companion-cta a, .global-markets-button,
+.academy-intro > a, .case-actions a { background: var(--brand-primary); color: var(--brand-white); border-color: #b899f559; box-shadow: 0 6px 20px #7543d61f; }
+.hero-button-primary:hover, .companion-cta a:hover, .global-markets-button:hover,
+.academy-intro > a:hover, .case-actions a:hover { background: var(--brand-primary-hover); }
+.headline-gradient { background-image: linear-gradient(105deg, var(--brand-violet), #aa83ec 48%, var(--brand-cyan)); }
+.hero-description, .hero-kicker { color: var(--brand-muted-dark); }
+.hero-assurance span { background: var(--brand-cyan); }
+.forex-symbol, .index-symbol { color: var(--brand-cyan); background: #3acac812; }
+.crypto-symbol { color: var(--brand-violet); background: #b899f512; }
+.market-quote small { color: var(--brand-positive); }
+.market-quote small.negative { color: var(--brand-negative); }
+
+.recurring-section { background: radial-gradient(ellipse at 9% 20%, #b899f526, transparent 53%), radial-gradient(ellipse at 92% 95%, #3acac812, transparent 47%), var(--brand-paper); }
+.recurring-copy h2, .broker-heading h2 { color: var(--brand-ink); }
+.recurring-copy > p, .broker-intro-copy { color: var(--brand-muted); }
+.recurring-fallback i { background: var(--brand-paper); }
+.companion-card { background: radial-gradient(ellipse at 20% 0%, #7543d614, transparent 75%), var(--brand-raised); border-color: #b899f514; }
+.companion-main { background: radial-gradient(ellipse at 50% 100%, #b899f54d, transparent 70%), linear-gradient(125deg, #7543d6, #5f3aab); }
+.companion-intro p, .companion-feature p, .companion-connections p { color: var(--brand-muted-dark); }
+.companion-perspective strong { color: var(--brand-cyan); }
+.companion-mark circle { fill: var(--brand-cyan); }
+.companion-tokens span { background: var(--brand-purple-soft); color: var(--brand-purple-ink); border-color: var(--brand-raised); }
+.companion-tokens span:nth-child(2) { background: var(--brand-cyan-soft); color: var(--brand-cyan-ink); }
+.companion-tokens span:nth-child(3) { background: var(--brand-primary); color: var(--brand-white); }
+.companion-mini-orb, .icon-peach, .node-one { background: radial-gradient(circle at 30% 25%, #ddffff 2%, #56cece 25%, #236b81 65%, #1b1732 90%); color: var(--brand-text); }
+.icon-peach { box-shadow: 0 0 12px #3acac826, inset 0 1px 2px #fff7; }
+.companion-orb-glass { background: radial-gradient(ellipse at 30% 17%, #b899f54d, transparent 29%), radial-gradient(ellipse at 64% 82%, #3acac833, transparent 38%), #0b0918; box-shadow: inset -12px -12px 25px #000, inset 4px 5px 13px #b899f577, 0 20px 40px #08061399, 0 0 0 9px #13102070; }
+.orb-ribbon { background: conic-gradient(from 35deg, #b899f500, #b899f5 12%, #f8f3ff 18%, #7543d6 26%, #1b0d4400 40%, #2d9da6 58%, #c8ffff 66%, #3acac8 73%, #183d5a00 86%, #b899f500); }
+.orb-ribbon-two { filter: drop-shadow(0 1px 4px #3acac86b); }
+.orb-ribbon-three { background: conic-gradient(#b899f500, #f7efff 16%, #986bea 34%, #6b36bb00 68%); }
+.orb-highlight { background: radial-gradient(ellipse at 28% 18%, #efe1ff9c, transparent 13%), radial-gradient(ellipse at 75% 79%, #9cffff55, transparent 19%); }
+.broker-section { background: linear-gradient(180deg, var(--brand-paper), var(--brand-white) 35%, var(--brand-paper)); }
+.broker-heading h2 > span, .broker-eyebrow { color: var(--brand-purple-ink); }
+.broker-tab { color: var(--brand-ink); border-color: var(--brand-border); }
+.broker-tab[aria-selected="true"] { background: linear-gradient(120deg, #252035, #342848); border-color: #4f396c; color: var(--brand-text); }
+
+.project-main-card { background: radial-gradient(ellipse at 27% 0, #7543d61f, transparent 66%), var(--brand-surface); }
+.project-stat-card, .project-quote-card { background: var(--brand-surface); border-color: #b899f526; }
+.project-main-card h2 > span { color: var(--brand-violet); }
+.project-availability > span { background: var(--brand-cyan); box-shadow: 0 0 10px #3acac855; }
+.project-start-button { background: var(--brand-raised); border-color: #b899f538; }
+.project-start-button:hover { border-color: var(--brand-violet); box-shadow: 0 4px 18px #7543d620; }
+.project-photo { background: #3b2961; }
+.project-photo::after { background: linear-gradient(140deg, #7543d638, #3acac81a); }
+.global-markets-section, .case-section, .editorial-section { background: var(--brand-paper); color: var(--brand-ink); }
+.global-markets-eyebrow { color: var(--brand-purple-ink); }
+.global-markets-intro-details > p, .asset-market-card > p:not(.asset-market-coverage) { color: var(--brand-muted); }
+.asset-market-card { border-color: var(--brand-border); box-shadow: 0 5px 20px #2d164a08; }
+.asset-market-card h3, .asset-market-coverage strong { color: var(--brand-ink); }
+.market-forex, .market-crypto, .market-indices { --market-color: #8c67cc; --market-icon: var(--brand-primary); }
+.market-stocks, .market-commodities { --market-color: #259eaa; --market-icon: var(--brand-cyan-ink); }
+.asset-market-chart stop { stop-color: currentColor; }
+.market-directory { background: var(--brand-white); color: var(--brand-ink); border-color: var(--brand-border); }
+.market-directory-intro, .market-directory li { color: var(--brand-muted); }
+
+.academy-panel { background: var(--brand-paper); color: var(--brand-ink); }
+.academy-badge { background: var(--brand-paper); border-color: var(--brand-paper); }
+.academy-badge > span { background: var(--brand-background); border-color: var(--brand-raised); box-shadow: 0 0 0 4px var(--brand-paper); }
+.academy-eyebrow { background: var(--brand-purple-soft); color: var(--brand-purple-ink); }
+.academy-intro > p:not(.academy-eyebrow) { color: var(--brand-muted); }
+.academy-intro > a span, .case-actions a > span { color: var(--brand-white); }
+.academy-dark-card { background: linear-gradient(135deg, var(--brand-raised), var(--brand-surface)); color: var(--brand-text); }
+.academy-dark-card div > p:not(.academy-card-eyebrow) { color: var(--brand-muted-dark); }
+.academy-lime-card, .academy-trading-card { background: radial-gradient(ellipse at 70% 45%, #3acac817, transparent 65%), var(--brand-purple-soft); color: var(--brand-ink); }
+.academy-market-symbol { color: var(--brand-purple-ink); background: #ffffff59; border-color: #7543d629; }
+.academy-market-symbol > span, .academy-card-eyebrow { opacity: 1; }
+.academy-market-caption { color: var(--brand-purple-ink); border-color: #7543d626; }
+.academy-market-caption > span:last-child { opacity: 1; }
+.academy-candle-key, .academy-candle-key::before { background: var(--brand-cyan-ink); }
+
+.course-section { background: radial-gradient(ellipse at 15% 100%, #7543d61f, transparent 60%), linear-gradient(var(--brand-background), #181726); color: var(--brand-text); }
+.course-eyebrow, .course-quote-mark { color: var(--brand-violet); }
+.course-intro h2 > span { color: #d3c2ef; }
+.course-description, .course-quote-card > p { color: var(--brand-muted-dark); }
+.course-quote-card { background: var(--brand-surface); border-color: #b899f521; }
+.course-primary { background: var(--brand-primary); color: var(--brand-white); }
+.course-secondary, .course-portfolio-card, .course-balance-card { background: var(--brand-paper); color: var(--brand-ink); border-color: var(--brand-border); }
+.course-demo-balance { background: linear-gradient(110deg, var(--brand-primary), #8052c9); }
+.course-demo-balance > span, .course-demo-balance svg { color: #ede4ff; }
+.course-demo-balance strong { color: var(--brand-white); }
+.course-list-title, .course-market-status, .course-market-row > span { color: var(--brand-muted); }
+.course-asset-list li, .course-asset-list li > span:last-child, .course-market-row strong { color: var(--brand-ink); }
+.course-asset-dot { background: var(--brand-violet); }
+.asset-dot-blue, .asset-dot-green { background: var(--brand-cyan); }
+.course-market-status > span { background: var(--brand-cyan-ink); }
+.course-market-row { border-color: var(--brand-border); }
+.course-market-row svg path { stroke: var(--brand-cyan-ink); }
+.course-pulse-chart > path:last-child { stroke: var(--brand-primary); }
+.course-pulse-chart stop { stop-color: var(--brand-primary); }
+.course-lime-card { background: linear-gradient(135deg, #ede4ff, #e6dcf7); color: var(--brand-ink); }
+.course-lime-mark { color: var(--brand-primary); }
+.course-lime-card p { color: var(--brand-purple-ink); }
+.course-photo-icon { background: var(--brand-surface); color: var(--brand-text); }
+.course-team-photo::after { background: linear-gradient(transparent 55%, #0b0c14c9); }
+.course-demo-note, .course-brand-signature span { color: var(--brand-muted-dark); }
+
+.case-introduction, .case-copy h2 > span { color: var(--brand-purple-ink); }
+.case-introduction > span { background: var(--brand-primary); box-shadow: 0 0 0 4px #7543d612; }
+.case-lead, .case-benefit p, .case-actions > span { color: var(--brand-muted); }
+.case-benefits, .case-benefit { border-color: var(--brand-border); }
+.case-benefit-icon { background: var(--brand-purple-soft); color: var(--brand-primary); }
+.case-highlight { outline-color: var(--brand-paper); }
+.case-highlight-lime { background: #e7dcfb; color: var(--brand-purple-ink); }
+.case-highlight-orange { background: var(--brand-cyan-soft); color: #21575d; }
+.case-highlight > span { opacity: 1; }
+.editorial-header > p { color: var(--brand-muted); }
+.editorial-header h2 span { color: var(--brand-purple-ink); }
+.editorial-orange, .editorial-green, .editorial-gold, .editorial-forest { --editorial-tint: #9470ce; }
+.editorial-yellow, .editorial-blue, .editorial-mint { --editorial-tint: #69bfca; }
+.editorial-image img { filter: saturate(.65); }
+.editorial-image::after { opacity: .18; }
+.footer-photo-intro, .photo-footer-brand p span, .photo-footer-links a { color: var(--brand-muted-dark); }
+.footer-photo-card { background: var(--brand-paper); color: var(--brand-ink); }
+.footer-note-card { background: var(--brand-surface); color: var(--brand-muted-dark); }
+.footer-note-card > strong, .photo-footer-links a:hover { color: var(--brand-violet); }
+.photo-footer-links h3, .photo-footer-bottom { color: #928aab; }
+.photo-footer-bottom a { color: var(--brand-muted-dark); }
+.page-preview { background: radial-gradient(ellipse at 90% 15%, #7543d626, transparent 65%), var(--brand-background); }
+.page-preview-category { color: var(--brand-violet); }
+.page-preview-copy > p:not(.page-preview-category) { color: var(--brand-muted-dark); }
+.page-preview-status { color: var(--brand-muted-dark); }
+
+.companion-logo-orb .companion-orb-glass { animation: none; background: radial-gradient(ellipse at 28% 16%, #b899f533, transparent 46%), radial-gradient(ellipse at 80% 90%, #3acac81a, transparent 45%), #0b0918; }
+#companion-logo-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.companion-logo-orb.is-ready #companion-logo-canvas { opacity: 1; }
+.companion-logo-fallback { position: absolute; left: 17%; top: 17%; width: 66%; height: 66%; object-fit: contain; animation: companion-logo-turn 16s linear infinite; }
+.companion-logo-orb.is-ready .companion-logo-fallback { visibility: hidden; animation: none; }
+.companion-logo-reflection { position: absolute; inset: 0; pointer-events: none; border-radius: 50%; background: radial-gradient(ellipse at 29% 14%, #e9dbff1c, transparent 25%); box-shadow: inset 0 0 15px #d2baff0f; }
+@keyframes companion-logo-turn { from { transform: perspective(650px) rotateY(0deg); } to { transform: perspective(650px) rotateY(360deg); } }
+.companion-section:not(.is-visible) .companion-logo-fallback { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .companion-logo-fallback { animation: none; } }

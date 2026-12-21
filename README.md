@@ -23,6 +23,14 @@ JavaScript modules. The local server serves files directly from the project.
 
 `node scripts/generate-platform-previews.cjs` regenerates the local demo platform images.
 
+Navigation is configured in `site-map.cjs`. All registered page URLs work with shared
+navigation and footer. Page designs can be added individually as HTML fragments;
+see `pages/README.md`. Unfinished pages display a clear coming-soon placeholder.
+
+The shared logo palette and component colors live in `src/brand-theme.css`, loaded
+after the layout stylesheet on every page. The 3D academy chart reads its candle
+colors from the same CSS variables.
+
 Generated build files, dependencies, and the local npm cache are excluded from Git.
 Image credits are listed in `images/CREDITS.md`. Market prices, charts, and account
 balances displayed on the website are illustrative demo data.

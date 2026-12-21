@@ -1,11 +1,24 @@
 const menuToggle = document.querySelector('#menu-toggle');
 const mobileNavigation = document.querySelector('#mobile-navigation');
 const dropdowns = [...document.querySelectorAll('.nav-dropdown')];
+const navigationBackdrop = document.querySelector('.navigation-backdrop');
+
+function syncNavigationState() {
+  const open = dropdowns.some(dropdown => dropdown.classList.contains('mega-menu') && dropdown.open);
+  document.querySelector('.site-header')?.classList.toggle('has-open-menu', open);
+  if (navigationBackdrop) navigationBackdrop.hidden = !open;
+}
+
+dropdowns.forEach(dropdown => dropdown.addEventListener('toggle', () => {
+  if (dropdown.open) dropdowns.forEach(other => { if (other !== dropdown) other.open = false; });
+  syncNavigationState();
+}));
 
 function closeMobileNavigation() {
   mobileNavigation.classList.add('hidden');
   menuToggle.setAttribute('aria-expanded', 'false');
   menuToggle.setAttribute('aria-label', 'Open navigation');
+  mobileNavigation.querySelectorAll('details').forEach(group => { group.open = false; });
 }
 
 menuToggle.addEventListener('click', () => {
@@ -24,16 +37,25 @@ document.addEventListener('click', (event) => {
   dropdowns.forEach((dropdown) => {
     if (!dropdown.contains(event.target)) dropdown.open = false;
   });
+  syncNavigationState();
 });
 
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') {
+    const activeDropdown = dropdowns.find(dropdown => dropdown.open && dropdown.contains(document.activeElement));
     dropdowns.forEach((dropdown) => { dropdown.open = false; });
+    if (activeDropdown) activeDropdown.querySelector('summary').focus();
+    else if (mobileNavigation.contains(document.activeElement)) menuToggle.focus();
     closeMobileNavigation();
+    syncNavigationState();
   }
 });
 
-window.matchMedia('(min-width: 1024px)').addEventListener('change', closeMobileNavigation);
+window.matchMedia('(min-width: 1024px)').addEventListener('change', () => {
+  closeMobileNavigation();
+  dropdowns.forEach(dropdown => { dropdown.open = false; });
+  syncNavigationState();
+});
 
 (function setupGlassNavigation() {
   const header = document.querySelector('.site-header');
@@ -143,4 +165,41 @@ window.matchMedia('(min-width: 1024px)').addEventListener('change', closeMobileN
   const header = document.querySelector('header');
   if (header) observer.observe(header);
   measure();
+})();
+(function setupPhotoFooter() {
+  const footer = document.querySelector('.photo-footer');
+  if (!footer) return;
+  const year = footer.querySelector('#photo-footer-year');
+  if (year) year.textContent = String(new Date().getFullYear());
+  const deck = footer.querySelector('.footer-photo-deck');
+  const cards = [...footer.querySelectorAll('.footer-photo-card')];
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let visible = false;
+  let hovered = false;
+  let focused = false;
+  let timer = null;
+  let active = -1;
+  function clear() {
+    window.clearInterval(timer);
+    timer = null;
+    cards.forEach((card) => card.classList.remove('is-lifted'));
+  }
+  function update() {
+    clear();
+    if (!visible || hovered || focused || reduced.matches || document.hidden || !cards.length) return;
+    timer = window.setInterval(() => {
+      cards.forEach((card) => card.classList.remove('is-lifted'));
+      active = (active + 1) % cards.length;
+      cards[active].classList.add('is-lifted');
+    }, 2300);
+  }
+  deck.addEventListener('pointerenter', (event) => { if (event.pointerType !== 'touch') { hovered = true; update(); } });
+  deck.addEventListener('pointerleave', () => { hovered = false; update(); });
+  deck.addEventListener('focusin', () => { focused = true; update(); });
+  deck.addEventListener('focusout', (event) => { if (!deck.contains(event.relatedTarget)) { focused = false; update(); } });
+  reduced.addEventListener('change', update);
+  document.addEventListener('visibilitychange', update);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); }, { threshold: .2 }).observe(deck);
+  }
 })();

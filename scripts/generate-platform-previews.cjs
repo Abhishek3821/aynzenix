@@ -1,7 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const output = path.resolve(__dirname, '../images');
-const colors = { ink: '#edf3fb', muted: '#8294aa', green: '#49c5a5', red: '#ec7f88', line: '#2b384a', purple: '#9c80e5' };
+const colors = { ink: '#edf3fb', muted: '#8294aa', green: '#20bba8', red: '#dc7d9e', line: '#2b384a', purple: '#9c80e5' };
 const esc = (value) => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const rect = (x, y, width, height, fill, radius = 0, stroke = 'none') => `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="${radius}" fill="${fill}" stroke="${stroke}"/>`;
 const text = (x, y, value, size = 12, fill = colors.ink, weight = 400, anchor = 'start') => `<text x="${x}" y="${y}" font-family="Arial,Helvetica,sans-serif" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}">${esc(value)}</text>`;
@@ -44,7 +44,7 @@ function shell(mode) {
   instruments.forEach(([symbol, price, change], i) => {
     const y = 181 + i * 37;
     if (i === 2) svg += rect(63, y - 18, 270, 34, '#27364b', 4);
-    svg += circle(81, y - 3, 8, ['#8fa6dc','#c1a2f1','#d4b17b'][i % 3]) + text(97, y, symbol, 10, '#dce5f2', 600) + text(242, y, price, 9, '#cbd6e5', 400, 'end') + text(321, y, change, 9, change.startsWith('−') ? colors.red : colors.green, 400, 'end');
+    svg += circle(81, y - 3, 8, ['#8fa6dc','#c1a2f1','#69c9d0'][i % 3]) + text(97, y, symbol, 10, '#dce5f2', 600) + text(242, y, price, 9, '#cbd6e5', 400, 'end') + text(321, y, change, 9, change.startsWith('−') ? colors.red : colors.green, 400, 'end');
   });
   svg += rect(357, 67, 906, 553, '#111a26', 9, '#344157');
   svg += text(378, 94, 'BTC / USD', 15, '#e9eef7', 600) + chip(487, 74, 40, '1H') + chip(534, 74, 64, 'Chart');
