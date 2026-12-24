@@ -57,3 +57,5 @@ Images in `images/copy-reference/` were retrieved from the matching public refer
 - `experience-seo.webp`, `experience-crm.webp`, `experience-ai.webp`, and `plan-personal.webp`, `plan-business.webp`, `plan-enterprise.webp`: https://growthys.com/.
 
 Reference text, names, and palettes intentionally follow the supplied screenshots and recording, per the user's explicit instruction.
+
+- Crypto Exchange replacement process section: the user supplied the four-step performance campaign and three benefit card reference. `copy-reference/budget-optimization.webp` is the matching artwork from https://growthys.com/performance-marketing.
