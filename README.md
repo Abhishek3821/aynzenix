@@ -31,6 +31,9 @@ The shared logo palette and component colors live in `src/brand-theme.css`, load
 after the layout stylesheet on every page. The 3D academy chart reads its candle
 colors from the same CSS variables.
 
+The first batch of 12 additional hero designs is mapped in
+`pages/HERO-REFERENCE-MAP.md`, in the supplied reference order.
+
 Generated build files, dependencies, and the local npm cache are excluded from Git.
 Image credits are listed in `images/CREDITS.md`. Market prices, charts, and account
 balances displayed on the website are illustrative demo data.

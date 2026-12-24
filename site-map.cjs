@@ -43,4 +43,14 @@ pages.push({ label: 'Contact Us', group: 'CONNECT', route: '/contact', descripti
 pages.push({ label: 'Products Documentation', group: 'RESOURCES', route: '/documentation', description: 'Explore guides and documentation for the Aynzenix ecosystem.', image: 'platform-overview.svg' });
 pages.find(page => page.route === '/turnkey/forex-broker').styles = ['/src/forex-broker.css'];
 pages.find(page => page.route === '/turnkey/forex-broker').scripts = ['/dist/forex-sections.js'];
+for (const hero of require('./hero-collection.cjs')) {
+  const page = pages.find(page => page.route === hero.route);
+  page.styles = ['/src/hero-collection.css'];
+  page.heroReference = hero.reference;
+  if (hero.interactive) page.scripts = ['/dist/hero-collection.js'];
+}
+pages.find(page => page.route === '/turnkey/crypto-broker').styles.push('/src/crypto-broker.css');
+pages.find(page => page.route === '/turnkey/crypto-broker').scripts = ['/dist/crypto-globe.js'];
+pages.find(page => page.route === '/products/aynx-copy').styles.push('/src/aynx-copy.css');
+pages.find(page => page.route === '/products/aynx-copy').scripts = ['/dist/aynx-copy.js'];
 module.exports = { groups, pages };

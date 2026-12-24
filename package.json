@@ -4,7 +4,7 @@
   "description": "",
   "scripts": {
     "dev": "tailwindcss -i ./src/input.css -o ./dist/output.css --watch",
-    "build": "node scripts/generate-navigation.cjs && node scripts/generate-forex-preview.cjs && tailwindcss -i ./src/input.css -o ./dist/output.css --minify && esbuild src/globe.js src/recurring.js src/broker-tabs.js src/platform-gallery.js src/academy-market.js src/companion-logo.js src/forex-sections.js --bundle --minify --format=esm --splitting --outdir=dist",
+    "build": "node scripts/generate-navigation.cjs && node scripts/generate-forex-preview.cjs && node scripts/generate-hero-art.cjs && tailwindcss -i ./src/input.css -o ./dist/output.css --minify && esbuild src/globe.js src/recurring.js src/broker-tabs.js src/platform-gallery.js src/academy-market.js src/companion-logo.js src/forex-sections.js src/hero-collection.js src/crypto-globe.js src/aynx-trader.js src/aynx-copy.js --bundle --minify --format=esm --splitting --outdir=dist",
     "start": "node server.cjs"
   },
   "keywords": [],
