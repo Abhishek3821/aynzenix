@@ -1,14 +1,16 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { notFound } from 'next/navigation';
 import SiteFrame from '../../components/site-frame';
 import { getPage, pages } from '../../lib/content';
 
 export const dynamicParams = false;
 
-// Routes that already have their own React page under app/.
-const converted = ['/products/aynx-core'];
+// A route with its own app/<route>/page.jsx is left out here.
+const converted = route => fs.existsSync(path.join(process.cwd(), 'app', route, 'page.jsx'));
 
 export function generateStaticParams() {
-  return [{ slug: [] }, ...pages.filter(page => !converted.includes(page.route)).map(page => ({ slug: page.route.slice(1).split('/') }))];
+  return [{ slug: [] }, ...pages.filter(page => !converted(page.route)).map(page => ({ slug: page.route.slice(1).split('/') }))];
 }
 
 const routeOf = async params => `/${((await params).slug || []).join('/')}`;
