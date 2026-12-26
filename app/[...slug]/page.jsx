@@ -1,33 +1,36 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { notFound } from 'next/navigation';
+import Placeholder from '../../components/placeholder';
 import SiteFrame from '../../components/site-frame';
-import { getPage, pages } from '../../lib/content';
+import siteMap from '../../site-map.cjs';
 
 export const dynamicParams = false;
 
 // A route with its own app/<route>/page.jsx is left out here.
-const converted = route => fs.existsSync(path.join(process.cwd(), 'app', route, 'page.jsx'));
+const designed = route => fs.existsSync(path.join(/*turbopackIgnore: true*/ process.cwd(), 'app', route, 'page.jsx'));
 
 export function generateStaticParams() {
-  return pages.filter(page => !converted(page.route)).map(page => ({ slug: page.route.slice(1).split('/') }));
+  return siteMap.pages.filter(page => !designed(page.route)).map(page => ({ slug: page.route.slice(1).split('/') }));
 }
 
-const routeOf = async params => `/${((await params).slug).join('/')}`;
+const pageOf = async params => {
+  const route = `/${(await params).slug.join('/')}`;
+  return siteMap.pages.find(page => page.route === route);
+};
 
 export async function generateMetadata({ params }) {
-  return { title: getPage(await routeOf(params))?.title };
+  const page = await pageOf(params);
+  return { title: page && `${page.label} | Aynzenix` };
 }
 
 export default async function Page({ params }) {
-  const route = await routeOf(params);
-  const page = getPage(route);
+  const page = await pageOf(params);
   if (!page) notFound();
 
   return (
-    <SiteFrame route={route} scripts={page.scripts}>
-      {page.styles.map(href => <link key={href} rel="stylesheet" href={href} precedence="page" />)}
-      <div style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: page.html }} />
+    <SiteFrame route={page.route}>
+      <Placeholder page={page} />
     </SiteFrame>
   );
 }

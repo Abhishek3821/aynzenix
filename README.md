@@ -17,30 +17,18 @@ On PowerShell systems that block npm.ps1, use `npm.cmd` for these commands.
 
 ## Project layout
 
-- `app/` — Next.js App Router. One catch-all route renders every page.
-- `components/layout/` — shared header and footer (React and Tailwind). Menu labels come from `site-map.cjs`.
-- `content/` — homepage markup.
-- `pages/` — one HTML fragment per designed route (not the Next.js Pages Router).
-- `src/` — stylesheets and browser scripts. `npm run assets` builds them into `public/`.
+- `app/` — Next.js App Router. Each designed page has its own `app/<route>/page.jsx`; `app/[...slug]` shows the coming-soon page for the other routes in `site-map.cjs`.
+- `components/` — React components styled with Tailwind, grouped by page. `components/layout/` holds the header and footer.
+- `site-map.cjs` — navigation menu and registered routes.
+- `src/input.css` — the only stylesheet: Tailwind's entry file with animations and brand colour tokens.
+- `src/*.js` — browser scripts. `npm run assets` builds them into `public/`.
 - `public/images/` — images; credits are in `docs/image-credits.md`.
 
-`npm run dev` watches Tailwind CSS. HTML edits show after a browser refresh. After changing a file in
-`src/` other than `input.css`, run `npm run assets`.
+`npm run dev` watches Tailwind CSS. After changing a script in `src/`, run `npm run assets`.
 
-Navigation is configured in `site-map.cjs`. All registered page URLs work with shared
-navigation and footer. Page designs can be added individually as HTML fragments;
-see `pages/README.md`. Unfinished pages display a clear coming-soon placeholder.
+To design a coming-soon page, add `app/<route>/page.jsx` that renders `SiteFrame`; the placeholder drops out for that route.
 
-The shared logo palette and component colors live in `src/brand-theme.css`, loaded
-after the layout stylesheet on every page. The 3D academy chart reads its candle
-colors from the same CSS variables.
-
-The first batch of 12 additional hero designs is mapped in
-`pages/HERO-REFERENCE-MAP.md`, in the supplied reference order.
-
-Generated build files, dependencies, and the local npm cache are excluded from Git.
-Image credits are listed in `docs/image-credits.md`. Market prices, charts, and account
-balances displayed on the website are illustrative demo data.
+Market prices, charts, and account balances displayed on the website are illustrative demo data.
 
 ## Vercel deployment
 

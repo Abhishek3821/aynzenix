@@ -30,32 +30,32 @@
   @keyframes trader-travel-y { 0% { top: 0; opacity: 0; } 8% { opacity: 1; } 88% { opacity: 1; } 100% { top: calc(100% - 10px); opacity: 0; } }
 }
 
-html { scroll-behavior: smooth; }
-body { padding-top: 64px; }
-.scroll-stack { position: relative; isolation: isolate; }
-.update-pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 9px; color: #c4c5c7; background: #ffffff04; border: 1px solid #ffffff1f; border-radius: 6px; font-size: 10px; line-height: 1; transition: border-color .2s; }
-.update-pill:hover { border-color: #b68bf088; }
-.update-dot, .signal-dot { display: inline-block; width: 4px; height: 4px; flex: 0 0 auto; border-radius: 50%; background: #4ee9d6; box-shadow: 0 0 9px #4ee9d6aa; }
-.update-read { padding-left: 9px; border-left: 1px solid #ffffff26; color: #e2e2e2; }
-.update-read span { margin-left: 4px; }
-
-
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-
-
-
-
-
-
-
-
-
-
-
-
-
+/* Aynzenix: one purple/cyan palette shared by every page and illustration. */
+@layer base {
+  :root {
+    --brand-primary: #7543d6;
+    --brand-primary-hover: #6536bf;
+    --brand-violet: #b899f5;
+    --brand-purple-soft: #eee7fb;
+    --brand-purple-ink: #593c87;
+    --brand-cyan: #3acac8;
+    --brand-cyan-soft: #e1f6f5;
+    --brand-cyan-ink: #167a7f;
+    --brand-background: #0b0c14;
+    --brand-surface: #151621;
+    --brand-raised: #1e1d30;
+    --brand-paper: #f7f7fb;
+    --brand-white: #ffffff;
+    --brand-ink: #222033;
+    --brand-muted: #6c687b;
+    --brand-border: #e5e0ed;
+    --brand-text: #f3f0fa;
+    --brand-muted-dark: #b4aec4;
+    --brand-positive: #20bba8;
+    --brand-negative: #dc7d9e;
+  }
+}
 
 @layer components {
-  .dropdown-panel { @apply absolute top-full right-0 mt-3 w-60 rounded-xl border border-white/10 bg-[#191919] p-4 text-sm shadow-xl; }
   a:focus-visible, button:focus-visible, summary:focus-visible { @apply outline-2 outline-offset-4 outline-violet-400; }
 }

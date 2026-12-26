@@ -10,14 +10,15 @@ import PlatformGallery from '../components/home/platform-gallery';
 import Project from '../components/home/project';
 import Recurring from '../components/home/recurring';
 import SiteFrame from '../components/site-frame';
-import { getPage } from '../lib/content';
 
-export const metadata = { title: getPage('/').title };
+export const metadata = { title: 'Aynzenix' };
+
+const scripts = ['globe', 'recurring', 'broker-tabs', 'platform-gallery', 'academy-market', 'companion-logo'].map(name => `/dist/${name}.js`);
 
 export default function HomePage() {
   return (
-    <SiteFrame route="/" scripts={getPage('/').scripts}>
-      <main id="home">
+    <SiteFrame route="/" scripts={scripts}>
+      <main id="home" className="[&.scroll-stack]:relative [&.scroll-stack]:isolate">
         <Hero />
         <Recurring />
         <Companion />
