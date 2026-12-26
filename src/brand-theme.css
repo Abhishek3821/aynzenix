@@ -112,10 +112,6 @@ body { background: var(--brand-background); color: var(--brand-text); }
 .editorial-yellow, .editorial-blue, .editorial-mint { --editorial-tint: #69bfca; }
 .editorial-image img { filter: saturate(.65); }
 .editorial-image::after { opacity: .18; }
-.page-preview { background: radial-gradient(ellipse at 90% 15%, #7543d626, transparent 65%), var(--brand-background); }
-.page-preview-category { color: var(--brand-violet); }
-.page-preview-copy > p:not(.page-preview-category) { color: var(--brand-muted-dark); }
-.page-preview-status { color: var(--brand-muted-dark); }
 
 
 /* Space for the floating header. */
