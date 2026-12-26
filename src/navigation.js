@@ -77,6 +77,12 @@ window.matchMedia('(min-width: 1024px)').addEventListener('change', () => {
     if (position < 80 || open || keyboardFocus) {
       show(); distance = 0; direction = 0; return;
     }
+    // The pinned feature section fills the screen: keep the header off its heading.
+    const pinned = document.querySelector('.broker-section.is-scroll-driven .broker-scroll-track')?.getBoundingClientRect();
+    const headerBottom = header.offsetTop + header.offsetHeight;
+    if (pinned && pinned.top < headerBottom && pinned.bottom > headerBottom) {
+      header.classList.add('is-hidden'); distance = 0; direction = 0; return;
+    }
     if (Math.abs(delta) < .5) return;
     const nextDirection = delta > 0 ? 1 : -1;
     if (nextDirection !== direction) { direction = nextDirection; distance = 0; }

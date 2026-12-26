@@ -177,3 +177,28 @@
 .ac-growth .ac-plan-content > a { border-color: #f5f1e9; }
 .ac-growth .ac-plan-note { background: #fffffff0; color: #343c38; }
 .ac-growth .ac-plan-note p { color: #747b72; }
+
+/* AynX Copy hero: what the product does on the left, a live preview of copying on the right. */
+body:has(.cx-hero) { padding-top: 0; }
+.cx-hero, .cx-hero * { box-sizing: border-box; }
+.cx-hero { display: flex; flex-direction: column; justify-content: center; gap: clamp(36px, 6svh, 72px); min-height: 100svh; padding: 140px clamp(20px, 5vw, 96px) 44px; background: radial-gradient(ellipse at 78% 35%, #7543d63d, transparent 55%), radial-gradient(ellipse at 60% 85%, #3acac817, transparent 50%), #0b0c14; color: #f3edf8; }
+.cx-main { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: clamp(32px, 6vw, 110px); width: 100%; max-width: 1500px; margin: 0 auto; }
+.cx-copy h1 { margin: 0; font-size: clamp(40px, 5.2vw, 86px); font-weight: 600; line-height: 1.04; letter-spacing: -.045em; }
+.cx-copy p { max-width: 520px; margin: 26px 0 0; font-size: clamp(15px, 1.25vw, 19px); line-height: 1.7; color: #b4aec4; }
+.cx-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+.cx-actions a { padding: 16px 28px; border: 1px solid transparent; border-radius: 12px; font-size: 15px; font-weight: 600; text-decoration: none; color: #fff; transition: background-color .2s; }
+.cx-primary { background: #7543d6; }
+.cx-primary:hover { background: #8753e8; }
+.cx-actions .cx-secondary { border-color: #b899f555; }
+.cx-secondary:hover { background: #b899f51a; }
+.cx-actions a:focus-visible { outline: 3px solid #3acac8; outline-offset: 3px; }
+.cx-visual { min-width: 0; margin: 0; }
+.cx-visual img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border: 1px solid #b899f540; border-radius: 22px; box-shadow: 0 30px 80px #7543d633; }
+.cx-visual figcaption { margin-top: 14px; font-size: 11px; line-height: 1.6; color: #8b849f; }
+.cx-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; width: 100%; max-width: 1500px; margin: 0 auto; padding: 26px 0 0; border-top: 1px solid #b899f52e; list-style: none; counter-reset: cx; scroll-margin-top: 120px; }
+.cx-steps li { display: grid; grid-template-columns: auto 1fr; gap: 5px 14px; align-content: start; counter-increment: cx; }
+.cx-steps li::before { content: counter(cx); grid-row: span 2; font-size: 26px; line-height: 1; color: #b899f5; }
+.cx-steps strong { font-size: 15px; font-weight: 600; }
+.cx-steps span { font-size: 13px; line-height: 1.6; color: #9a93ad; }
+@media (max-width: 1023px) { .cx-main { grid-template-columns: 1fr; } .cx-hero { padding-top: 124px; } }
+@media (max-width: 600px) { .cx-hero { padding-top: 112px; } .cx-steps { grid-template-columns: 1fr; } .cx-actions a { flex: 1; text-align: center; } }

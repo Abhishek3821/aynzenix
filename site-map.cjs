@@ -52,5 +52,7 @@ for (const hero of require('./hero-collection.cjs')) {
 pages.find(page => page.route === '/turnkey/crypto-broker').styles.push('/src/crypto-broker.css');
 pages.find(page => page.route === '/turnkey/crypto-broker').scripts = ['/dist/crypto-globe.js'];
 pages.find(page => page.route === '/products/aynx-copy').styles.push('/src/aynx-copy.css');
+pages.find(page => page.route === '/products/pamm').styles.push('/src/pamm.css');
+pages.find(page => page.route === '/products/aynx-core').styles.push('/src/aynx-core.css');
 pages.find(page => page.route === '/products/aynx-copy').scripts = ['/dist/aynx-copy.js'];
 module.exports = { groups, pages };

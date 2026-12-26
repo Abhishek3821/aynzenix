@@ -1,6 +1,8 @@
 @import "tailwindcss";
 /* AynX Trader page styles (all scoped to .at-page). Bundled here so the page needs no server restart. */
 @import "./aynx-trader.css";
+/* PAMM styles ship in the shared bundle, including on already running servers. */
+@import "./pamm.css";
 
 @theme {
   --font-sans: Arial, Helvetica, sans-serif;
@@ -616,4 +618,24 @@ body { padding-top: 64px; }
   .icon-button { @apply transition-colors; }
   .icon-button::-webkit-details-marker { display: none; }
   a:focus-visible, button:focus-visible, summary:focus-visible { @apply outline-2 outline-offset-4 outline-violet-400; }
+}
+
+/* Feature list lines up with the preview frame: same top and bottom edge. */
+@media (min-width: 1024px) {
+  .broker-section.is-scroll-driven .broker-layout { align-items: stretch; align-content: center; }
+  /* contain: size lets the preview alone decide the row height. 35px = .broker-preview-meta */
+  .broker-section.is-scroll-driven .broker-tabs { align-self: stretch; contain: size; padding-top: 35px; }
+  .broker-section.is-scroll-driven .broker-tab { flex: 1 1 0; }
+  .broker-section.is-scroll-driven .broker-tab[aria-selected="true"] { flex-grow: 1.5; }
+}
+/* Heights come from flex above, so block padding can stay small (content is centred). */
+@media (min-width: 1024px) {
+  .broker-section.is-scroll-driven .broker-tabs .broker-tab { min-height: 0; padding-block: 2px; }
+}
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .broker-section.is-scroll-driven .broker-tabs .broker-tab[aria-selected="true"] { flex-grow: 2.2; }
+  .broker-section.is-scroll-driven .broker-tabs { gap: 6px; }
+}
+@media (min-width: 1024px) {
+  .broker-section.is-scroll-driven .broker-tabs .broker-tab::after { top: 50%; translate: 0 -50%; }
 }
