@@ -6,6 +6,10 @@
 
 @theme {
   --font-sans: Arial, Helvetica, sans-serif;
+  --animate-kx-flow: kx-flow 3s linear infinite;
+  --animate-kx-float: kx-float 6s ease-in-out infinite;
+  @keyframes kx-flow { to { stroke-dashoffset: -268; } }
+  @keyframes kx-float { 50% { transform: translateY(-12px); } }
 }
 
 html { scroll-behavior: smooth; }

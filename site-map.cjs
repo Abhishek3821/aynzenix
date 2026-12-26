@@ -53,6 +53,8 @@ pages.find(page => page.route === '/turnkey/crypto-broker').styles.push('/src/cr
 pages.find(page => page.route === '/turnkey/crypto-broker').scripts = ['/dist/crypto-globe.js'];
 pages.find(page => page.route === '/products/aynx-copy').styles.push('/src/aynx-copy.css');
 pages.find(page => page.route === '/products/pamm').styles.push('/src/pamm.css');
-pages.find(page => page.route === '/products/aynx-core').styles.push('/src/aynx-core.css');
 pages.find(page => page.route === '/products/aynx-copy').scripts = ['/dist/aynx-copy.js'];
+// AynX Core is a React page styled with Tailwind only.
+pages.find(page => page.route === '/products/aynx-core').styles = [];
+
 module.exports = { groups, pages };

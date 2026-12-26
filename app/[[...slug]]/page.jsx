@@ -4,8 +4,11 @@ import { getPage, pages } from '../../lib/content';
 
 export const dynamicParams = false;
 
+// Routes that already have their own React page under app/.
+const converted = ['/products/aynx-core'];
+
 export function generateStaticParams() {
-  return [{ slug: [] }, ...pages.map(page => ({ slug: page.route.slice(1).split('/') }))];
+  return [{ slug: [] }, ...pages.filter(page => !converted.includes(page.route)).map(page => ({ slug: page.route.slice(1).split('/') }))];
 }
 
 const routeOf = async params => `/${((await params).slug || []).join('/')}`;

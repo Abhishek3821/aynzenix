@@ -112,30 +112,6 @@
 .hc-trader-mobile > span:last-child { padding-inline: 8px; color: var(--brand-primary); }
 
 /* 05 / Soft, rounded operations bento */
-.hc-core { display: grid; grid-template-columns: 1fr 1.1fr; gap: 32px; padding: 25px; }
-.hc-core-left { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
-.hc-core-left h1 { margin-top: 25px; font-size: clamp(46px, 5.2vw, 88px); font-weight: 750; line-height: .99; letter-spacing: -.055em; }
-.hc-core-left h1 > span { color: var(--brand-purple-ink); }
-.hc-core-left > p { max-width: 420px; margin-top: 24px; font-size: 13px; line-height: 1.75; color: var(--brand-muted); }
-.hc-core-left > .hc-actions { margin-top: 24px; }
-.hc-core-circles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; width: 100%; max-width: 560px; margin-top: 32px; }
-.hc-core-circles > a:not(.hc-core-more) img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
-.hc-core-circles > a > span { display: block; margin-top: 8px; text-align: center; font-size: 8px; line-height: 1.5; color: var(--brand-muted); }
-.hc-core-more { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; align-self: start; aspect-ratio: 1; border-radius: 50%; background: var(--brand-primary); color: white; }
-.hc-core-more > span { color: white !important; margin: 0 !important; }
-.hc-core-more > span:last-child { font-size: 20px; }
-.hc-core-small { display: grid; grid-template-columns: 1fr 1.25fr; gap: 13px; width: 100%; margin-top: auto; padding-top: 30px; }
-.hc-core-small > a { position: relative; min-height: 145px; overflow: hidden; border-radius: 15px; background: var(--brand-surface); }
-.hc-core-small img { width: 100%; height: 100%; object-fit: cover; opacity: .7; }
-.hc-core-small > a > span { position: absolute; bottom: 15px; left: 15px; right: 10px; color: var(--brand-text); font-size: 7px; letter-spacing: .7px; }
-.hc-core-small > div { padding: 20px 17px; border-radius: 15px; background: var(--brand-purple-soft); }
-.hc-core-small h2 { margin-top: 18px; font-size: 21px; line-height: 1.1; }
-.hc-core-small p { margin-top: 12px; font-size: 10px; line-height: 1.6; color: var(--brand-muted); }
-.hc-core-images { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 2fr 1fr; gap: 15px; min-width: 0; min-height: 650px; }
-.hc-core-images figure { position: relative; min-height: 0; overflow: hidden; border-radius: 22px; background: var(--brand-purple-soft); }
-.hc-core-main { grid-column: 1 / -1; }
-.hc-core-images img { width: 100%; height: 100%; object-fit: cover; }
-.hc-core-main figcaption { position: absolute; top: 18px; left: 18px; padding: 9px 13px; border-radius: 30px; background: #ffffffe6; font-size: 7px; letter-spacing: 1px; }
 
 /* 06 / A graphic dark editorial */
 .hc-copy { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; padding: 14px; background: var(--brand-background); color: var(--brand-text); }
@@ -297,13 +273,6 @@
   .hc-trader-bottom .hc-button { font-size: 9px; padding-inline: 14px; gap: 10px; }
   .hc-trader-mobile { right: 14px; bottom: 15px; font-size: 8px; gap: 8px; }
   .hc-trader-mobile img { width: 50px; }
-  .hc-core { padding: 20px; gap: 22px; }
-  .hc-core-left h1 { font-size: 53px; }
-  .hc-core-left > p { font-size: 12px; }
-  .hc-core-circles { gap: 9px; }
-  .hc-core-small { gap: 9px; }
-  .hc-core-small > div { padding: 16px 12px; }
-  .hc-core-small h2 { font-size: 18px; }
   .hc-copy-bento > article { padding: 17px; }
   .hc-copy-collection { gap: 3px; padding: 9px; }
   .hc-copy-collection h2 { font-size: 15px; }
@@ -391,16 +360,6 @@
   .hc-trader-bottom > p { font-size: 12px; }
   .hc-trader-mobile { position: relative; inset: auto; order: 5; margin: 5px 15px 20px; }
   .hc-trader-mobile img { width: 90px; }
-  .hc-core { grid-template-columns: 1fr; gap: 27px; padding: 22px 17px; }
-  .hc-core-left h1 { margin-top: 17px; font-size: clamp(50px, 12vw, 74px); }
-  .hc-core-left > p { margin-top: 20px; font-size: 12px; max-width: 450px; }
-  .hc-core-circles { gap: 9px; margin-top: 26px; }
-  .hc-core-circles > a > span { font-size: 7px; }
-  .hc-core-small { padding-top: 25px; gap: 10px; }
-  .hc-core-small > div { padding: 19px 14px; }
-  .hc-core-small h2 { font-size: 21px; }
-  .hc-core-images { min-height: 520px; gap: 12px; }
-  .hc-core-images figure { border-radius: 17px; }
   .hc-copy { grid-template-columns: 1fr; height: auto; gap: 25px; padding: 12px; }
   .hc-copy-bento { grid-template-columns: .85fr 1.15fr; height: auto; min-height: 245px; gap: 10px; }
   .hc-copy-bento > article { padding: 16px 13px; border-radius: 16px; }
@@ -477,11 +436,6 @@
   .hc-exchange-copy h1 { font-size: 28px; }
   .hc-liquidity-product { height: 400px; }
   .hc-product-tabs button { padding-inline: 8px; }
-  .hc-core-circles { gap: 7px; }
-  .hc-core-circles > a > span { font-size: 6px; }
-  .hc-core-small > div { padding: 16px 12px; }
-  .hc-core-small h2 { font-size: 19px; }
-  .hc-core-small p { font-size: 9px; }
   .hc-market-heading h1 { font-size: 32px; }
   .hc-market-actions .hc-button { font-size: 8px; padding-inline: 12px; }
 }
