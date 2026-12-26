@@ -23,35 +23,8 @@
 }
 
 body { background: var(--brand-background); color: var(--brand-text); }
-.project-section, .platform-gallery-section { background-color: var(--brand-background); }
-.global-markets-button { background: var(--brand-primary); color: var(--brand-white); border-color: #b899f559; box-shadow: 0 6px 20px #7543d61f; }
-.global-markets-button:hover { background: var(--brand-primary-hover); }
 
-.broker-heading h2 { color: var(--brand-ink); }
-.broker-intro-copy { color: var(--brand-muted); }
-.broker-section { background: linear-gradient(180deg, var(--brand-paper), var(--brand-white) 35%, var(--brand-paper)); }
-.broker-heading h2 > span, .broker-eyebrow { color: var(--brand-purple-ink); }
-.broker-tab { color: var(--brand-ink); border-color: var(--brand-border); }
-.broker-tab[aria-selected="true"] { background: linear-gradient(120deg, #252035, #342848); border-color: #4f396c; color: var(--brand-text); }
 
-.project-main-card { background: radial-gradient(ellipse at 27% 0, #7543d61f, transparent 66%), var(--brand-surface); }
-.project-stat-card, .project-quote-card { background: var(--brand-surface); border-color: #b899f526; }
-.project-main-card h2 > span { color: var(--brand-violet); }
-.project-availability > span { background: var(--brand-cyan); box-shadow: 0 0 10px #3acac855; }
-.project-start-button { background: var(--brand-raised); border-color: #b899f538; }
-.project-start-button:hover { border-color: var(--brand-violet); box-shadow: 0 4px 18px #7543d620; }
-.project-photo { background: #3b2961; }
-.project-photo::after { background: linear-gradient(140deg, #7543d638, #3acac81a); }
-.global-markets-section { background: var(--brand-paper); color: var(--brand-ink); }
-.global-markets-eyebrow { color: var(--brand-purple-ink); }
-.global-markets-intro-details > p, .asset-market-card > p:not(.asset-market-coverage) { color: var(--brand-muted); }
-.asset-market-card { border-color: var(--brand-border); box-shadow: 0 5px 20px #2d164a08; }
-.asset-market-card h3, .asset-market-coverage strong { color: var(--brand-ink); }
-.market-forex, .market-crypto, .market-indices { --market-color: #8c67cc; --market-icon: var(--brand-primary); }
-.market-stocks, .market-commodities { --market-color: #259eaa; --market-icon: var(--brand-cyan-ink); }
-.asset-market-chart stop { stop-color: currentColor; }
-.market-directory { background: var(--brand-white); color: var(--brand-ink); border-color: var(--brand-border); }
-.market-directory-intro, .market-directory li { color: var(--brand-muted); }
 
 
 
