@@ -23,7 +23,7 @@ On PowerShell systems that block npm.ps1, use `npm.cmd` for these commands.
 - `src/` — stylesheets and browser scripts. `npm run assets` builds them into `public/`.
 - `public/images/` — images; credits are in `docs/image-credits.md`.
 
-`npm run dev` watches Tailwind CSS and the content files. After changing a file in
+`npm run dev` watches Tailwind CSS. HTML edits show after a browser refresh. After changing a file in
 `src/` other than `input.css`, run `npm run assets`.
 
 Navigation is configured in `site-map.cjs`. All registered page URLs work with shared
