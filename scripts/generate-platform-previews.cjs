@@ -1,6 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
-const output = path.resolve(__dirname, '../images');
+const output = path.resolve(__dirname, '../public/images');
 const colors = { ink: '#edf3fb', muted: '#8294aa', green: '#20bba8', red: '#dc7d9e', line: '#2b384a', purple: '#9c80e5' };
 const esc = (value) => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const rect = (x, y, width, height, fill, radius = 0, stroke = 'none') => `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="${radius}" fill="${fill}" stroke="${stroke}"/>`;

@@ -1,6 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
-const images = path.join(__dirname, '..', 'images');
+const images = path.join(__dirname, '..', 'public', 'images');
 let svg = fs.readFileSync(path.join(images, 'platform-overview.svg'), 'utf8');
 svg = svg.replace('Aynzenix overview demo platform preview', 'Aynzenix forex brokerage demo workspace')
   .replace('BTC / USD', 'EUR / USD')
