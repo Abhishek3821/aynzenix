@@ -1,9 +1,9 @@
 # Adding a page
 
 All navigation labels, descriptions, preview images, and URLs live in `site-map.cjs`.
-Run `npm run build` after changing that file to regenerate the homepage navbar.
+The header menus read that file directly.
 
-The server shares the homepage header and footer with every registered page.
+Every registered page gets the shared header and footer.
 Until a design is added, each URL shows a simple page with its title and a
 "Page design coming soon" message.
 

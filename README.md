@@ -18,7 +18,8 @@ On PowerShell systems that block npm.ps1, use `npm.cmd` for these commands.
 ## Project layout
 
 - `app/` — Next.js App Router. One catch-all route renders every page.
-- `content/` — shared header and footer, and the homepage markup.
+- `components/layout/` — shared header and footer (React and Tailwind). Menu labels come from `site-map.cjs`.
+- `content/` — homepage markup.
 - `pages/` — one HTML fragment per designed route (not the Next.js Pages Router).
 - `src/` — stylesheets and browser scripts. `npm run assets` builds them into `public/`.
 - `public/images/` — images; credits are in `docs/image-credits.md`.

@@ -1,19 +1,17 @@
-import { getChrome } from '../lib/content';
+import Footer from './layout/footer';
+import Header from './layout/header';
 import PageScripts from './page-scripts';
 
-const html = markup => <div style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: markup }} />;
 const noScripts = [];
 
-/** Shared header and footer around a page that is written in React. */
-export default function SiteFrame({ route, children }) {
-  const { header, footer } = getChrome(route);
-
+/** Header, footer and browser scripts shared by every page. */
+export default function SiteFrame({ route, scripts = noScripts, children }) {
   return (
     <>
-      {html(header)}
+      <Header current={route} />
       {children}
-      {html(footer)}
-      <PageScripts scripts={noScripts} />
+      <Footer home={route === '/' ? '' : '/'} />
+      <PageScripts scripts={scripts} />
     </>
   );
 }
