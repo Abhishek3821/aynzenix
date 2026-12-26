@@ -318,6 +318,9 @@ function initTools() {
 }
 
 /* ---------- 4. Image slider: arrows, dots, swipe, keyboard, gentle autoplay ---------- */
+const dotClass = 'h-[8px] w-[8px] cursor-pointer rounded-[999px] bg-[#ffffff73] [transition:width_.35s,background_.35s] motion-reduce:[transition:none] '
+  + 'aria-[current=true]:w-[26px] aria-[current=true]:bg-white focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-3 focus-visible:outline-white';
+
 function initSlider() {
   const slider = document.getElementById('at-slider');
   if (!slider) return;
@@ -331,6 +334,7 @@ function initSlider() {
   const dots = slides.map((_, i) => {
     const dot = document.createElement('button');
     dot.type = 'button';
+    dot.className = dotClass;
     dot.setAttribute('aria-label', `Show image ${i + 1} of ${count}`);
     dot.addEventListener('click', () => { go(i); restart(); });
     dotsBox.appendChild(dot);
@@ -422,6 +426,7 @@ function initBrand() {
     preview.classList.toggle('is-light', form.querySelector('input[name="at-mode"]:checked').value === 'light');
     preview.setAttribute('aria-label', `Live preview of a trading screen branded ${value}`);
   };
+  form.addEventListener('submit', e => e.preventDefault());
   form.addEventListener('input', update);
   form.addEventListener('change', update);
   update();
