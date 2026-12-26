@@ -11,6 +11,8 @@
   @keyframes companion-logo-turn { from { transform: perspective(650px) rotateY(0deg); } to { transform: perspective(650px) rotateY(360deg); } }
   --animate-kx-flow: kx-flow 3s linear infinite;
   --animate-kx-float: kx-float 6s ease-in-out infinite;
+  --animate-forex-terminal-float: forex-terminal-float 9s ease-in-out infinite;
+  @keyframes forex-terminal-float { 0%, 100% { transform: perspective(1500px) translateY(0) rotateY(-12deg) rotateX(5deg) rotateZ(-3deg); } 50% { transform: perspective(1500px) translateY(-7px) rotateY(-10deg) rotateX(5deg) rotateZ(-2deg); } }
   @keyframes kx-flow { to { stroke-dashoffset: -268; } }
   @keyframes kx-float { 50% { transform: translateY(-12px); } }
 }
