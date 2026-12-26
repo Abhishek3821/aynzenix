@@ -1,0 +1,23 @@
+const bars = [20, 34, 48, 62, 77, 92];
+
+/** `.recurring-section` is used by navigation.js; `#recurring-art` / `#recurring-canvas` by recurring.js. */
+export default function Recurring() {
+  return (
+    <section id="recurring-investing" aria-labelledby="recurring-heading" className="recurring-section relative isolate z-2 grid h-svh min-h-0 grid-cols-2 overflow-hidden [background:radial-gradient(ellipse_at_9%_20%,#b899f526,transparent_53%),radial-gradient(ellipse_at_92%_95%,#3acac812,transparent_47%),var(--brand-paper)] before:pointer-events-none before:absolute before:inset-0 before:-z-1 before:content-[''] before:[background-image:linear-gradient(#9c89b10f_1px,transparent_1px),linear-gradient(90deg,#9c89b10f_1px,transparent_1px)] before:[background-size:64px_64px] before:[mask-image:radial-gradient(ellipse_at_40%_50%,#000_12%,transparent_78%)] after:pointer-events-none after:absolute after:top-[-38vw] after:right-[-26vw] after:-z-1 after:h-[65vw] after:w-[65vw] after:rounded-[50%] after:border after:border-[#ad96c222] after:content-[''] after:[box-shadow:0_0_0_75px_#b5a1c409,0_0_0_150px_#b5a1c406] max-md:grid-cols-1 max-md:grid-rows-[auto_minmax(0,1fr)] max-md:gap-[15px] max-md:pb-5 [.scroll-stack_&]:z-1 [.scroll-stack_&]:rounded-t-[var(--cover-radius,28px)] [.scroll-stack_&]:[box-shadow:0_-24px_70px_#0009,0_-1px_0_#ffffff10] motion-reduce:[.scroll-stack_&]:rounded-none motion-reduce:[.scroll-stack_&]:[box-shadow:none] [@media(max-height:500px)_and_(orientation:landscape)]:grid-cols-2 [@media(max-height:500px)_and_(orientation:landscape)]:grid-rows-[minmax(0,1fr)] [@media(max-height:500px)_and_(orientation:landscape)]:gap-0 [@media(max-height:500px)_and_(orientation:landscape)]:pb-0">
+      <div id="recurring-art" role="img" aria-label="Six rising black graphite pillars with floating dark frames" className={`group pointer-events-none relative h-full min-h-0 w-full select-none overflow-hidden before:pointer-events-none before:absolute before:inset-[6%] before:opacity-50 before:content-[''] before:[background-image:radial-gradient(#a590bf42_.7px,transparent_.7px)] before:[background-size:20px_20px] before:[mask-image:radial-gradient(ellipse,#000,transparent_72%)] max-md:order-2 [@media(max-height:500px)_and_(orientation:landscape)]:order-0`}>
+        <div className="absolute top-[7%] right-[9%] bottom-0 left-[-5%] flex [align-items:end] justify-between gap-[5%] [transform:perspective(1100px)_rotateY(-18deg)] group-[.is-ready]:hidden max-md:top-[10%] max-md:right-[10%] max-md:left-[-2%]" aria-hidden="true">
+          {bars.map((height, order) => (
+            <span key={height} style={{ '--height': `${height}%`, '--order': order }} className="relative h-(--height) w-[13%] [background:repeating-linear-gradient(90deg,#303239_0_1px,#121419_1px_2px,#24262c_2px_3px)] before:absolute before:inset-0 before:content-[''] before:[background:linear-gradient(#ffffff12,#00000000_20%,#00000088)]">
+              <i className="absolute top-[-40px] left-[-8%] h-11 w-[116%] border-[7px] border-[#30343b] bg-(--brand-paper) [box-shadow:inset_0_0_6px_#00000020,0_6px_0_#171a20aa] [transform:skewY(-14deg)] max-md:top-[-26px] max-md:h-[30px] max-md:border-[5px]" />
+            </span>
+          ))}
+        </div>
+        <canvas id="recurring-canvas" className="absolute inset-0 h-full w-full" aria-hidden="true" />
+      </div>
+      <div className={`flex flex-col items-start justify-center py-16 pr-[clamp(30px,6vw,100px)] pl-[3.5vw] max-lg:pr-8 max-md:order-1 max-md:px-[26px] max-md:pt-[clamp(24px,5svh,48px)] max-md:pb-0 [@media(max-height:500px)_and_(orientation:landscape)]:px-6 [@media(max-height:500px)_and_(orientation:landscape)]:py-5`}>
+        <h2 id="recurring-heading" className="text-[clamp(36px,4.4vw,70px)] leading-[1.02] font-[750] tracking-[-2.4px] text-(--brand-ink) max-lg:text-[43px] max-lg:tracking-[-1.8px] max-md:text-[clamp(36px,9vw,52px)] max-md:leading-[1.03] max-md:tracking-[-1.6px] [@media(max-height:500px)_and_(orientation:landscape)]:text-[clamp(28px,8svh,42px)] [@media(max-height:500px)_and_(orientation:landscape)]:tracking-[-1px]">SET IT, AND<br />FORGET IT</h2>
+        <p className="mt-10 max-w-[470px] text-[clamp(12px,1.12vw,16px)] leading-[1.65] text-pretty text-(--brand-muted) max-md:mt-6 max-md:max-w-[440px] max-md:text-[13px] [@media(max-height:500px)_and_(orientation:landscape)]:mt-[18px] [@media(max-height:500px)_and_(orientation:landscape)]:text-[12px] [@media(max-height:500px)_and_(orientation:landscape)]:leading-[1.6]">Make recurring investing part of your routine. Set an amount and a schedule, spread your purchases over time, and manage your investment plan in one place.</p>
+      </div>
+    </section>
+  );
+}
