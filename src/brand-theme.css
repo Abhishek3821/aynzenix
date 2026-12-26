@@ -23,12 +23,9 @@
 }
 
 body { background: var(--brand-background); color: var(--brand-text); }
-.project-section, .platform-gallery-section,
-.academy-section { background-color: var(--brand-background); }
-.global-markets-button,
-.academy-intro > a, .case-actions a { background: var(--brand-primary); color: var(--brand-white); border-color: #b899f559; box-shadow: 0 6px 20px #7543d61f; }
-.global-markets-button:hover,
-.academy-intro > a:hover, .case-actions a:hover { background: var(--brand-primary-hover); }
+.project-section, .platform-gallery-section { background-color: var(--brand-background); }
+.global-markets-button { background: var(--brand-primary); color: var(--brand-white); border-color: #b899f559; box-shadow: 0 6px 20px #7543d61f; }
+.global-markets-button:hover { background: var(--brand-primary-hover); }
 
 .broker-heading h2 { color: var(--brand-ink); }
 .broker-intro-copy { color: var(--brand-muted); }
@@ -45,7 +42,7 @@ body { background: var(--brand-background); color: var(--brand-text); }
 .project-start-button:hover { border-color: var(--brand-violet); box-shadow: 0 4px 18px #7543d620; }
 .project-photo { background: #3b2961; }
 .project-photo::after { background: linear-gradient(140deg, #7543d638, #3acac81a); }
-.global-markets-section, .case-section, .editorial-section { background: var(--brand-paper); color: var(--brand-ink); }
+.global-markets-section { background: var(--brand-paper); color: var(--brand-ink); }
 .global-markets-eyebrow { color: var(--brand-purple-ink); }
 .global-markets-intro-details > p, .asset-market-card > p:not(.asset-market-coverage) { color: var(--brand-muted); }
 .asset-market-card { border-color: var(--brand-border); box-shadow: 0 5px 20px #2d164a08; }
@@ -56,62 +53,8 @@ body { background: var(--brand-background); color: var(--brand-text); }
 .market-directory { background: var(--brand-white); color: var(--brand-ink); border-color: var(--brand-border); }
 .market-directory-intro, .market-directory li { color: var(--brand-muted); }
 
-.academy-panel { background: var(--brand-paper); color: var(--brand-ink); }
-.academy-badge { background: var(--brand-paper); border-color: var(--brand-paper); }
-.academy-badge > span { background: var(--brand-background); border-color: var(--brand-raised); box-shadow: 0 0 0 4px var(--brand-paper); }
-.academy-eyebrow { background: var(--brand-purple-soft); color: var(--brand-purple-ink); }
-.academy-intro > p:not(.academy-eyebrow) { color: var(--brand-muted); }
-.academy-intro > a span, .case-actions a > span { color: var(--brand-white); }
-.academy-dark-card { background: linear-gradient(135deg, var(--brand-raised), var(--brand-surface)); color: var(--brand-text); }
-.academy-dark-card div > p:not(.academy-card-eyebrow) { color: var(--brand-muted-dark); }
-.academy-lime-card, .academy-trading-card { background: radial-gradient(ellipse at 70% 45%, #3acac817, transparent 65%), var(--brand-purple-soft); color: var(--brand-ink); }
-.academy-market-symbol { color: var(--brand-purple-ink); background: #ffffff59; border-color: #7543d629; }
-.academy-market-symbol > span, .academy-card-eyebrow { opacity: 1; }
-.academy-market-caption { color: var(--brand-purple-ink); border-color: #7543d626; }
-.academy-market-caption > span:last-child { opacity: 1; }
-.academy-candle-key, .academy-candle-key::before { background: var(--brand-cyan-ink); }
 
-.course-section { background: radial-gradient(ellipse at 15% 100%, #7543d61f, transparent 60%), linear-gradient(var(--brand-background), #181726); color: var(--brand-text); }
-.course-eyebrow, .course-quote-mark { color: var(--brand-violet); }
-.course-intro h2 > span { color: #d3c2ef; }
-.course-description, .course-quote-card > p { color: var(--brand-muted-dark); }
-.course-quote-card { background: var(--brand-surface); border-color: #b899f521; }
-.course-primary { background: var(--brand-primary); color: var(--brand-white); }
-.course-secondary, .course-portfolio-card, .course-balance-card { background: var(--brand-paper); color: var(--brand-ink); border-color: var(--brand-border); }
-.course-demo-balance { background: linear-gradient(110deg, var(--brand-primary), #8052c9); }
-.course-demo-balance > span, .course-demo-balance svg { color: #ede4ff; }
-.course-demo-balance strong { color: var(--brand-white); }
-.course-list-title, .course-market-status, .course-market-row > span { color: var(--brand-muted); }
-.course-asset-list li, .course-asset-list li > span:last-child, .course-market-row strong { color: var(--brand-ink); }
-.course-asset-dot { background: var(--brand-violet); }
-.asset-dot-blue, .asset-dot-green { background: var(--brand-cyan); }
-.course-market-status > span { background: var(--brand-cyan-ink); }
-.course-market-row { border-color: var(--brand-border); }
-.course-market-row svg path { stroke: var(--brand-cyan-ink); }
-.course-pulse-chart > path:last-child { stroke: var(--brand-primary); }
-.course-pulse-chart stop { stop-color: var(--brand-primary); }
-.course-lime-card { background: linear-gradient(135deg, #ede4ff, #e6dcf7); color: var(--brand-ink); }
-.course-lime-mark { color: var(--brand-primary); }
-.course-lime-card p { color: var(--brand-purple-ink); }
-.course-photo-icon { background: var(--brand-surface); color: var(--brand-text); }
-.course-team-photo::after { background: linear-gradient(transparent 55%, #0b0c14c9); }
-.course-demo-note, .course-brand-signature span { color: var(--brand-muted-dark); }
 
-.case-introduction, .case-copy h2 > span { color: var(--brand-purple-ink); }
-.case-introduction > span { background: var(--brand-primary); box-shadow: 0 0 0 4px #7543d612; }
-.case-lead, .case-benefit p, .case-actions > span { color: var(--brand-muted); }
-.case-benefits, .case-benefit { border-color: var(--brand-border); }
-.case-benefit-icon { background: var(--brand-purple-soft); color: var(--brand-primary); }
-.case-highlight { outline-color: var(--brand-paper); }
-.case-highlight-lime { background: #e7dcfb; color: var(--brand-purple-ink); }
-.case-highlight-orange { background: var(--brand-cyan-soft); color: #21575d; }
-.case-highlight > span { opacity: 1; }
-.editorial-header > p { color: var(--brand-muted); }
-.editorial-header h2 span { color: var(--brand-purple-ink); }
-.editorial-orange, .editorial-green, .editorial-gold, .editorial-forest { --editorial-tint: #9470ce; }
-.editorial-yellow, .editorial-blue, .editorial-mint { --editorial-tint: #69bfca; }
-.editorial-image img { filter: saturate(.65); }
-.editorial-image::after { opacity: .18; }
 
 
 /* Space for the floating header. */
