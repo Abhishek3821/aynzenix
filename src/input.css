@@ -1,8 +1,6 @@
 @import "tailwindcss";
 /* AynX Trader page styles (all scoped to .at-page). Bundled here so the page needs no server restart. */
 @import "./aynx-trader.css";
-/* PAMM styles ship in the shared bundle, including on already running servers. */
-@import "./pamm.css";
 
 @theme {
   --font-sans: Arial, Helvetica, sans-serif;
