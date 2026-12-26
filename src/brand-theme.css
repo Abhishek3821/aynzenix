@@ -23,20 +23,12 @@
 }
 
 body { background: var(--brand-background); color: var(--brand-text); }
-.hero, .companion-section, .project-section, .platform-gallery-section,
+.companion-section, .project-section, .platform-gallery-section,
 .academy-section { background-color: var(--brand-background); }
-.hero::before { background: radial-gradient(ellipse at 79% 28%, #7543d62b, transparent 48%), radial-gradient(ellipse at 65% 66%, #3acac812, transparent 45%); }
-.hero-button-primary, .companion-cta a, .global-markets-button,
+.companion-cta a, .global-markets-button,
 .academy-intro > a, .case-actions a { background: var(--brand-primary); color: var(--brand-white); border-color: #b899f559; box-shadow: 0 6px 20px #7543d61f; }
-.hero-button-primary:hover, .companion-cta a:hover, .global-markets-button:hover,
+.companion-cta a:hover, .global-markets-button:hover,
 .academy-intro > a:hover, .case-actions a:hover { background: var(--brand-primary-hover); }
-.headline-gradient { background-image: linear-gradient(105deg, var(--brand-violet), #aa83ec 48%, var(--brand-cyan)); }
-.hero-description, .hero-kicker { color: var(--brand-muted-dark); }
-.hero-assurance span { background: var(--brand-cyan); }
-.forex-symbol, .index-symbol { color: var(--brand-cyan); background: #3acac812; }
-.crypto-symbol { color: var(--brand-violet); background: #b899f512; }
-.market-quote small { color: var(--brand-positive); }
-.market-quote small.negative { color: var(--brand-negative); }
 
 .recurring-section { background: radial-gradient(ellipse at 9% 20%, #b899f526, transparent 53%), radial-gradient(ellipse at 92% 95%, #3acac812, transparent 47%), var(--brand-paper); }
 .recurring-copy h2, .broker-heading h2 { color: var(--brand-ink); }
@@ -163,6 +155,3 @@ body { padding-top: 110px; }
 
 /* Home: the hero runs behind the floating header, so no dark strip shows around it. */
 body:has(.hero) { padding-top: 0; }
-.hero { padding-top: 110px; }
-@media (max-width: 1023px) { .hero { padding-top: 94px; } }
-@media (max-width: 600px) { .hero { padding-top: 88px; } }

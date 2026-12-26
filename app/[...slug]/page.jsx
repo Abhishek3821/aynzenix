@@ -10,10 +10,10 @@ export const dynamicParams = false;
 const converted = route => fs.existsSync(path.join(process.cwd(), 'app', route, 'page.jsx'));
 
 export function generateStaticParams() {
-  return [{ slug: [] }, ...pages.filter(page => !converted(page.route)).map(page => ({ slug: page.route.slice(1).split('/') }))];
+  return pages.filter(page => !converted(page.route)).map(page => ({ slug: page.route.slice(1).split('/') }));
 }
 
-const routeOf = async params => `/${((await params).slug || []).join('/')}`;
+const routeOf = async params => `/${((await params).slug).join('/')}`;
 
 export async function generateMetadata({ params }) {
   return { title: getPage(await routeOf(params))?.title };
