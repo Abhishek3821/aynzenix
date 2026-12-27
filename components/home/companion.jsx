@@ -20,13 +20,13 @@ export default function Companion() {
   return (
     <section id="ai-companion" aria-labelledby="companion-heading" className="relative z-2 bg-(--brand-background) px-[clamp(18px,2.5vw,48px)] py-[clamp(28px,4svh,48px)] max-md:px-[18px] max-md:pt-7 max-md:pb-[52px] max-[23.1875rem]:px-3.5">
       <div className="relative mx-auto grid h-[clamp(600px,78svh,760px)] w-full grid-cols-[1fr_1.1fr_1.1fr_1fr] grid-rows-[1fr_1.15fr_1.4fr_.8fr] gap-[clamp(12px,1.2vw,20px)] max-md:h-auto max-md:grid-cols-2 max-md:grid-rows-[280px_auto_110px_130px_200px_210px_76px] max-md:gap-3 max-[23.1875rem]:gap-2.5">
-        <article className={`${card} ${plain} ${padding} col-[1] row-[1/3] flex flex-col items-start max-md:row-[3/5]`}>
+        <article data-reveal="left" data-tilt className={`${card} ${plain} ${padding} col-[1] row-[1/3] flex flex-col items-start max-md:row-[3/5]`}>
           <svg className="mb-5 shrink-0 [filter:drop-shadow(0_0_9px_#b6a0ff30)] max-lg:mb-[15px] max-lg:size-[29px]" width="37" height="37" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M9 14c0-7 8-10 15-7 6 3 6 11 1 14-3 2-6 1-8 5l-3 7" stroke="#b7a1f9" strokeWidth="6" strokeLinecap="round" /><circle className="fill-(--brand-cyan)" cx="8" cy="19" r="4" /></svg>
           <h3 className="text-[clamp(19px,2.6vw,32px)] leading-[1.06] font-semibold tracking-[-1.1px] max-lg:text-[24px] max-md:text-[clamp(22px,6vw,28px)] max-[23.1875rem]:text-[22px]">Effortless<br />market<br />perspective.</h3>
           <p className="mt-auto pt-5 text-[11px] leading-[1.6] text-(--brand-muted-dark) max-lg:text-[10px]">A little clarity.<br />A bigger picture.</p>
         </article>
 
-        <div className={`${card} ${padding} col-[2/4] row-[1/3] text-center [background:radial-gradient(ellipse_at_50%_100%,#b899f54d,transparent_70%),linear-gradient(125deg,#7543d6,#5f3aab)] max-md:col-[1/3] max-md:row-[1] max-md:pt-[27px] max-[23.1875rem]:pt-7`}>
+        <div data-reveal="deep" className={`${card} ${padding} col-[2/4] row-[1/3] text-center [background:radial-gradient(ellipse_at_50%_100%,#b899f54d,transparent_70%),linear-gradient(125deg,#7543d6,#5f3aab)] max-md:col-[1/3] max-md:row-[1] max-md:pt-[27px] max-[23.1875rem]:pt-7`}>
           <p className="mt-[3px] flex items-center justify-center gap-[7px] text-[8px] leading-none font-medium tracking-[1px] text-[#e0cdfb] max-lg:text-[6px] max-lg:tracking-[.6px] max-md:text-[7px] max-md:tracking-[.8px]"><span className="text-[19px]" aria-hidden="true">✦</span> AYNZENIX INTELLIGENCE</p>
           <h2 id="companion-heading" className="mt-[18px] text-[clamp(28px,3.5vw,46px)] leading-[1.06] font-normal tracking-[-1.6px] text-[#faf4ff] max-lg:text-[clamp(28px,3.8vw,36px)] max-md:text-[clamp(31px,8.5vw,41px)] max-md:tracking-[-1px]">Your AI Trading<br />Companion</h2>
         </div>
@@ -39,18 +39,18 @@ export default function Companion() {
           </div>
         </div>
 
-        <div className={`${card} ${plain} ${padding} col-[4] row-[1] flex items-center justify-center gap-4 max-md:col-[2] max-md:row-[3]`} aria-hidden="true">
+        <div data-reveal="right" data-tilt className={`${card} ${plain} ${padding} col-[4] row-[1] flex items-center justify-center gap-4 max-md:col-[2] max-md:row-[3]`} aria-hidden="true">
           <span className={`aspect-square w-[45px] rounded-[50%] text-(--brand-text) ${orbGradient} [box-shadow:inset_0_1px_3px_#fff8,0_7px_13px_#0004] max-md:w-[38px]`} />
           <span className="h-px w-[33px] bg-[#63596e88] max-md:w-6" />
         </div>
 
-        <article className={`${card} ${plain} ${padding} col-[4] row-[2] flex flex-col justify-center text-center max-md:col-[2] max-md:row-[4]`}>
+        <article data-reveal="right" data-tilt className={`${card} ${plain} ${padding} col-[4] row-[2] flex flex-col justify-center text-center max-md:col-[2] max-md:row-[4]`}>
           <strong className="text-[clamp(32px,3.8vw,49px)] font-medium tracking-[-2px] text-[#d5caed] max-md:text-[37px]">AI</strong>
           <p className="mt-[11px] text-[7px] leading-[1.6] tracking-[1px] text-[#8f86aa] max-md:mt-2 max-md:text-[6px]">MORE CONTEXT.<br />CLEARER PERSPECTIVE.</p>
           <div className="pointer-events-none absolute inset-[28%_17%] border-x border-[#a891d526]" aria-hidden="true" />
         </article>
 
-        <article className={`${card} ${plain} ${padding} col-[1] row-[3] flex flex-col items-center justify-center text-center max-md:row-[5]`}>
+        <article data-reveal="left" data-tilt className={`${card} ${plain} ${padding} col-[1] row-[3] flex flex-col items-center justify-center text-center max-md:row-[5]`}>
           <strong className="text-[clamp(30px,3.8vw,49px)] leading-none font-medium tracking-[-2px] text-(--brand-cyan) max-md:text-[40px]">360°</strong>
           <p className="mt-2.5 text-[9px] text-[#9c92af] max-md:text-[8px]">A world of possibilities.</p>
           <div className="mt-[23px] flex pl-[9px] max-md:mt-5" aria-label="Forex, digital assets, and equities">
@@ -60,19 +60,19 @@ export default function Companion() {
           </div>
         </article>
 
-        <div className={`${card} ${plain} col-[1] row-[4] grid place-items-center p-3.5 max-lg:p-[19px] max-md:col-[1/3] max-md:row-[7] max-md:p-3.5 max-[23.1875rem]:p-[15px]`}>
+        <div data-reveal="left" className={`${card} ${plain} col-[1] row-[4] grid place-items-center p-3.5 max-lg:p-[19px] max-md:col-[1/3] max-md:row-[7] max-md:p-3.5 max-[23.1875rem]:p-[15px]`}>
           <a href="#ai-capabilities" className="inline-flex items-center justify-center gap-2 rounded-[30px] bg-(--brand-primary) px-3.5 py-3 text-[clamp(9px,.85vw,11px)] whitespace-nowrap text-(--brand-white) [box-shadow:0_6px_20px_#7543d61f] [transition:box-shadow_.2s] hover:bg-(--brand-primary-hover) hover:[box-shadow:inset_0_1px_0_#d1b4ff88,0_3px_24px_#7c41dd55] max-lg:px-2.5 max-lg:py-[11px] max-md:px-[22px] max-md:py-3 max-md:text-[11px]"><span aria-hidden="true">✦</span> Explore the tools <span aria-hidden="true">↗</span></a>
         </div>
 
         {features.map(item => (
-          <article key={item.title} id={item.id} className={`${feature} ${item.place}`}>
+          <article key={item.title} id={item.id} data-reveal="rise" data-tilt className={`${feature} ${item.place}`}>
             <span className={`${featureIcon} ${item.tone}`} aria-hidden="true">{item.symbol}</span>
             <h3 className={heading}>{item.title}</h3>
             <p className={small}>{item.text}</p>
           </article>
         ))}
 
-        <article className={`${card} ${plain} col-[4] row-[3/5] flex flex-col justify-between p-[clamp(18px,2.2vw,29px)] max-lg:p-[18px] max-md:col-[2] max-md:row-[6] max-[23.1875rem]:p-[15px]`}>
+        <article data-reveal="right" data-tilt className={`${card} ${plain} col-[4] row-[3/5] flex flex-col justify-between p-[clamp(18px,2.2vw,29px)] max-lg:p-[18px] max-md:col-[2] max-md:row-[6] max-[23.1875rem]:p-[15px]`}>
           <div><h3 className={heading}>Connected thinking.</h3><p className={`mt-[9px] ${small}`}>A world of insights,<br />brought together.</p></div>
           <div className="relative mt-[18px] h-[155px] min-h-[100px] max-md:mt-3 max-md:h-[100px] max-md:min-h-[86px]" aria-hidden="true">
             <span className={`${track} top-[45%] left-[2%] w-[76%] [transform:rotate(-39deg)]`} />

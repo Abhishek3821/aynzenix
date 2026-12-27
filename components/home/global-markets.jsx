@@ -27,7 +27,7 @@ const directory = [
 ];
 
 const eyebrow = 'text-[10px] leading-[1.4] font-semibold tracking-[1px] text-(--brand-purple-ink)';
-const card = 'flex min-h-[325px] min-w-0 flex-col rounded-[13px] border border-(--brand-border) px-[clamp(13px,1.25vw,21px)] pt-[clamp(15px,1.45vw,24px)] pb-[17px] [background:radial-gradient(ellipse_at_50%_110%,color-mix(in_srgb,var(--market-color)_7%,transparent),transparent_65%),#fff] [box-shadow:0_5px_20px_#2d164a08] [transition:border-color_.25s,transform_.25s] motion-reduce:[transition:none] [&:hover]:[border-color:color-mix(in_srgb,var(--market-color)_35%,transparent)] [&:hover]:[transform:translateY(-4px)] motion-reduce:[&:hover]:[transform:none] max-[75rem]:min-h-[315px] max-[75rem]:px-3.5 max-[75rem]:pt-[18px] max-[75rem]:pb-[15px] max-[56.25rem]:min-h-[300px] max-[37.5rem]:min-h-[305px] max-[37.5rem]:px-4 max-[37.5rem]:pt-[19px] max-[37.5rem]:pb-4 max-[37.5rem]:last:col-span-full max-[37.5rem]:last:min-h-[280px] max-[23.1875rem]:px-3';
+const card = 'relative flex min-h-[325px] min-w-0 flex-col rounded-[13px] border border-(--brand-border) px-[clamp(13px,1.25vw,21px)] pt-[clamp(15px,1.45vw,24px)] pb-[17px] [background:radial-gradient(ellipse_at_50%_110%,color-mix(in_srgb,var(--market-color)_7%,transparent),transparent_65%),#fff] [box-shadow:0_5px_20px_#2d164a08] [transition:border-color_.25s] motion-reduce:[transition:none] [&:hover]:[border-color:color-mix(in_srgb,var(--market-color)_35%,transparent)] max-[75rem]:min-h-[315px] max-[75rem]:px-3.5 max-[75rem]:pt-[18px] max-[75rem]:pb-[15px] max-[56.25rem]:min-h-[300px] max-[37.5rem]:min-h-[305px] max-[37.5rem]:px-4 max-[37.5rem]:pt-[19px] max-[37.5rem]:pb-4 max-[37.5rem]:last:col-span-full max-[37.5rem]:last:min-h-[280px] max-[23.1875rem]:px-3';
 const cardIcon = 'mb-[19px] grid size-10 shrink-0 place-items-center rounded-[50%] bg-(--market-icon) text-[29px] leading-none font-normal text-[#f5fff7] [box-shadow:inset_0_1px_2px_#ffffff24] max-[37.5rem]:mb-4 max-[37.5rem]:size-[37px] max-[37.5rem]:text-[27px]';
 const cardTitle = 'text-[clamp(15px,1.25vw,20px)] leading-[1.25] font-medium tracking-[-.35px] text-(--brand-ink) max-[56.25rem]:text-[19px] max-[37.5rem]:text-[18px] max-[23.1875rem]:text-[16px]';
 const cardText = 'mt-3 min-h-[62px] text-[clamp(10px,.85vw,13px)] leading-[1.75] text-(--brand-muted) max-[75rem]:text-[11px] max-[56.25rem]:min-h-12 max-[56.25rem]:text-[12px] max-[37.5rem]:mt-2.5 max-[37.5rem]:min-h-[57px] max-[37.5rem]:text-[11px] max-[37.5rem]:[article:last-child>&]:min-h-0 max-[23.1875rem]:text-[10px]';
@@ -39,7 +39,7 @@ export default function GlobalMarkets() {
   return (
     <section id="global-markets" aria-labelledby="global-markets-heading" className="relative z-2 bg-(--brand-paper) px-[clamp(24px,3vw,56px)] pt-[65px] pb-[35px] text-(--brand-ink) max-[56.25rem]:px-[26px] max-[56.25rem]:pt-11 max-[56.25rem]:pb-[30px] max-[37.5rem]:px-5 max-[37.5rem]:pt-10 max-[37.5rem]:pb-[26px] max-[23.1875rem]:px-4">
       <div className="mx-auto grid max-w-[1740px] grid-cols-[minmax(230px,1.65fr)_repeat(5,minmax(0,1fr))] gap-[clamp(12px,1.25vw,22px)] max-[75rem]:grid-cols-5 max-[75rem]:gap-3.5 max-[56.25rem]:grid-cols-3 max-[37.5rem]:grid-cols-2 max-[37.5rem]:gap-3">
-        <div className="self-center pt-1.5 pr-[13px] pb-[5px] max-[75rem]:col-span-full max-[75rem]:mb-3 max-[75rem]:grid max-[75rem]:grid-cols-[1fr_1fr] max-[75rem]:gap-[30px] max-[75rem]:pr-0 max-[56.25rem]:mb-[15px] max-[37.5rem]:mb-[17px] max-[37.5rem]:block">
+        <div data-reveal="rise" className="self-center pt-1.5 pr-[13px] pb-[5px] max-[75rem]:col-span-full max-[75rem]:mb-3 max-[75rem]:grid max-[75rem]:grid-cols-[1fr_1fr] max-[75rem]:gap-[30px] max-[75rem]:pr-0 max-[56.25rem]:mb-[15px] max-[37.5rem]:mb-[17px] max-[37.5rem]:block">
           <div>
             <p className={eyebrow}>GLOBAL MARKETS</p>
             <h2 id="global-markets-heading" className="mt-[15px] text-[clamp(24px,2vw,36px)] leading-[1.2] font-medium tracking-[-.75px] max-[75rem]:text-[30px] max-[37.5rem]:mt-3">Trade a Wide Range<br />of Global Markets</h2>
@@ -50,7 +50,7 @@ export default function GlobalMarkets() {
           </div>
         </div>
         {markets.map(market => (
-          <article key={market.key} className={`${card} ${tones[market.key]}`}>
+          <article key={market.key} data-reveal="flip" data-tilt className={`${card} ${tones[market.key]}`}>
             <span className={cardIcon} aria-hidden="true">{icons[market.key]}</span>
             <h3 className={cardTitle}>{market.title}</h3>
             <p className={cardText}>{market.text}</p>

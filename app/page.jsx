@@ -6,6 +6,7 @@ import CourseSection from '../components/home/course-section';
 import EditorialSection from '../components/home/editorial-section';
 import GlobalMarkets from '../components/home/global-markets';
 import Hero from '../components/home/hero';
+import HomeMotion from '../components/home/motion';
 import PlatformGallery from '../components/home/platform-gallery';
 import Project from '../components/home/project';
 import Recurring from '../components/home/recurring';
@@ -18,7 +19,7 @@ const scripts = ['globe', 'recurring', 'broker-tabs', 'platform-gallery', 'acade
 export default function HomePage() {
   return (
     <SiteFrame route="/" scripts={scripts}>
-      <main id="home" className="[&.scroll-stack]:relative [&.scroll-stack]:isolate">
+      <main id="home" className="overflow-x-clip [&.scroll-stack]:relative [&.scroll-stack]:isolate">
         <Hero />
         <Recurring />
         <Companion />
@@ -30,6 +31,7 @@ export default function HomePage() {
         <CourseSection />
         <CaseSection />
         <EditorialSection />
+        <HomeMotion />
       </main>
     </SiteFrame>
   );

@@ -1,37 +1,46 @@
+import { h2, section, wrap } from './ui';
+
 // Tabs built from radio buttons, so they work without JavaScript.
 const teams = [
-  { id: 'ops', label: 'Operations', title: 'Keep requests moving', points: ['See new accounts and funding requests together', 'Find a client and their history quickly', 'Hand work over without losing context'], image: ['project-team.jpg', 1200, 720, 'A team working together on laptops.'], figure: ['Open requests', '24'], show: 'group-has-[#kx-r-ops:checked]/teams:grid' },
-  { id: 'comp', label: 'Compliance', title: 'Know what has been checked', points: ['Review documents next to the client profile', 'Track which verifications are still open', 'Keep a record of each decision'], image: ['vortex-institutional.jpg', 720, 480, 'Office towers seen from below.'], figure: ['Checks waiting', '18'], show: 'group-has-[#kx-r-comp:checked]/teams:grid' },
-  { id: 'part', label: 'Partners', title: 'Grow with your partners', points: ['View each introducing broker and their clients', 'Follow commission activity', 'Spot which partnerships are active'], image: ['vortex-city.jpg', 720, 480, 'A busy city street between tall buildings.'], figure: ['Sample partners', '36'], show: 'group-has-[#kx-r-part:checked]/teams:grid' },
+  { id: 'ops', label: 'Operations', title: 'Keep requests moving', text: 'New accounts and funding requests arrive in one queue, with the client’s history a click away.', points: ['One queue for accounts and funding', 'Notes that travel with the client', 'Clear hand-over between shifts'], image: ['office', 'People working together at a long desk in an open office.'], stat: ['24', 'open requests'], show: 'group-has-[#kx-r-ops:checked]/teams:grid' },
+  { id: 'comp', label: 'Compliance', title: 'Know what has been checked', text: 'Documents sit beside the profile, so reviewers see the whole picture before they decide.', points: ['Open verifications at a glance', 'A record of each decision', 'Reminders for expiring documents'], image: ['documents', 'Hands sorting documents next to a calculator.'], stat: ['18', 'checks waiting'], show: 'group-has-[#kx-r-comp:checked]/teams:grid' },
+  { id: 'sales', label: 'Sales and partners', title: 'Grow with your partners', text: 'See each introducing broker, their clients and which relationships are active this month.', points: ['Partner trees and commission activity', 'Follow-ups assigned to a person', 'Spot clients who have gone quiet'], image: ['meeting', 'Two colleagues celebrating a result in a meeting.'], stat: ['36', 'active partners'], show: 'group-has-[#kx-r-sales:checked]/teams:grid' },
 ];
 
 export default function Teams() {
   return (
-    <>
-      <fieldset className="mb-[34px] flex flex-wrap justify-center gap-2.5">
-        <legend className="sr-only">Choose a team</legend>
-        {teams.map(({ id, label }, i) => (
-          <label key={id} className="cursor-pointer rounded-[40px] border border-[#b899f540] px-[26px] py-3 text-[14px] font-semibold has-checked:border-[#7543d6] has-checked:bg-[#7543d6] has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-[#3acac8]">
-            <input className="pointer-events-none absolute opacity-0" type="radio" name="kx-role" id={`kx-r-${id}`} defaultChecked={i === 0} />{label}
-          </label>
-        ))}
-      </fieldset>
-      {teams.map(({ id, title, points, image: [src, width, height, alt], figure: [caption, value], show }) => (
-        <div key={id} data-team-panel={id} className={`mx-auto hidden max-w-[1100px] grid-cols-[1.2fr_.8fr] items-center gap-10 rounded-[22px] bg-[#191a2e] p-[clamp(24px,4vw,56px)] max-lg:grid-cols-[minmax(0,1fr)] ${show}`}>
-          <div>
-            <h3 className="text-[clamp(18px,1.5vw,23px)] font-semibold tracking-[-.02em]">{title}</h3>
-            <ul>
-              {points.map(point => <li key={point} className="relative mt-[18px] pl-[30px] leading-[1.6] text-[#c9c3d8] before:absolute before:top-[.5em] before:left-0 before:size-3 before:rounded before:bg-[#3acac8]">{point}</li>)}
-            </ul>
+    <section aria-labelledby="core-teams-heading" className={`${section} group/teams`}>
+      <div className={wrap}>
+        <h2 id="core-teams-heading" className={`${h2} mx-auto max-w-[680px] text-center`}>Each team sees what it needs</h2>
+        <fieldset className="mx-auto mt-8 flex w-fit flex-wrap justify-center gap-1 rounded-[30px] border border-(--brand-border) bg-white p-1.5">
+          <legend className="sr-only">Choose a team</legend>
+          {teams.map(({ id, label }, i) => (
+            <label key={id} className="cursor-pointer rounded-full px-5 py-2.5 text-[14px] font-semibold text-(--brand-muted) has-checked:bg-(--brand-primary) has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-(--brand-primary)">
+              <input className="sr-only" type="radio" name="kx-role" id={`kx-r-${id}`} defaultChecked={i === 0} />{label}
+            </label>
+          ))}
+        </fieldset>
+
+        {teams.map(({ id, title, text, points, image: [src, alt], stat: [value, caption], show }) => (
+          <div key={id} className={`mt-10 hidden grid-cols-2 items-center gap-[clamp(28px,5vw,72px)] max-lg:grid-cols-[minmax(0,1fr)] ${show}`}>
+            <figure className="relative">
+              <img className="block aspect-4/3 w-full rounded-[28px] object-cover max-md:rounded-[20px]" src={`/images/core/${src}.jpg`} alt={alt} width="1200" height="900" loading="lazy" decoding="async" />
+              <figcaption className="absolute right-4 bottom-4 rounded-2xl bg-white px-5 py-3 shadow-[0_14px_34px_#1a102e33]"><span className="block text-[30px] leading-none font-bold text-(--brand-primary)">{value}</span><span className="text-[12px] text-(--brand-muted)">{caption} (demo)</span></figcaption>
+            </figure>
+            <div>
+              <h3 className="text-[clamp(24px,2.6vw,34px)] leading-tight font-bold tracking-[-.025em]">{title}</h3>
+              <p className="mt-4 max-w-[480px] text-[16px] leading-[1.7] text-(--brand-muted)">{text}</p>
+              <ul className="mt-6 grid gap-3">
+                {points.map(point => (
+                  <li key={point} className="flex items-center gap-3 rounded-2xl border border-(--brand-border) bg-white px-4 py-3.5 text-[14px] font-semibold">
+                    <svg className="size-5 shrink-0 text-(--brand-primary)" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12 5 5L19 7" /></svg>{point}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-          <figure className="relative min-w-0">
-            <img className="block aspect-4/3 h-full w-full rounded-[18px] object-cover" src={`/images/${src}`} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
-            <figcaption className="absolute bottom-3.5 left-3.5 grid gap-0.5 rounded-[14px] bg-[#0b0c14e6] px-[18px] py-3.5 text-[12px] text-[#c9c3d8]">
-              {caption}<b className="text-[28px] text-white">{value}</b><small className="text-[10px] text-[#9a93ad]">Demo figure</small>
-            </figcaption>
-          </figure>
-        </div>
-      ))}
-    </>
+        ))}
+      </div>
+    </section>
   );
 }

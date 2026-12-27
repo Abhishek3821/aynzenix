@@ -1,16 +1,34 @@
-import { actions, arrow, button, kicker, primary, text, title, wrap } from './shared';
+import { body, inner, lead, light, panel, primary, screen, secondary, title } from './shared';
+
+const links = [
+  ['Trade distribution', 'Each position is split by investor share.'],
+  ['Performance reporting', 'Managers and investors see the same record.'],
+  ['Account management', 'Deposits, withdrawals and permissions in one flow.'],
+];
 
 export default function Orbit() {
   return (
-    <section className={`${wrap} grid grid-cols-[1fr_1fr] items-center gap-[clamp(24px,4vw,64px)] border-b border-[#39304b] max-[50.0625rem]:grid-cols-[1fr] max-[50.0625rem]:gap-6`} aria-labelledby="pamm-engine-heading">
-      <figure className="w-full min-w-0 bg-[radial-gradient(ellipse,#39216a66,transparent_70%)] max-[50.0625rem]:m-auto max-[50.0625rem]:w-[min(100%,360px)] max-[50.0625rem]:max-w-[450px]"><img className="block aspect-6/5 h-auto max-h-[320px] w-full object-contain max-[50.0625rem]:max-h-[260px]" src="/images/hero-pamm-art.svg" alt="Purple PAMM allocation sculpture with interconnected allocation rings" width="1200" height="1000" loading="lazy" /></figure>
-      <div className="min-w-0">
-        <span className={kicker}>One engine. Every allocation.</span>
-        <h2 id="pamm-engine-heading" className={`${title} mb-[22px] scroll-mt-[125px]`}>A smarter orbit<br />for your capital.</h2>
-        <p className={`${text} mb-7 max-w-[580px] text-[14px]`}>Connect money managers and investors through one allocation engine. Bring trade distribution, performance reporting and account management into a clearer workflow.</p>
-        <div className={actions}>
-          <a className={primary} href="#pamm-features">Explore features {arrow}</a>
-          <a className={`${button} border-[#565064] bg-transparent`} href="/contact">Let’s talk {arrow}</a>
+    <section className={`${screen} ${light}`} aria-labelledby="pamm-engine-heading">
+      <div className={`${inner} grid grid-cols-2 gap-[clamp(14px,4vw,64px)] max-md:flex`}>
+        {/* The artwork has its own dark background, so it sits in a dark tile. */}
+        <figure className="relative min-h-[200px] overflow-hidden rounded-[28px] bg-[#15121e] max-md:flex-1 max-md:[@media(max-height:760px)]:min-h-[140px]">
+          <img className="absolute inset-0 h-full w-full object-contain p-3" src="/images/hero-pamm-art.svg" alt="Purple PAMM allocation sculpture with interconnected allocation rings" width="1200" height="1000" loading="lazy" />
+        </figure>
+        <div className="flex min-w-0 flex-col">
+          <h2 id="pamm-engine-heading" className={title}>One engine behind every allocation.</h2>
+          <p className={`${lead} mt-[clamp(8px,2svh,18px)]`}>Connect money managers and investors through one allocation engine, with a clearer workflow from trade to report.</p>
+          <ul className="my-[clamp(10px,3svh,28px)] grid flex-1 gap-[clamp(8px,1.4svh,14px)] max-md:flex-none">
+            {links.map(([name, text]) => (
+              <li key={name} className={`${panel} flex flex-col justify-center border-l-4 border-l-(--brand-primary) px-[clamp(16px,2vw,28px)] py-2.5`}>
+                <h3 className="text-[clamp(15px,1.5vw,22px)]">{name}</h3>
+                <p className={body}>{text}</p>
+              </li>
+            ))}
+          </ul>
+          <div className="flex flex-wrap gap-3">
+            <a className={primary} href="#pamm-features">Explore features</a>
+            <a className={secondary} href="/contact">Let’s talk</a>
+          </div>
         </div>
       </div>
     </section>

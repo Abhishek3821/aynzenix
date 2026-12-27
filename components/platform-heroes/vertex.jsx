@@ -1,23 +1,25 @@
-import { button, hero, overlay, page, primary } from './styles';
+import { lead, Screen, secondary } from '../platforms/shared';
+
+// The photo is 2200 x 1468. It is sized so it always covers the screen, and placed so the summit
+// (48.7% across, 48.1% down) stays in the middle at 56% of the height. The headline sits between
+// the photo and a cut-out of the ridge (rows 560 to 1060), so the summit stands in front of it.
+const scene = 'absolute left-[calc(50%-var(--w)*.487)] h-auto w-(--w) max-w-none';
 
 export default function VertexHero() {
   return (
-    <main className={page}>
-      <section aria-labelledby="vertex-heading" className={`${hero} ${overlay} h-(--hc-h) bg-[#10142a] text-white after:[background:linear-gradient(#10142acf,#10142a55_45%,transparent_75%)] max-md:h-[760px]`}>
-        <img className="absolute inset-0 h-full w-full object-cover" src="/images/hero-vertex-art.svg" alt="Abstract sculptural market waves in layered purple and cyan." width="1200" height="1000" fetchPriority="high" />
-        <div className="relative z-1 mx-auto max-w-[1100px] px-[30px] py-[65px] text-center max-md:px-[22px] max-md:pt-[60px] max-md:pb-10">
-          <span className="inline-block rounded-[10px] border border-[#cbb9e84d] bg-[#b899f521] px-3.5 py-[7px] text-[16px] text-[#eadffb] backdrop-blur-[8px] max-md:px-[13px] max-md:text-[13px]">VertexFX</span>
-          <h1 id="vertex-heading" className="mt-[23px] text-[clamp(38px,4.2vw,70px)] leading-[1.06] font-normal tracking-[-.04em] max-md:mt-6 max-md:text-[clamp(37px,9vw,56px)]">A different dimension<br />of trading technology.</h1>
-          <p className="mt-[22px] text-[14px] leading-[1.8] text-[#c8c3d8] max-md:text-[12px]">Explore a flexible trading perspective for your business.<br className="max-md:hidden" />A workspace for the way your next chapter takes shape.</p>
-          <div className="mt-7 flex flex-wrap justify-center gap-3 max-md:mt-[23px] max-md:gap-2.5">
-            <a className={`${button} ${primary}`} href="/contact">Discuss your platform</a>
-            <a className={`${button} border-[#cab4e575] bg-[#0b0c1433]`} href="/documentation">Explore the ecosystem <span aria-hidden="true">↗</span></a>
-          </div>
+    <Screen id="vertex-heading" tone="dark" className="hero isolate bg-[#07131f]! [--w:max(103vw,176svh)]">
+      <img className={`${scene} top-[calc(56svh-var(--w)*.321)] -z-30`} src="/images/platforms/vertex-hero.webp" alt="A snow-covered summit under the Milky Way" width="2200" height="1468" fetchPriority="high" />
+      <div className="absolute inset-x-0 top-0 -z-20 h-[60svh] bg-linear-to-b from-[#07131fb0] to-transparent" />
+      <h1 id="vertex-heading" className="absolute inset-x-0 bottom-[calc(100%-61svh)] -z-10 text-center text-[clamp(48px,min(14.4vw,34svh),300px)] leading-[.86] font-semibold tracking-[-.065em] whitespace-nowrap max-lg:bottom-[calc(100%-57svh)] max-lg:text-[clamp(84px,25vw,230px)]">Higher <br className="lg:hidden" />ground</h1>
+      <img className={`${scene} top-[calc(56svh-var(--w)*.0665)] -z-10`} src="/images/platforms/vertex-hero-ridge.webp" alt="" width="2200" height="500" />
+      <div className="absolute inset-x-0 bottom-0 -z-10 h-[34svh] bg-linear-to-t from-[#07131f] to-transparent" />
+      <div className="relative mx-auto mt-auto flex w-full max-w-[1500px] items-end justify-between gap-8 pb-[2svh] max-lg:flex-col max-lg:items-start max-lg:gap-5">
+        <p className={`${lead} max-w-[44ch] text-[clamp(15px,1.4vw,21px)]! leading-[1.5]! text-white!`}>VertexFX is a trading platform for brokers who plan to climb. We help you set it up, brand it and open it to your clients.</p>
+        <div className="flex flex-wrap gap-3">
+          <a className={`${secondary} border-transparent bg-white text-[#07131f] hover:bg-[#dfe6f5]!`} href="/contact">Discuss VertexFX</a>
+          <a className={`${secondary} border-white/60 text-white`} href="#vertex-stages">See the route</a>
         </div>
-        <div className="absolute right-[35px] bottom-[25px] left-[35px] z-1 flex justify-between gap-5 border-t border-t-[#d4c7e92e] pt-[17px] text-[7px] tracking-[1.4px] text-[#e6ddf2] max-md:right-5 max-md:bottom-[21px] max-md:left-5 max-md:gap-3 max-md:text-[5px] max-md:tracking-[.7px]">
-          <span>FLEXIBLE WORKSPACES</span><span>MARKET PERSPECTIVES</span><span>CONNECTED TOOLS</span>
-        </div>
-      </section>
-    </main>
+      </div>
+    </Screen>
   );
 }

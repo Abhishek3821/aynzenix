@@ -59,3 +59,29 @@
 @layer components {
   a:focus-visible, button:focus-visible, summary:focus-visible { @apply outline-2 outline-offset-4 outline-violet-400; }
 }
+
+@layer components {
+  /* Light that follows the pointer on tilting cards (components/home/motion.jsx). */
+  [data-tilt]::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .3s;
+    background: radial-gradient(360px circle at var(--gx, 50%) var(--gy, 50%), #a77cf533, transparent 60%);
+  }
+
+  [data-tilt].is-tilting::before {
+    opacity: 1;
+  }
+}
+
+/* PAMM, MAM and the platform pages show one section per screen. Proximity snapping settles on a section without trapping the scroll. */
+@media (min-width: 1024px) and (min-height: 600px) {
+  html:has(.pamm-page, .mam-page, .platform-page) {
+    scroll-snap-type: y proximity;
+  }
+}

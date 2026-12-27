@@ -5,6 +5,7 @@ import Mosaic from '../../../components/crypto-broker/mosaic';
 import Process from '../../../components/crypto-broker/process';
 import Services from '../../../components/crypto-broker/services';
 import Welcome from '../../../components/crypto-broker/welcome';
+import Last from '../../../components/sections/last';
 import SiteFrame from '../../../components/site-frame';
 
 export const metadata = { title: 'Crypto Broker | Aynzenix' };
@@ -14,7 +15,7 @@ const scripts = ['/dist/crypto-globe.js'];
 export default function CryptoBrokerPage() {
   return (
     <SiteFrame route="/turnkey/crypto-broker" scripts={scripts}>
-      <main className="bg-[#000]">
+      <main className="platform-page bg-black">
         <GlobeHero />
         <Mission />
         <Process />
@@ -22,6 +23,7 @@ export default function CryptoBrokerPage() {
         <Services />
         <Welcome />
         <Mosaic />
+        <Last of="crypto" />
       </main>
     </SiteFrame>
   );

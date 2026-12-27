@@ -1,21 +1,32 @@
-import { button, eyebrow, hero, light, overlay, page, still } from './styles';
+import { lead, Photo, Screen, secondary } from '../platforms/shared';
+
+const bubbles = [
+  ['What are you watching today?', 'self-start rounded-bl-[6px] bg-[#ffd76a] text-[#2a1d00]'],
+  ['Gold, once London opens.', 'self-end rounded-br-[6px] bg-white text-[#10222f]'],
+  ['Same here. Tell us how it goes.', 'self-start rounded-bl-[6px] bg-[#bfe9f0] text-[#0d2a35] ml-[8%] max-lg:hidden'],
+];
 
 export default function SirixHero() {
   return (
-    <main className={page}>
-      <section aria-labelledby="sirix-heading" className={`${hero} ${overlay} h-(--hc-h) bg-[#143b4c] text-white after:[background:linear-gradient(90deg,#102334f5,#20354a99_42%,#3b56801a_80%)] max-md:h-[780px] max-md:after:[background:linear-gradient(90deg,#102334e6,#20354a80)]`}>
-        <img className="absolute inset-0 h-full w-full object-cover object-[65%_center] max-md:object-[63%_center]" src="/images/vortex-institutional.jpg" alt="Connected modern buildings in a financial district." width="720" height="480" fetchPriority="high" />
-        <div className="absolute top-[13%] left-[45px] z-1 w-[65%] max-md:top-[60px] max-md:right-[23px] max-md:left-[25px] max-md:w-auto">
-          <span className={`${eyebrow} text-[#bce6ed]`}>SIRIX / A SOCIAL TRADING PERSPECTIVE</span>
-          <h1 id="sirix-heading" className="mt-[22px] text-[clamp(45px,5.2vw,89px)] leading-[1.01] font-medium tracking-[-.05em] max-md:text-[clamp(47px,11vw,70px)]">Bring a social<br />perspective<br /><span className="text-[#d8c7f1]">to trading.</span></h1>
-          <p className="mt-[26px] max-w-[490px] text-[14px] leading-[1.8] text-[#cddde7] max-md:mt-6 max-md:text-[12px]">Where market ideas meet a wider conversation.<br className="max-md:hidden" />Explore a connected platform experience with Aynzenix.</p>
-          <a className={`${button} ${light} mt-[30px]`} href="/products/aynx-copy">Explore social trading <span aria-hidden="true">↗</span></a>
+    <Screen id="sirix-heading" tone="dark" className="hero isolate bg-[#10222f]!">
+      <Photo name="sirix-hero" alt="Eight friends sitting by the sea, arms around each other, seen from behind" eager className="-z-10 object-[50%_0%] max-lg:object-[47%_0%]" />
+      <div className="absolute inset-0 -z-10 bg-[#a9a3dc] mix-blend-multiply" />
+      <div className="absolute inset-0 -z-10 bg-linear-to-b from-[#10222fe6] via-[#10222f26] via-58% to-[#10222ff0]" />
+      <div className="relative mx-auto flex w-full max-w-[1500px] flex-1 flex-col lg:pt-[3svh]">
+        <div className="grid grid-cols-[1.35fr_1fr] items-start gap-[clamp(20px,4vw,72px)] max-lg:flex max-lg:flex-col max-lg:gap-5">
+          <h1 id="sirix-heading" className="text-[clamp(44px,min(6.9vw,13.4svh),128px)] leading-[.95] font-semibold tracking-[-.06em]">Trade in good company.</h1>
+          <ul className="flex w-full max-w-[470px] flex-col gap-[clamp(8px,1.6svh,14px)] lg:ml-auto lg:pt-[1svh]">
+            {bubbles.map(([text, look]) => <li key={text} className={`${look} w-fit rounded-[24px] px-[clamp(16px,1.5vw,24px)] py-[clamp(10px,1.7svh,16px)] text-[clamp(14px,1.25vw,19px)] leading-[1.3]`}>{text}</li>)}
+          </ul>
         </div>
-        <div className="absolute right-[45px] bottom-[30px] left-[45px] z-1 flex items-center justify-between gap-[25px] border-t border-t-[#e0ecf333] pt-[18px] text-[7px] leading-[1.9] tracking-[1px] text-[#b3c8d8] max-md:right-[25px] max-md:bottom-[26px] max-md:left-[25px] max-md:flex-col max-md:items-start max-md:gap-[18px] max-md:text-[6px]">
-          <span>THE WORLD IS MORE CONNECTED.<br /><strong className="font-normal text-[#e9eff5]">YOUR WORKSPACE CAN BE, TOO.</strong></span>
-          <a className={`text-[11px] tracking-[0px] text-white ${still}`} href="/contact">Start a conversation <span className="ml-[25px]" aria-hidden="true">↗</span></a>
+        <div className="mt-auto flex items-end justify-between gap-8 max-lg:flex-col max-lg:items-start max-lg:gap-5">
+          <p className={`${lead} max-w-[46ch] text-[clamp(15px,1.4vw,21px)]! leading-[1.5]! text-white!`}>Sirix turns trading into a shared experience. Clients follow each other, talk ideas through and decide for themselves.</p>
+          <div className="flex flex-wrap gap-3">
+            <a className={`${secondary} border-transparent bg-[#ffd76a] text-[#2a1d00] hover:bg-[#ffe39a]!`} href="/contact">Discuss Sirix</a>
+            <a className={`${secondary} border-white/60 text-white`} href="#sirix-together">See how it works</a>
+          </div>
         </div>
-      </section>
-    </main>
+      </div>
+    </Screen>
   );
 }

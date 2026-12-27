@@ -11,7 +11,7 @@ function selectPlan(index, focus = false) {
   if (focus) toggles[index].focus({ preventScroll: true });
 }
 panels.forEach((panel, index) => {
-  toggles[index].setAttribute('aria-label', `Show ${toggles[index].textContent.trim()} growth plan`);
+  toggles[index].setAttribute('aria-label', `Show ${toggles[index].textContent.trim()} plan`);
   toggles[index].addEventListener('click', () => selectPlan(index));
   panel.addEventListener('pointerenter', event => {
     if (hover.matches && event.pointerType === 'mouse') selectPlan(index);

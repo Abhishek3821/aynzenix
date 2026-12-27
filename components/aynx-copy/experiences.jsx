@@ -1,30 +1,32 @@
-import { arrow, contact, img, light, padded } from './shared';
+import { arrow, button, cover, light, screen, text, title } from './shared';
 
 const cards = [
-  ['experience-seo', 'Amber glass magnifying lens and a rising teal trajectory.', 'Growthys SEO Engine', 'Growthys SEO adapts best-in-class search strategies for your business, ensuring sustainable rankings and successful organic growth tailored to your market and goals.'],
-  ['experience-crm', 'A translucent lavender cloud connected to data nodes.', 'Growthys Cloud & CRM', 'A set of services, solutions, and platforms that act as a force multiplier for your CRM & management software and cloud-powered business transformation.'],
-  ['experience-ai', 'Violet glass ribbon passing through workflow rings.', 'Growthys Marketing AI', 'Growthys Marketing AI empowers marketers with the superpower of automation to create memorable customer experiences, increase efficiency, and drive growth.'],
+  ['copy-reference/experience-ai', 'A violet glass ribbon passing through a row of rings', 'Linked', 'A trade in the lead account passes to the accounts that follow it.'],
+  ['copy-reference/experience-crm', 'A lavender glass cloud connected to a ring of small blocks', 'One to many', 'One trader can have many followers, each with their own amount.'],
+  ['platforms/ctrader-app-signups', 'A phone showing a large tick', 'In control', 'Clients can pause, change or stop from the same screen.'],
 ];
 
 export default function Experiences() {
   return (
-    <section className={`${padded} ${light} flex flex-col justify-center`} aria-labelledby="ac-experience-heading">
-      <header className="mb-8 text-center">
-        <h2 id="ac-experience-heading" className="text-[30px] leading-[1.15] font-normal tracking-[-.04em] text-[#24212a] max-md:text-[25px]">Crafting <span className="inline-block min-w-[110px] bg-[linear-gradient(100deg,#7b4cc2,#a69cda)] px-[5px] pb-[3px] text-white max-md:min-w-20">Digital</span> Experiences</h2>
-        <p className="mt-[18px] text-[12px] leading-[1.85] text-[#51456c] max-md:text-[11px]">Whether you're building your brand from scratch, transforming your IT solutions company in India strategy, or amplifying<br className="max-md:hidden" /> your marketing efforts, data remains the biggest enabler of growth.</p>
-        <a className={`${contact} mt-5 gap-[30px] rounded-[7px]! bg-[linear-gradient(#4a4a4a,#070707)] px-[17px] py-[11px] text-[11px] text-white shadow-[0_7px_20px_#4b327c1f]`} href="/contact">I’m Curious {arrow}</a>
+    <section className={`${screen} ${light}`} aria-labelledby="ac-experience-heading">
+      <header className="mx-auto flex w-full max-w-[1500px] items-end justify-between gap-6 max-md:flex-col max-md:items-start max-md:gap-3">
+        <div>
+          <h2 id="ac-experience-heading" className={`${title} font-normal text-[#24212a]`}>Copying, made <span className="inline-block bg-[linear-gradient(100deg,#7b4cc2,#8f6fd0)] px-[.2em] pb-[.06em] text-white">visible</span></h2>
+          <p className={`${text} mt-3 max-w-[560px] text-[#51456c]`}>Mirroring happens in the background. These are the three ideas a client needs to see.</p>
+        </div>
+        <a className={`${button} shrink-0 bg-[#17151c] text-white hover:bg-[#38333f]`} href="/contact">Ask us how {arrow}</a>
       </header>
-      <div className="grid grid-cols-[1fr_1.2fr_1fr] [align-items:end] gap-4 md:max-[68.8125rem]:grid-cols-[repeat(3,minmax(0,1fr))] md:max-[68.8125rem]:gap-3 max-md:grid-cols-[1fr] max-md:gap-[26px]">
-        {cards.map(([image, alt, title, text], i) => (
-          <article key={image} className="min-w-0">
-            <figure className={`overflow-hidden rounded-[20px] max-md:h-[320px] ${i === 1 ? 'h-[385px] min-[100rem]:h-[460px] md:max-[68.8125rem]:h-[330px]' : 'h-[320px] min-[100rem]:h-[390px] md:max-[68.8125rem]:h-[270px]'}`}><img className={img} src={`/images/copy-reference/${image}.webp`} alt={alt} loading="lazy" decoding="async" /></figure>
-            <div className="relative mx-[13px] -mt-[22px] min-h-[175px] rounded-[11px] border border-[#e9e2f1] bg-white px-[17px] py-5 text-[#28204e] shadow-[0_10px_26px_#5b378a13] min-[100rem]:min-h-[205px] md:max-[68.8125rem]:mx-1.5 md:max-[68.8125rem]:min-h-[240px] md:max-[68.8125rem]:px-[13px] md:max-[68.8125rem]:py-[18px] max-md:mx-3 max-md:min-h-0 max-md:p-[21px]">
-              <h3 className="text-[18px] font-medium tracking-[-.035em] min-[100rem]:text-[22px] md:max-[68.8125rem]:text-[16px] max-md:text-[21px]">{title}</h3>
-              <p className="mt-3 text-[11px] leading-[1.85] text-[#605273] min-[100rem]:text-[12px] md:max-[68.8125rem]:text-[10px] max-md:text-[12px]">{text}</p>
+      <ul className="mx-auto mt-[clamp(14px,3svh,34px)] grid w-full max-w-[1500px] flex-1 grid-cols-[1fr_1.2fr_1fr] gap-[clamp(10px,1.2vw,20px)] max-md:grid-cols-1 max-md:grid-rows-3">
+        {cards.map(([image, alt, name, line], i) => (
+          <li key={name} className={`relative flex min-w-0 flex-col justify-end overflow-hidden rounded-[clamp(18px,1.8vw,30px)] p-[clamp(9px,1vw,18px)] max-md:min-h-[120px] ${i === 1 ? '' : 'md:mt-[clamp(20px,6svh,64px)]'}`}>
+            <img className={cover} src={`/images/${image}.webp`} alt={alt} loading="lazy" />
+            <div className="relative rounded-[clamp(12px,1.2vw,20px)] bg-white p-[clamp(12px,1.5vw,26px)] text-[#28204e] max-md:w-[62%] max-md:self-end">
+              <h3 className="text-[clamp(17px,min(1.9vw,3.6svh),32px)] leading-[1.1] font-medium tracking-[-.035em]">{name}</h3>
+              <p className={`${text} mt-1.5 text-[#55476a]`}>{line}</p>
             </div>
-          </article>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }

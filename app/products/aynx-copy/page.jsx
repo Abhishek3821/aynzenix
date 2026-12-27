@@ -5,6 +5,7 @@ import Hero from '../../../components/aynx-copy/hero';
 import Industries from '../../../components/aynx-copy/industries';
 import Journey from '../../../components/aynx-copy/journey';
 import Simplicity from '../../../components/aynx-copy/simplicity';
+import Last from '../../../components/sections/last';
 import SiteFrame from '../../../components/site-frame';
 
 export const metadata = { title: 'AynX Copy | Aynzenix' };
@@ -14,7 +15,7 @@ const scripts = ['/dist/aynx-copy.js'];
 export default function AynxCopyPage() {
   return (
     <SiteFrame route="/products/aynx-copy" scripts={scripts}>
-      <main className="bg-[#101014]">
+      <main className="platform-page bg-[#101014]">
         <Hero />
         <div className="bg-[#06111a] text-[#e6edf0]">
           <Journey />
@@ -23,6 +24,7 @@ export default function AynxCopyPage() {
           <Banks />
           <Experiences />
           <Growth />
+          <Last of="copy" />
         </div>
       </main>
     </SiteFrame>

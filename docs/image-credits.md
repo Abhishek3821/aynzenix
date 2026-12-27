@@ -1,5 +1,7 @@
 Earth day and night maps: Three.js example assets, sourced from
 https://github.com/mrdoob/three.js/tree/dev/examples/textures/planets
+earth-day-4k.jpg and earth-night-4k.jpg (home hero globe): Solar System Scope,
+https://www.solarsystemscope.com/textures/ (CC BY 4.0), via the same Three.js folder.
 
 Globe rendering: Three.js (MIT license).
 
@@ -59,3 +61,159 @@ Images in `images/copy-reference/` were retrieved from the matching public refer
 Reference text, names, and palettes intentionally follow the supplied screenshots and recording, per the user's explicit instruction.
 
 - Crypto Exchange replacement process section: the user supplied the four-step performance campaign and three benefit card reference. `copy-reference/budget-optimization.webp` is the matching artwork from https://growthys.com/performance-marketing.
+
+pamm-hero-city.jpg: Unsplash city street photograph,
+photo-1519501025264-65ba15a82390 (the larger copy of vortex-city.jpg). PAMM hero background.
+
+mam-hero-city.jpg: Unsplash city at dusk photograph,
+photo-1496568816309-51d7c20e3b21. MAM hero background.
+
+## Platform pages (AynX Market, VertexFX, Sirix, Ark Trading, MT5, cTrader, nTrader)
+
+The user asked for section designs from https://www.growthys.com (every page except the homepage) to be used on these pages.
+Layouts were rebuilt in code with platform copy. The files in `images/platforms/` are resized copies of artwork from these public pages:
+
+- `ark-customer-experience.webp`: https://www.growthys.com/images/web-development/graphics/customer-experience.webp
+- `ark-hero.webp`: https://www.growthys.com/images/web-development/graphics/hero.webp
+- `ark-success.webp`: https://www.growthys.com/images/web-development/graphics/success.webp
+- `ark-testing.webp`: https://www.growthys.com/images/web-development/graphics/testing.webp
+- `ark-ui-planning.webp`: https://www.growthys.com/images/web-development/graphics/ui-planning.webp
+- `ctrader-accounts.webp`: https://www.growthys.com/images/app-development/graphics/accounts.webp
+- `ctrader-app-signups.webp`: https://www.growthys.com/images/services/performance-marketing/app-signups.webp
+- `ctrader-design-system.webp`: https://www.growthys.com/images/ui-ux-design/graphics/design-system.webp
+- `ctrader-hero-components.webp`: https://www.growthys.com/images/website-design/graphics/hero-components.webp
+- `ctrader-hero-mobile-design.webp`: https://www.growthys.com/images/website-design/graphics/hero-mobile-design.webp
+- `ctrader-hero-responsive.webp`: https://www.growthys.com/images/website-design/graphics/hero-responsive.webp
+- `ctrader-hero.webp`: https://www.growthys.com/images/app-development/graphics/hero.webp
+- `ctrader-offline.webp`: https://www.growthys.com/images/app-development/graphics/offline.webp
+- `ctrader-payments.webp`: https://www.growthys.com/images/app-development/graphics/payments.webp
+- `ctrader-prototype-testing.webp`: https://www.growthys.com/images/ui-ux-design/graphics/prototype-testing.webp
+- `market-budget-optimization.webp`: https://www.growthys.com/images/services/performance-marketing/budget-optimization.webp
+- `market-campaign-challenges-atlas.webp`: https://www.growthys.com/images/services/performance-marketing/campaign-challenges-atlas.webp
+- `market-client-partnerships.webp`: https://www.growthys.com/_next/static/immutable/media/client-partnerships.0ory4y8f_damj.webp
+- `market-client-rating.webp`: https://www.growthys.com/_next/static/immutable/media/client-rating.3-apg3aezh81_.webp
+- `market-connected-growth.webp`: https://www.growthys.com/_next/static/immutable/media/connected-growth.02pqifth57e5a.webp
+- `market-growth-partner.webp`: https://www.growthys.com/images/services/performance-marketing/growth-partner.webp
+- `market-growth-planning.webp`: https://www.growthys.com/_next/static/immutable/media/growth-planning.2g5sgb_15hqjd.webp
+- `market-gurugram-base.webp`: https://www.growthys.com/_next/static/immutable/media/gurugram-base.29i1s0w_1-qhz.webp
+- `market-unified-team.webp`: https://www.growthys.com/_next/static/immutable/media/unified-team.0h9co5op5qxys.webp
+- `mt5-discovery.webp`: https://www.growthys.com/images/app-development/graphics/discovery.webp
+- `mt5-enterprises.webp`: https://www.growthys.com/images/crm-management/graphics/enterprises.webp
+- `mt5-hero.webp`: https://www.growthys.com/images/crm-management/graphics/hero.webp
+- `mt5-hr-operations.webp`: https://www.growthys.com/images/hrms/graphics/hr-operations.webp
+- `mt5-hr-technology-experts.webp`: https://www.growthys.com/images/hrms/graphics/hr-technology-experts.webp
+- `mt5-security.webp`: https://www.growthys.com/images/crm-management/graphics/security.webp
+- `mt5-smes.webp`: https://www.growthys.com/images/crm-management/graphics/smes.webp
+- `mt5-startups.webp`: https://www.growthys.com/images/crm-management/graphics/startups.webp
+- `mt5-support.webp`: https://www.growthys.com/images/crm-management/graphics/support.webp
+- `mt5-team.webp`: https://www.growthys.com/images/web-development/graphics/team.webp
+- `mt5-testing.webp`: https://www.growthys.com/images/app-development/graphics/testing.webp
+- `ntrader-attendance-tracking.webp`: https://www.growthys.com/images/hrms/graphics/attendance-tracking.webp
+- `ntrader-campaign-growth-hero.webp`: https://www.growthys.com/_next/static/immutable/media/campaign-growth-hero.1vbvc7mozvv40.webp
+- `ntrader-employee-records.webp`: https://www.growthys.com/images/hrms/graphics/employee-records.webp
+- `ntrader-hero-design-studio.webp`: https://www.growthys.com/images/website-design/graphics/hero-design-studio.webp
+- `ntrader-leave-management.webp`: https://www.growthys.com/images/hrms/graphics/leave-management.webp
+- `ntrader-people-first-team.webp`: https://www.growthys.com/images/hrms/graphics/people-first-team.webp
+- `ntrader-recruitment-onboarding.webp`: https://www.growthys.com/images/hrms/graphics/recruitment-onboarding.webp
+- `ntrader-strategy.webp`: https://www.growthys.com/images/seo/graphics/strategy.webp
+- `ntrader-workflow-automation.webp`: https://www.growthys.com/images/hrms/graphics/workflow-automation.webp
+- `sirix-analytics.webp`: https://www.growthys.com/images/crm-management/graphics/analytics.webp
+- `sirix-authority-content.webp`: https://www.growthys.com/images/seo/graphics/authority-content.webp
+- `sirix-banking-app.webp`: https://www.growthys.com/images/ui-ux-design/graphics/banking-app.webp
+- `sirix-capture.webp`: https://www.growthys.com/images/crm-management/graphics/capture.webp
+- `sirix-collaboration.webp`: https://www.growthys.com/images/crm-management/graphics/collaboration.webp
+- `sirix-design-workflow.webp`: https://www.growthys.com/images/ui-ux-design/graphics/design-workflow.webp
+- `sirix-pipeline.webp`: https://www.growthys.com/images/crm-management/graphics/pipeline.webp
+- `sirix-product-planning.webp`: https://www.growthys.com/images/app-development/graphics/product-planning.webp
+- `sirix-product-team.webp`: https://www.growthys.com/images/ui-ux-design/graphics/product-team.webp
+- `sirix-qualify.webp`: https://www.growthys.com/images/crm-management/graphics/qualify.webp
+- `sirix-retain.webp`: https://www.growthys.com/images/crm-management/graphics/retain.webp
+- `sirix-seo-team.webp`: https://www.growthys.com/images/seo/graphics/seo-team.webp
+- `sirix-technical-audit.webp`: https://www.growthys.com/images/seo/graphics/technical-audit.webp
+- `sirix-user-research.webp`: https://www.growthys.com/images/ui-ux-design/graphics/user-research.webp
+- `vertex-design-development-team.webp`: https://www.growthys.com/images/website-design/graphics/design-development-team.webp
+- `vertex-design-toolkit.webp`: https://www.growthys.com/images/website-design/graphics/design-toolkit.webp
+- `vertex-landing-page-design.webp`: https://www.growthys.com/images/website-design/graphics/landing-page-design.webp
+- `vertex-mobile-first.webp`: https://www.growthys.com/images/website-design/graphics/mobile-first.webp
+- `vertex-process-discovery.webp`: https://www.growthys.com/images/website-design/graphics/process-discovery.webp
+- `vertex-process-launch.webp`: https://www.growthys.com/images/website-design/graphics/process-launch.webp
+- `vertex-process-structure.webp`: https://www.growthys.com/images/website-design/graphics/process-structure.webp
+- `vertex-website-redesign.webp`: https://www.growthys.com/images/website-design/graphics/website-redesign.webp
+
+Hero backgrounds of AynX Market, VertexFX and Sirix: Unsplash photographs from images.unsplash.com.
+- `market-hero.webp`: photo-1501785888041-af3ef285b470
+- `vertex-hero.webp`: photo-1519681393784-d120267933ba. `vertex-hero-ridge.webp` is the mountain ridge cut out of the same photo.
+- `sirix-hero.webp`: photo-1529156069898-49953e39b3ac
+
+Section photographs in `public/images/sections/` (AynX Connect, services, company, contact, documentation and the added platform sections): Unsplash photographs from images.unsplash.com.
+- `phone-laptop.webp`: photo-1423666639041-f56000c27a9a
+- `amber-towers.webp`: photo-1431576901776-e539bd916ba2
+- `wing.webp`: photo-1436491865332-7a61a109cc05
+- `open-sea.webp`: photo-1439405326854-014607f694d7
+- `forest-light.webp`: photo-1441974231531-c6227db76b6e
+- `stargazer.webp`: photo-1444703686981-a3abbc4d4fe3
+- `orbit-earth.webp`: photo-1446776811953-b23d57bd21aa
+- `footbridge.webp`: photo-1447752875215-b2761acb3c5d
+- `towers-up.webp`: photo-1449157291145-7efd050a4d0e
+- `signing.webp`: photo-1450101499163-c8848c66ca85
+- `night-earth.webp`: photo-1451187580459-43490279c0fa
+- `planning-desk.webp`: photo-1454165804606-c3d57bc86b40
+- `fountain-pen.webp`: photo-1455390582262-044cdead277a
+- `code-red.webp`: photo-1461749280684-dccba630e2f6
+- `van-road.webp`: photo-1469854523086-cc02fe5d8800
+- `freight-train.webp`: photo-1474487548417-781cb71495f3
+- `microphone.webp`: photo-1475721027785-f74eccf877e2
+- `lake-city.webp`: photo-1477959858617-67f85cf4f1df
+- `white-building.webp`: photo-1479839672679-a46483c0e7c8
+- `library-lamps.webp`: photo-1481627834876-b7833e8f5570
+- `typing.webp`: photo-1486312338219-ce68d2c6f44d
+- `glass-museum.webp`: photo-1487958449943-2429e8be8625
+- `notebook-desk.webp`: photo-1488190211105-8b0e65b80b4e
+- `book-row.webp`: photo-1495446815901-a7297e633e8d
+- `window-desk.webp`: photo-1497215728101-856f4ea42174
+- `quiet-office.webp`: photo-1497366216548-37526070297c
+- `glass-office.webp`: photo-1497366754035-f200968a6e72
+- `code-desk.webp`: photo-1498050108023-c5249f4df085
+- `coffee-desk.webp`: photo-1499750310107-5fef28a66643
+- `canyon-road.webp`: photo-1500530855697-b586d89ba3ee
+- `misty-hills.webp`: photo-1500534314209-a25ddb2bd429
+- `golden-gate.webp`: photo-1501594907352-04cda38ebc29
+- `open-office.webp`: photo-1504384308090-c894fdcc538d
+- `newspapers.webp`: photo-1504711434969-e33886168f5c
+- `shoreline.webp`: photo-1505142468610-359e7d316be0
+- `cloud-valley.webp`: photo-1506905925346-21bda4d32df4
+- `beach-dawn.webp`: photo-1507525428034-b723cf961d3e
+- `library-wall.webp`: photo-1507842217343-583bb7270b66
+- `red-peak.webp`: photo-1508739773434-c26b3d09e071
+- `grey-towers.webp`: photo-1511818966892-d7d671e672a2
+- `tap-phone.webp`: photo-1512428559087-560fa5ceab42
+- `london-river.webp`: photo-1513635269975-59663e0ac1ad
+- `gallery-talk.webp`: photo-1515187029135-18ee286d815b
+- `shared-laptop.webp`: photo-1516321497487-e288fb19713f
+- `meeting-table.webp`: photo-1517048676732-d65bc937f952
+- `talking-hands.webp`: photo-1517245386807-bb43f82c33c4
+- `circuit.webp`: photo-1518770660439-4636190af475
+- `busy-table.webp`: photo-1519389950473-47ba0277781c
+- `window-meeting.webp`: photo-1521737604893-d14cc237f11d
+- `laptop-group.webp`: photo-1521737711867-e3b97375f902
+- `handshake.webp`: photo-1521791136064-7986c2920216
+- `study-group.webp`: photo-1523240795612-9a054b0db644
+- `bright-lounge.webp`: photo-1524758631624-e2822e304c36
+- `round-library.webp`: photo-1524995997946-a1c2e315a42f
+- `pair-work.webp`: photo-1531482615713-2afd69097998
+- `station.webp`: photo-1532105956626-9569c03602f6
+- `old-phone.webp`: photo-1534536281715-e28d76689b4d
+- `audience.webp`: photo-1540575467063-178a50c2df87
+- `boardroom.webp`: photo-1542744173-8e7e53415bb0
+- `cafe-laugh.webp`: photo-1543269865-cbf427effbad
+- `cables.webp`: photo-1544197150-b99a580bb7a8
+- `teal-circuit.webp`: photo-1550751827-4bd374c3f58b
+- `interview.webp`: photo-1551836022-d5d88e9218df
+- `sticky-notes.webp`: photo-1552664730-d307ca884978
+- `talk-room.webp`: photo-1556761175-5973dc0f32e7
+- `loft-team.webp`: photo-1556761175-b413da4baf72
+- `server-wires.webp`: photo-1558494949-ef010cbdcc31
+- `phone-code.webp`: photo-1563986768609-322da13575f3
+- `server-aisle.webp`: photo-1573164713988-8665fc963095
+- `hands-together.webp`: photo-1582213782179-e0d53f98f2ca
+- `high-five.webp`: photo-1600880292203-757bb62b4baf

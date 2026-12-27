@@ -13,18 +13,18 @@ export default function AcademySection() {
           </span>
         </div>
         <div className="grid grid-cols-2 gap-[clamp(18px,1.5vw,26px)] pt-5 max-md:grid-cols-[1fr] max-md:gap-3.5 max-md:pt-[22px]">
-          <div className="h-[clamp(320px,26vw,440px)] min-w-0 overflow-hidden rounded-[25px] bg-[#dce2d6] max-lg:min-h-[310px] max-md:h-[230px] max-md:min-h-0 max-md:rounded-[20px]">
-            <img className="block h-full w-full object-cover" src="/images/learning-workspace.jpg" alt="Learners working together on a laptop in a bright workspace." width="1000" height="650" loading="lazy" decoding="async" />
+          <div data-reveal="left" className="h-[clamp(320px,26vw,440px)] min-w-0 overflow-hidden rounded-[25px] bg-[#dce2d6] max-lg:min-h-[310px] max-md:h-[230px] max-md:min-h-0 max-md:rounded-[20px]">
+            <img data-pan className="block h-full w-full object-cover" src="/images/learning-workspace.jpg" alt="Learners working together on a laptop in a bright workspace." width="1000" height="650" loading="lazy" decoding="async" />
           </div>
 
-          <div className="flex min-w-0 flex-col items-start justify-center px-[clamp(12px,2vw,36px)] py-[18px] max-md:px-[5px] max-md:pt-[11px] max-md:pb-5">
+          <div data-reveal="right" className="flex min-w-0 flex-col items-start justify-center px-[clamp(12px,2vw,36px)] py-[18px] max-md:px-[5px] max-md:pt-[11px] max-md:pb-5">
             <p className="inline-flex items-center gap-1.5 rounded-[30px] bg-(--brand-purple-soft) px-[11px] py-[7px] text-[8px] font-semibold tracking-[.4px] text-(--brand-purple-ink)"><span aria-hidden="true">✦</span> AYNZENIX ACADEMY</p>
             <h2 id="academy-heading" className="mt-5 text-[clamp(32px,3.1vw,52px)] leading-[1.08] font-semibold tracking-[-1.8px] max-lg:text-[33px] max-lg:tracking-[-1px] max-md:text-[36px] max-[23.1875rem]:text-[30px]">Your next step<br />in digital finance.</h2>
             <p className="mt-5 max-w-[560px] text-[clamp(14px,.95vw,16px)] leading-[1.75] text-(--brand-muted) max-lg:text-[12px] max-md:text-[13px]">Build your understanding of trading, digital assets, and global markets. Start with the essentials and explore new ideas at your own pace.</p>
             <a href="#academy-topics" className="mt-[25px] inline-flex items-center gap-6 rounded-[30px] border-[#b899f559] bg-(--brand-primary) px-[19px] py-[13px] text-[12px] font-medium text-(--brand-white) [box-shadow:0_6px_20px_#7543d61f] [transition:background-color_.2s] hover:bg-(--brand-primary-hover)">Explore what you&apos;ll learn <span className="text-(--brand-white)" aria-hidden="true">↗</span></a>
           </div>
 
-          <article className={`${card} flex min-h-[280px] flex-col justify-between gap-9 text-(--brand-text) [background:linear-gradient(135deg,var(--brand-raised),var(--brand-surface))] p-[29px] max-lg:min-h-[285px] max-lg:p-[25px] max-md:min-h-[280px] max-[23.1875rem]:p-[22px]`}>
+          <article data-reveal="rise" data-tilt className={`${card} relative flex min-h-[280px] flex-col justify-between gap-9 text-(--brand-text) [background:linear-gradient(135deg,var(--brand-raised),var(--brand-surface))] p-[29px] max-lg:min-h-[285px] max-lg:p-[25px] max-md:min-h-[280px] max-[23.1875rem]:p-[22px]`}>
             <div>
               <p className={eyebrow}>KNOWLEDGE THAT MATTERS</p>
               <h3 className={`${title} text-[clamp(23px,2.25vw,32px)] tracking-[-.9px] max-md:text-[29px]`}>Relevant. Practical.<br />Easy to follow.</h3>
@@ -35,7 +35,7 @@ export default function AcademySection() {
             </div>
           </article>
 
-          <article id="academy-topics" className={`${card} relative flex min-h-[380px] scroll-mt-7 flex-col text-(--brand-ink) [background:radial-gradient(ellipse_at_70%_45%,#3acac817,transparent_65%),var(--brand-purple-soft)] px-[29px] pt-[29px] pb-[19px] max-lg:px-[25px] max-lg:pt-[25px] max-md:min-h-[360px] max-md:pb-[18px] max-[23.1875rem]:px-[22px] max-[23.1875rem]:pt-[22px]`}>
+          <article id="academy-topics" data-reveal="lift" className={`${card} relative flex min-h-[380px] scroll-mt-7 flex-col text-(--brand-ink) [background:radial-gradient(ellipse_at_70%_45%,#3acac817,transparent_65%),var(--brand-purple-soft)] px-[29px] pt-[29px] pb-[19px] max-lg:px-[25px] max-lg:pt-[25px] max-md:min-h-[360px] max-md:pb-[18px] max-[23.1875rem]:px-[22px] max-[23.1875rem]:pt-[22px]`}>
             <div className="relative z-1 flex items-start justify-between gap-4 md:max-lg:gap-2.5">
               <div>
                 <p className={`${eyebrow} md:max-lg:max-w-[150px] md:max-lg:text-[7px] max-[23.1875rem]:text-[6px]`}>A NEW PERSPECTIVE ON TRADING</p>

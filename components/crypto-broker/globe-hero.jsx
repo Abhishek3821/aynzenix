@@ -1,22 +1,21 @@
+import { primary, secondary } from './shared';
+
 export default function GlobeHero() {
   return (
-    <section className="relative isolate h-[calc(100svh_-_130px)] max-md:h-[calc(100svh_-_105px)] min-h-[690px] max-md:min-h-[720px] max-h-[1200px] rounded-none bg-[#000] text-[#faf6ff] border-0 border-none overflow-hidden" aria-labelledby="crypto-broker-heading">
+    <section className="hero relative isolate flex h-svh min-h-[560px] snap-start flex-col overflow-hidden bg-black text-[#faf6ff]" aria-labelledby="crypto-broker-heading">
       <div className="absolute -z-1 bg-[radial-gradient(circle_at_20%_30%,#ffffffa6_0_1px,transparent_1.8px),radial-gradient(circle_at_70%_70%,#bd93efaa_0_.7px,transparent_1.5px),radial-gradient(circle_at_30%_60%,#ffffff5c_0_.6px,transparent_1.2px),radial-gradient(ellipse_at_50%_50%,#6a29a71a,transparent_65%)] [background-size:181px_137px,117px_193px,79px_109px,100%_100%] opacity-60 inset-0" aria-hidden="true" />
       <div className="group/globe-visual absolute inset-0" id="cb-globe-visual" role="img" aria-label="A rotating three-dimensional globe with violet illuminated continents and moving connection trails.">
-        <div className="absolute top-[8%] max-md:top-[36%] aspect-[1] rounded-[50%] bg-[radial-gradient(circle_at_35%_20%,#6e27ac44,transparent_55%),linear-gradient(#2b0c4d80,#09070fe0),url('/images/earth-night.png')] [background-position:0%_0%,0%_0%,center] [background-size:auto,auto,cover] [box-shadow:inset_0_0_24px_#ac47ffbd,inset_0_0_65px_#7622bb55,0_0_45px_#8f36e244] inset-x-[7%] max-md:inset-x-[-12%] border-[2px] border-[#b355ff] group-[.is-ready]/globe-visual:hidden" aria-hidden="true" />
+        <div className="absolute top-[16%] max-md:top-[36%] aspect-[1] rounded-[50%] bg-[radial-gradient(circle_at_35%_20%,#6e27ac44,transparent_55%),linear-gradient(#2b0c4d80,#09070fe0),url('/images/earth-night.png')] [background-position:0%_0%,0%_0%,center] [background-size:auto,auto,cover] [box-shadow:inset_0_0_24px_#ac47ffbd,inset_0_0_65px_#7622bb55,0_0_45px_#8f36e244] inset-x-[7%] max-md:inset-x-[-12%] border-[2px] border-[#b355ff] group-[.is-ready]/globe-visual:hidden" aria-hidden="true" />
         <canvas className="block absolute w-full h-full opacity-0 inset-0 group-[.is-ready]/globe-visual:opacity-100" id="cb-globe-canvas" aria-hidden="true" />
       </div>
-      <div className="relative z-2 max-w-[820px] pt-[clamp(65px,9svh,110px)] max-md:pt-[54px] text-center mx-auto px-[25px] max-md:px-[22px] before:content-[''] before:absolute before:-z-1 before:top-[25px] max-md:before:top-[10px] before:bottom-[-25px] max-md:before:bottom-[-10px] before:bg-[radial-gradient(ellipse,#09070fc9_10%,#09070f66_50%,transparent_72%)] before:pointer-events-none before:inset-x-[-12%] max-md:before:inset-x-[-10px]">
-        <p className="text-[#b89bce] text-[8px] max-md:text-[6px] leading-[1.5] tracking-[2.2px] max-md:tracking-[1.6px]">AYNZENIX / CRYPTO BROKER</p>
-        <h1 className="mt-[22px] max-md:mt-[19px] text-[clamp(48px,5.4vw,92px)] max-md:text-[clamp(45px,11vw,70px)] font-normal leading-[1.01] tracking-[-.055em]" id="crypto-broker-heading">A world of crypto.<br /><span className="text-[#f2e7ff]">Connected.</span></h1>
-        <p className="max-w-[560px] max-md:max-w-[440px] mt-[24px] max-md:mt-[20px] text-[#c5b7d5] text-[13px] max-md:text-[12px] leading-[1.8] mx-auto">Bring digital asset markets, trading technology, and your vision together.<br className="max-md:hidden" /> Build a brokerage made for a more connected world.</p>
-        <div className="flex justify-center flex-wrap mt-[23px] max-md:mt-[22px] gap-[10px] max-md:gap-[8px]">
-          <a className="inline-flex items-center justify-center min-h-[40px] rounded-[30px] text-[#24152f] bg-[#fbf7ff] text-[10px] max-md:text-[9px] leading-[1.5] [backdrop-filter:blur(10px)] [transition:background-color_.2s] motion-reduce:[transition:none] px-[19px] max-md:px-[16px] py-[11px] border border-[#fff] gap-[20px] max-md:gap-[13px] [&:hover]:bg-[#e4cff8]" href="/contact">Get started <span aria-hidden="true">↗</span></a>
-          <a className="inline-flex items-center justify-center min-h-[40px] rounded-[30px] text-[#eee5f9] bg-[#0b0715b3] text-[10px] max-md:text-[9px] leading-[1.5] [backdrop-filter:blur(10px)] [transition:background-color_.2s] motion-reduce:[transition:none] px-[19px] max-md:px-[16px] py-[11px] border border-[#ffffff40] gap-[20px] max-md:gap-[13px] [&:hover]:bg-[#7647a63d]" href="#cb-process">Explore our approach <span aria-hidden="true">→</span></a>
+      <div className="relative z-2 mx-auto max-w-[1000px] px-5 pt-[clamp(112px,21svh,240px)] text-center before:absolute before:inset-x-[-6%] before:top-[14svh] before:bottom-[-30px] before:-z-1 before:bg-[radial-gradient(ellipse,#09070fd9_15%,#09070f73_50%,transparent_72%)] max-md:pt-[clamp(104px,15svh,140px)]">
+        <h1 className="text-[clamp(44px,min(6.8vw,13svh),124px)] leading-[.98] font-normal tracking-[-.055em]" id="crypto-broker-heading">A world of crypto.<br /><span className="text-[#d9c2ff]">Connected.</span></h1>
+        <p className="mx-auto mt-[clamp(14px,3svh,28px)] max-w-[600px] text-[clamp(14px,1.25vw,19px)] leading-[1.6] text-[#dcd1e8]">Bring digital asset markets, trading technology and your own brand together in one crypto brokerage.</p>
+        <div className="mt-[clamp(16px,3.6svh,34px)] flex flex-wrap justify-center gap-3">
+          <a className={primary} href="/contact">Get started</a>
+          <a className={`${secondary} border-white/50! bg-[#0b0715b3] text-white`} href="#cb-process">Explore our approach</a>
         </div>
       </div>
-      <div className="absolute z-2 bottom-[23px] max-md:bottom-[20px] left-[28px] max-md:left-[18px] flex items-center text-[6px] max-md:text-[5px] tracking-[1.3px] max-md:tracking-[.8px] text-[#ac8ec3] max-md:right-[18px] max-md:justify-center gap-[9px]"><span className="w-[4px] h-[4px] rounded-[50%] bg-[#c67bff] [box-shadow:0_0_10px_#b55dff]" /> GLOBAL PERSPECTIVE. CONNECTED TECHNOLOGY.</div>
-      <span className="absolute z-2 bottom-[23px] right-[28px] text-[#8e739f] text-[5px] tracking-[1px] max-md:hidden">CONCEPTUAL NETWORK VISUALIZATION</span>
     </section>
   );
 }

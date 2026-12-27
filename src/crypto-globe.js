@@ -119,7 +119,7 @@ if (holder && canvas) {
       const halfHeight = halfWidth / aspect;
       camera.left = -halfWidth; camera.right = halfWidth; camera.top = halfHeight; camera.bottom = -halfHeight;
       camera.updateProjectionMatrix();
-      globe.position.y = halfHeight - 3.35 - (width < 768 ? halfHeight * .6 : .38);
+      globe.position.y = halfHeight - 3.35 - (width < 768 ? halfHeight * .6 : .66);
       pointsMaterial.uniforms.pointScale.value = Math.min(3.8, Math.max(1.4, width / 470)) * renderer.getPixelRatio();
       draw();
     };

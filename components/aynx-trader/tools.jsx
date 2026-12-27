@@ -36,9 +36,9 @@ export default function Tools() {
   const [first] = tools;
   return (
     <section className={`${section} bg-(--brand-paper) text-[#1d1a2b]`} aria-labelledby="at-tools-heading">
-      <header className="flex [align-items:end] justify-between gap-[30px] max-[56.3125rem]:block">
-        <h2 id="at-tools-heading" className={`${h2} max-w-[13ch]`}>The tools your traders open every day.</h2>
-        <p className={`${text} text-(--brand-muted) max-[56.3125rem]:mt-[12px]`}>Choose one to see it in the platform.</p>
+      <header>
+        <h2 id="at-tools-heading" className={`${h2} min-[56.3125rem]:whitespace-nowrap`}>The tools your traders open every day.</h2>
+        <p className={`${text} mt-[16px] text-right text-(--brand-muted) max-[56.3125rem]:mt-[12px] max-[56.3125rem]:text-left`}>Choose one to see it in the platform.</p>
       </header>
       <div className="mt-[clamp(40px,7vh,72px)] grid grid-cols-[minmax(230px,.34fr)_1fr] [align-items:start] gap-[clamp(24px,4vw,64px)] max-[56.3125rem]:grid-cols-[1fr] max-[56.3125rem]:gap-[24px]">
         <div className={list} role="tablist" aria-label="Platform tools" aria-orientation="vertical">

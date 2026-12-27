@@ -1,37 +1,33 @@
-import { arrow, contact, img, light, padded } from './shared';
+import { arrow, button, cover, light, screen, text } from './shared';
 
-const text = 'mt-[18px] text-[15px] leading-[1.7] text-[#6d757d] min-[100rem]:text-[17px] max-md:text-[14px]';
+const marks = ['M5 19 19 5M8 5h11v11', 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm0 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z', 'M12 3v18M4 7.5l16 9M20 7.5l-16 9'];
 
 export default function Simplicity() {
   return (
-    <section className={`${padded} ${light} grid grid-cols-[1fr_1fr_1fr] items-stretch gap-7 md:max-[68.8125rem]:grid-cols-[1fr_1fr] md:max-[68.8125rem]:gap-[22px] max-md:grid-cols-[1fr] max-md:gap-[25px]`} aria-labelledby="ac-simplicity-heading">
-      <div>
-        <h2 id="ac-simplicity-heading" className="text-[41px] leading-[1.15] font-[750] tracking-[-.055em] [font-stretch:condensed] max-md:text-[40px]">SIMPLICITY.</h2>
-        <h3 className="mt-[35px] text-[29px] leading-[1.75] font-normal tracking-[-.02em] md:max-[68.8125rem]:text-[27px] max-md:mt-[26px] max-md:leading-[1.55]">Good Design Makes<br />for Better Banking</h3>
-        <p className={text}>Complexity is easy. Simplicity is hard.</p>
-        <div className="mt-6 flex gap-1.5 border-b border-[#dfcfc4] pb-[22px] text-[#e6a07a] max-md:mt-[22px]" aria-hidden="true">
-          {['↗', '◎', '✳'].map(mark => <span key={mark} className="grid h-[23px] w-[23px] place-items-center rounded-[7px] border border-[#e6a07a] text-[18px]">{mark}</span>)}
-        </div>
-        <p className={text}>We bring clarity to digital banking journeys — account opening, payments, lending, support — so every step feels natural, not forced.</p>
-        <a className={`${contact} mt-[29px] gap-[30px] rounded-[5px]! bg-[#e6a07a] px-[23px] py-[17px] text-[13px] text-[#343940]`} href="/contact">Contact Us {arrow}</a>
-      </div>
-      <figure className="min-h-[590px] md:max-[68.8125rem]:min-h-[530px] max-md:h-[430px] max-md:min-h-0"><img className={img} src="/images/copy-reference/simplicity.png" alt="A team reviewing financial reports and charts together." loading="lazy" decoding="async" /></figure>
-      <div className="flex flex-col md:max-[68.8125rem]:col-span-full md:max-[68.8125rem]:grid md:max-[68.8125rem]:grid-cols-[1fr_1fr]">
-        <div className="relative bg-[#eceef0] px-[26px] pt-[35px] pb-[25px] max-md:p-[26px]">
-          <h3 className="text-[30px] font-semibold tracking-[-.035em]">Feel Rights</h3>
-          <p className="mt-4 text-[15px] leading-normal min-[100rem]:text-[17px] max-md:max-w-[220px] max-md:text-[14px]">Sharp by design. Calm by default.</p>
-          <span className="mt-[25px] block text-[16px] tracking-[4px]" aria-hidden="true">◉ ◐ ●</span>
-          <span className="absolute top-[45px] right-[25px] grid h-12 w-12 place-items-center rounded-[50%] bg-[#e6a07a] text-[26px] text-white max-md:top-8 max-md:right-5 max-md:h-[42px] max-md:w-[42px]" aria-hidden="true">↑</span>
-        </div>
-        <article className="relative isolate flex-1 bg-[#dce0e3] p-[26px] before:absolute before:inset-0 before:-z-1 before:bg-[#dce0e37a] before:content-[''] max-md:min-h-[370px] max-md:p-[27px]">
-          <img className={`${img} absolute inset-0 -z-2 opacity-13`} src="/images/copy-reference/feel.png" alt="A financial advisor reviewing reports." loading="lazy" decoding="async" />
-          <div>
-            <span className="text-[11px] tracking-[2px]">FEEL RIGHTS</span>
-            <h4 className="mt-5 text-[23px] leading-[1.55] font-normal max-md:text-[25px]">Make every interaction<br />feel obvious.</h4>
-            <p className="mt-5 text-[15px] leading-[1.7] text-[#63707b] min-[100rem]:text-[17px] max-md:text-[14px]">Remove the guesswork from digital banking — from login to loan approval.<br />Clearer screens. Smarter defaults. Better outcomes.</p>
-            <a className={`${contact} mt-[25px] gap-[30px] rounded-[5px]! bg-[#424b54] px-[17px] py-[15px] text-[13px] text-white`} href="/contact">Contact Us {arrow}</a>
+    <section className={`${screen} ${light}`} aria-labelledby="ac-simplicity-heading">
+      <div className="mx-auto grid w-full max-w-[1500px] flex-1 grid-cols-[1.1fr_1fr_1fr] gap-[clamp(14px,2vw,34px)] max-lg:grid-cols-2 max-lg:grid-rows-[auto_1fr] max-md:gap-2.5">
+        <div className="flex flex-col max-lg:col-span-full">
+          <h2 id="ac-simplicity-heading" className="text-[clamp(38px,min(5vw,10svh),92px)] leading-none font-bold tracking-[-.06em]">Simplicity.</h2>
+          <p className="mt-[clamp(8px,3svh,34px)] text-[clamp(20px,min(2.2vw,4.4svh),38px)] leading-[1.25] tracking-[-.03em] text-balance">Good copy trading is easy to understand.</p>
+          <div className="my-[clamp(12px,3svh,30px)] flex gap-2.5 border-b border-[#dfcfc4] pb-[clamp(12px,3svh,30px)] text-[#c96f3f] max-md:hidden" aria-hidden="true">
+            {marks.map(d => <span key={d} className="grid aspect-square w-[clamp(36px,3.4vw,56px)] place-items-center rounded-[28%] border-2 border-[#e6a07a]"><svg className="w-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg></span>)}
           </div>
-        </article>
+          <p className={`max-w-[36ch] text-[clamp(14px,min(1.5vw,2.9svh),25px)] leading-[1.5] text-[#59616a] max-md:mt-2`}>Your clients should know who they follow, what is being copied and how to stop. We design each screen around those three answers.</p>
+          <a className={`${button} mt-auto rounded-[10px]! bg-[#e6a07a] text-[#2b2f35] hover:bg-[#eeb091] max-lg:mt-4 max-md:mt-3`} href="/contact">Shape your service {arrow}</a>
+        </div>
+        <figure className="relative min-h-[15svh] overflow-hidden rounded-[clamp(12px,1.2vw,20px)]"><img className={`${cover} object-[70%_center]`} src="/images/sections/tap-phone.webp" alt="A person in a white shirt tapping a phone" loading="lazy" /></figure>
+        <div className="flex min-w-0 flex-col overflow-hidden rounded-[clamp(12px,1.2vw,20px)]">
+          <div className="flex items-start justify-between gap-3 bg-[#eceef0] p-[clamp(14px,2vw,34px)]">
+            <div><h3 className="text-[clamp(18px,min(2.1vw,4.2svh),36px)] leading-[1.1] font-semibold tracking-[-.035em]">Feels right</h3><p className={`${text} mt-2`}>Clear by design. Calm by default.</p></div>
+            <span className="grid aspect-square w-[clamp(34px,3.6vw,60px)] shrink-0 place-items-center rounded-full bg-[#e6a07a] text-[#2b2f35] max-md:hidden" aria-hidden="true"><svg className="w-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M12 20V4M5 11l7-7 7 7" /></svg></span>
+          </div>
+          <article className="relative isolate flex flex-1 flex-col justify-end p-[clamp(14px,2vw,34px)] text-white">
+            <img className={`${cover} -z-20`} src="/images/sections/misty-hills.webp" alt="" loading="lazy" />
+            <div className="absolute inset-0 -z-10 bg-linear-to-t from-[#262b31f2] from-35% to-[#262b3140]" />
+            <h3 className="text-[clamp(18px,min(2vw,4svh),34px)] leading-[1.15] font-normal tracking-[-.03em]">Stopping is as easy as starting.</h3>
+            <p className={`${text} mt-2 text-[#e3e6ea]`}>One button, a clear answer, and the client is back in charge.</p>
+          </article>
+        </div>
       </div>
     </section>
   );

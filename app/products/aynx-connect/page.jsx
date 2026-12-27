@@ -1,12 +1,8 @@
-import ConnectHero from '../../../components/platform-heroes/connect';
-import SiteFrame from '../../../components/site-frame';
+import SectionPage from '../../../components/sections/page';
+import { connect } from '../../../components/sections/pages';
 
-export const metadata = { title: 'AynX Connect | Aynzenix' };
+export const metadata = { title: 'AynX Connect | Aynzenix', description: 'Connect trading platforms, broker operations and partner tools with AynX Connect.' };
 
 export default function Page() {
-  return (
-    <SiteFrame route="/products/aynx-connect">
-      <ConnectHero />
-    </SiteFrame>
-  );
+  return <SectionPage page={connect} />;
 }

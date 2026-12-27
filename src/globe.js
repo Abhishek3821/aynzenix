@@ -11,112 +11,93 @@ reducedMotion.addEventListener('change', () => { paused = reducedMotion.matches;
 
 async function createGlobe() {
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.8));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setClearColor(0x000000, 0);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(39, 1, 0.1, 30);
   camera.position.set(0, 0, 3.35);
   const loader = new THREE.TextureLoader();
   const [day, night] = await Promise.all([
-    loader.loadAsync('/images/earth-day.jpg'),
-    loader.loadAsync('/images/earth-night.png'),
+    loader.loadAsync('/images/earth-day-4k.jpg'),
+    loader.loadAsync('/images/earth-night-4k.jpg'),
   ]);
-  day.anisotropy = night.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  day.anisotropy = night.anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy());
 
   const earth = new THREE.Group();
-  earth.rotation.set(0.06, 0.32, -0.16);
+  // Open on Europe, Africa and Asia instead of the empty Pacific.
+  earth.rotation.set(0.22, -2.36, -0.16);
   scene.add(earth);
-  const sphere = new THREE.SphereGeometry(1, 96, 64);
-  const vertex = `varying vec2 vUv; varying vec3 vNormal;
+  const sphere = new THREE.SphereGeometry(1, 128, 96);
+  const vertex = `varying vec2 vUv; varying vec3 vNormal; varying vec3 vView;
     void main() { vUv = uv; vNormal = normalize(normalMatrix * normal);
-      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+      vec4 mv = modelViewMatrix * vec4(position, 1.0); vView = -mv.xyz;
+      gl_Position = projectionMatrix * mv; }`;
   const surface = new THREE.ShaderMaterial({
     uniforms: { dayMap: { value: day }, nightMap: { value: night } },
     vertexShader: vertex,
     fragmentShader: `uniform sampler2D dayMap; uniform sampler2D nightMap;
-      varying vec2 vUv; varying vec3 vNormal;
+      varying vec2 vUv; varying vec3 vNormal; varying vec3 vView;
+      float height(vec2 uv) { return dot(texture2D(dayMap, uv).rgb, vec3(0.3, 0.5, 0.2)); }
       void main() {
         vec3 d = texture2D(dayMap, vUv).rgb;
         vec3 n = texture2D(nightMap, vUv).rgb;
-        float land = smoothstep(-0.025, 0.10, max(d.r, d.g * 0.87) - d.b * 0.95);
-        float detail = dot(d, vec3(0.3, 0.5, 0.2));
         vec3 normal = normalize(vNormal);
-        float light = max(dot(normal, normalize(vec3(-0.8, 0.85, 1.0))), 0.0);
-        vec3 ocean = vec3(0.018, 0.017, 0.052);
-        vec3 continent = mix(vec3(0.22, 0.10, 0.42), vec3(0.06, 0.27, 0.29), smoothstep(-0.4, 0.7, normal.x)) * (0.36 + detail * 0.75);
-        vec3 color = mix(ocean, continent, land) * (0.25 + light * 1.25);
-        float cities = pow(max(n.r, max(n.g, n.b)), 0.8);
-        vec3 cityColor = mix(vec3(0.65, 0.38, 1.0), vec3(0.16, 0.87, 0.81), smoothstep(-0.5, 0.65, normal.x));
-        color += cityColor * cities * 1.35;
-        float rim = pow(1.0 - max(normal.z, 0.0), 3.0);
-        float upperGlow = max(dot(normal, normalize(vec3(-0.7, 0.8, 0.3))), 0.0);
-        color += mix(vec3(0.63, 0.35, 1.0), vec3(0.20, 0.88, 0.84), smoothstep(-0.5, 0.8, normal.x)) * rim * (0.3 + upperGlow) * 1.1;
+        vec3 view = normalize(vView);
+        vec3 sun = normalize(vec3(-0.55, 0.65, 0.9));
+        float light = max(dot(normal, sun), 0.0);
+        float side = smoothstep(-0.65, 0.7, normal.x);
+
+        // Water is the only surface where blue clearly dominates, so snow stays land.
+        float land = 1.0 - smoothstep(0.06, 0.16, d.b - max(d.r, d.g * 0.87));
+        // Emboss the terrain from the north-west so mountains and deserts stay crisp.
+        vec2 texel = vec2(-1.0, 1.0) / vec2(4096.0, 2048.0);
+        float relief = clamp((height(vUv - texel) - height(vUv + texel)) * -1.6, -0.35, 0.35);
+        float detail = dot(d, vec3(0.3, 0.5, 0.2));
+
+        vec3 tint = mix(vec3(0.55, 0.27, 1.0), vec3(0.10, 0.80, 0.82), side);
+        vec3 continent = tint * (0.16 + pow(detail, 1.25) * 1.05 + relief * land);
+        vec3 ocean = mix(vec3(0.030, 0.018, 0.075), vec3(0.008, 0.042, 0.065), side);
+        vec3 color = mix(ocean, continent, land) * (0.30 + light * 1.05);
+        float gloss = pow(max(dot(normal, normalize(sun + view)), 0.0), 26.0);
+        color += mix(vec3(0.42, 0.30, 0.85), vec3(0.25, 0.60, 0.80), side) * gloss * (1.0 - land) * 0.26;
+
+        // The night map has a blue base tone; keep only the warm city lights.
+        float cities = smoothstep(0.10, 0.75, n.r - n.b * 0.35);
+        color += mix(vec3(0.88, 0.78, 1.0), vec3(0.72, 1.0, 0.97), side) * cities * 1.15;
+
+        float rim = pow(1.0 - max(dot(normal, view), 0.0), 3.6);
+        color += mix(vec3(0.62, 0.36, 1.0), vec3(0.18, 0.86, 0.86), side) * rim * (0.35 + light * 0.75);
         gl_FragColor = vec4(color, 1.0);
       }`,
   });
   earth.add(new THREE.Mesh(sphere, surface));
 
-  const atmosphere = new THREE.Mesh(new THREE.SphereGeometry(1.028, 80, 48), new THREE.ShaderMaterial({
+  // A halo that is brightest at the horizon and fades to nothing at its outer edge.
+  const haloRadius = 1.1;
+  const atmosphere = new THREE.Mesh(new THREE.SphereGeometry(haloRadius, 96, 64), new THREE.ShaderMaterial({
+    uniforms: { horizon: { value: Math.sqrt(1 - 1 / haloRadius ** 2) } },
     vertexShader: vertex,
-    fragmentShader: `varying vec3 vNormal; void main() {
+    fragmentShader: `uniform float horizon; varying vec3 vNormal; varying vec3 vView; void main() {
       vec3 n = normalize(vNormal);
-      float rim = pow(1.0 - abs(n.z), 3.8);
-      float light = max(dot(n, normalize(vec3(-0.6, 0.8, 0.2))), 0.12);
-      vec3 tint = mix(vec3(0.66, 0.40, 1.0), vec3(0.16, 0.90, 0.86), smoothstep(-0.5, 0.8, n.x));
-      gl_FragColor = vec4(tint, rim * (0.25 + light) * 0.72);
+      float glow = pow(clamp(abs(dot(n, normalize(vView))) / horizon, 0.0, 1.0), 3.2);
+      float light = 0.4 + 0.6 * max(dot(n, normalize(vec3(-0.6, 0.75, 0.0))), 0.0);
+      vec3 tint = mix(vec3(0.56, 0.32, 1.0), vec3(0.14, 0.80, 0.82), smoothstep(-0.6, 0.7, n.x));
+      gl_FragColor = vec4(tint, glow * light * 0.62);
     }`,
-    transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.FrontSide,
+    transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.BackSide,
   }));
   scene.add(atmosphere);
 
-  // Use the Earth map itself to place data points along real land masses.
-  const sampler = document.createElement('canvas');
-  sampler.width = 1024; sampler.height = 512;
-  const context = sampler.getContext('2d', { willReadFrequently: true });
-  context.drawImage(day.image, 0, 0, 1024, 512);
-  const pixels = context.getImageData(0, 0, 1024, 512).data;
   let seed = 281;
   function random() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
-  const positions = [], colors = [], sizes = [];
-  const pointCount = 68000;
-  for (let i = 0; i < pointCount; i++) {
-    const y = 1 - 2 * (i + 0.5) / pointCount;
-    const phi = i * Math.PI * (3 - Math.sqrt(5));
-    const u = ((phi / (Math.PI * 2)) % 1 + 1) % 1;
-    const v = 1 - Math.acos(y) / Math.PI;
-    const index = (Math.min(511, Math.floor((1 - v) * 512)) * 1024 + Math.min(1023, Math.floor(u * 1024))) * 4;
-    const r = pixels[index], g = pixels[index + 1], b = pixels[index + 2];
-    if (Math.max(r, g * 0.87) < b * 0.96 + 2 || y < -0.88) continue;
-    const radius = Math.sqrt(1 - y * y);
-    positions.push(-Math.cos(u * Math.PI * 2) * radius * 1.003, y * 1.003, Math.sin(u * Math.PI * 2) * radius * 1.003);
-    const bright = 0.35 + random() * 0.65;
-    const blend = random();
-    colors.push(bright * (0.35 + blend * 0.38), bright * (0.90 - blend * 0.46), bright);
-    sizes.push(0.55 + random() * 1.05);
-  }
-  const dots = new THREE.BufferGeometry();
-  dots.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-  dots.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
-  dots.setAttribute('pointSize', new THREE.Float32BufferAttribute(sizes, 1));
-  earth.add(new THREE.Points(dots, new THREE.ShaderMaterial({
-    vertexColors: true, transparent: true, depthWrite: false,
-    uniforms: { pixelRatio: { value: renderer.getPixelRatio() } },
-    vertexShader: `attribute float pointSize; uniform float pixelRatio; varying vec3 vColor;
-      void main() { vColor = color; vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        gl_PointSize = pointSize * pixelRatio * (2.5 / -mv.z);
-        gl_Position = projectionMatrix * mv; }`,
-    fragmentShader: `varying vec3 vColor; void main() {
-      float a = 1.0 - smoothstep(0.15, 0.5, length(gl_PointCoord - 0.5));
-      gl_FragColor = vec4(vColor, a * 0.85); }`,
-  })));
 
   const glowCanvas = document.createElement('canvas');
-  glowCanvas.width = glowCanvas.height = 64;
+  glowCanvas.width = glowCanvas.height = 128;
   const glowContext = glowCanvas.getContext('2d');
-  const glow = glowContext.createRadialGradient(32, 32, 0, 32, 32, 32);
+  const glow = glowContext.createRadialGradient(64, 64, 0, 64, 64, 64);
   glow.addColorStop(0, '#f1ffff'); glow.addColorStop(0.12, '#c3bbff');
   glow.addColorStop(0.3, '#8a79f7aa'); glow.addColorStop(1, '#6848d700');
-  glowContext.fillStyle = glow; glowContext.fillRect(0, 0, 64, 64);
+  glowContext.fillStyle = glow; glowContext.fillRect(0, 0, 128, 128);
   const glowTexture = new THREE.CanvasTexture(glowCanvas);
   const cityMaterial = new THREE.SpriteMaterial({ map: glowTexture, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });
   const cities = [[40.7, -74], [34, -118], [19.4, -99.1], [-23.5, -46.6], [51.5, -0.1], [48.9, 2.3], [25.2, 55.3], [28.6, 77.2], [19, 72.8], [1.35, 103.8], [35.7, 139.7], [-33.9, 151.2], [6.5, 3.4]];
@@ -124,7 +105,7 @@ async function createGlobe() {
     const lat = THREE.MathUtils.degToRad(latitude), lon = THREE.MathUtils.degToRad(longitude + 180);
     const city = new THREE.Sprite(cityMaterial);
     city.position.set(-Math.cos(lon) * Math.cos(lat), Math.sin(lat), Math.sin(lon) * Math.cos(lat)).multiplyScalar(1.012);
-    city.scale.setScalar(0.065);
+    city.scale.setScalar(0.055);
     earth.add(city);
   }
 
@@ -150,7 +131,7 @@ async function createGlobe() {
       points.push(start.clone().lerp(end, t).normalize().multiplyScalar(1.012 + Math.sin(t * Math.PI) * 0.18));
     }
     const curve = new THREE.CatmullRomCurve3(points);
-    const route = new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(72)), new THREE.LineBasicMaterial({ color: index % 2 ? 0xb38af2 : 0x57e5d5, transparent: true, opacity: 0.48, depthWrite: false }));
+    const route = new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(72)), new THREE.LineBasicMaterial({ color: index % 2 ? 0xb38af2 : 0x57e5d5, transparent: true, opacity: 0.7, depthWrite: false }));
     earth.add(route);
     const pulse = new THREE.Sprite(pulseMaterial);
     pulse.scale.setScalar(0.035);

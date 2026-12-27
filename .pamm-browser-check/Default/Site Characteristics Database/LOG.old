@@ -1,0 +1,6 @@
+2026/12/26-17:57:35.935 28ac Recovering log #16
+2026/12/26-17:57:35.936 28ac Level-0 table #18: started
+2026/12/26-17:57:35.939 28ac Level-0 table #18: 162 bytes OK
+2026/12/26-17:57:35.949 28ac Delete type=0 #16
+2026/12/26-17:57:35.949 28ac Delete type=3 #15
+2026/12/26-17:57:35.953 56c0 Moved #5 to level-1 130 bytes OK: files[ 3 1 0 0 0 0 0 ]
