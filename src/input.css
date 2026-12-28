@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Large, tall screens where the home feature stage stays in place (components/home/broker.jsx). */
+@custom-variant pin (@media (min-width: 1024px) and (min-height: 640px));
+
 @theme {
   --font-sans: Arial, Helvetica, sans-serif;
   --background-image-grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.93' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23noise)' opacity='.6' d='M0 0h180v180H0z'/%3E%3C/svg%3E");

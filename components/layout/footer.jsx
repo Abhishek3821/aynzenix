@@ -1,77 +1,106 @@
-// src/navigation.js lifts the photo cards in turn (is-lifted) and finds them by these class names.
-const card = [
-  'absolute origin-[center_85%] will-change-transform [--card-lift:0px] [--lift:-105px] max-[37.5625rem]:[--lift:-65px]',
-  '[transform:translate3d(0,var(--card-lift),0)_rotate(var(--card-angle))]',
-  '[transition:transform_.75s_cubic-bezier(.2,.75,.25,1),box-shadow_.5s] motion-reduce:[transition:none]',
-  'w-[19%] h-[clamp(225px,21vw,310px)] max-[37.5625rem]:h-[187px]',
-  '[&:hover]:z-5 [&:hover]:[--card-lift:var(--lift)] [&:hover]:shadow-[0_18px_40px_#0007]',
-  'focus-visible:z-5 focus-visible:[--card-lift:var(--lift)] focus-visible:shadow-[0_18px_40px_#0007]',
-].join(' ');
+import siteMap from '../../site-map.cjs';
 
-const photoCard = `footer-photo-card ${card} [&.is-lifted]:z-5 [&.is-lifted]:[--card-lift:var(--lift)] [&.is-lifted]:shadow-[0_18px_40px_#0007] flex flex-col bg-(--brand-paper) px-[7px] pt-[7px] text-(--brand-ink) shadow-[0_7px_24px_#0005] max-[37.5625rem]:w-[29%] max-[37.5625rem]:px-1 max-[37.5625rem]:pt-1`;
+const { groups } = siteMap;
+const names = { turnkey: 'Turnkey', products: 'Products', platforms: 'Platforms', services: 'Services', company: 'Company' };
+const extra = { company: [['/documentation', 'Documentation'], ['/contact', 'Contact us']] };
 
-const photos = [
-  { href: '#connected-experience', label: 'Discover our connected trading experience', image: ['financial-workspace.jpg', 'A bright workspace for new ideas.', 1000, 1000], caption: 'Room for possibility.', place: '[--card-angle:5deg] left-[3%] bottom-[-70px] max-[37.5625rem]:left-[-6%] max-[37.5625rem]:bottom-[-28px]' },
-  { href: '#academy', label: 'Explore Aynzenix Academy', image: ['learning-workspace.jpg', 'People sharing ideas around a laptop.', 1000, 650], caption: 'Always keep learning.', place: '[--card-angle:-12deg] left-[17%] bottom-[-117px] max-[37.5625rem]:left-[13%] max-[37.5625rem]:bottom-[-67px]' },
-  null, // The note card sits here.
-  { href: '#broker-platform', label: 'Explore the Aynzenix platform', image: ['platform-chart.svg', 'Aynzenix trading chart and analysis workspace.', 1280, 660], caption: 'A different perspective.', place: '[--card-angle:-6deg] left-[48%] bottom-[-106px] max-[37.5625rem]:left-[49%] max-[37.5625rem]:bottom-[-75px]', position: 'object-[65%_center]' },
-  { href: '#perspectives', label: 'Explore our perspectives', image: ['style-green.jpg', 'A creative portrait with colorful studio lighting.', 650, 1000], caption: 'Made for your next move.', place: '[--card-angle:-7deg] left-[63%] bottom-[-27px] max-[37.5625rem]:left-[65%] max-[37.5625rem]:bottom-[-10px]' },
-  { href: '#contact', label: 'Connect with Aynzenix', image: ['project-team.jpg', 'A team working on ideas together.', 1200, 720], caption: 'Better, together.', place: '[--card-angle:11deg] left-[79%] bottom-[-47px] max-[37.5625rem]:left-[82%]' },
+const columns = groups.map(group => ({
+  slug: group.slug,
+  title: names[group.slug],
+  links: [...group.items.map(item => [`/${group.slug}/${item.slug}`, item.label]), ...(extra[group.slug] || [])],
+}));
+
+const quiet = 'text-[#cbc6d9] underline-offset-4 transition-colors duration-200 hover:text-white hover:underline motion-reduce:transition-none';
+const disc = 'absolute top-0 left-1/2 aspect-square w-[max(240vw,1400px)] -translate-x-1/2 rounded-full';
+
+// The map layers share one 2700px stage, so routes and labels stay on their cities at every size.
+const stage = 'absolute top-0 left-1/2 w-[2700px] origin-top -translate-x-1/2 max-lg:scale-80 max-md:ml-[30px] max-md:scale-55';
+
+// Positions on the stage, taken from each city's latitude and longitude.
+const cities = [
+  { name: 'London', zone: 'Europe/London', x: 1020, y: 64, label: 'right-[14px] top-[2px]' },
+  { name: 'Dubai', zone: 'Asia/Dubai', x: 1435, y: 261, label: 'right-[14px] -translate-y-1/2' },
+  { name: 'Mumbai', zone: 'Asia/Kolkata', x: 1566, y: 307, label: 'left-[14px] -translate-y-1/2' },
+  { name: 'Hong Kong', zone: 'Asia/Hong_Kong', x: 1876, y: 283, label: 'top-[12px] -translate-x-1/2' },
 ];
 
-const columns = [
-  ['Footer company navigation', 'AYNZENIX', [['/', 'Home'], ['#connected-experience', 'Our approach'], ['#perspectives', 'Perspectives'], ['#contact', 'Contact us', true]]],
-  ['Footer platform navigation', 'YOUR WORKSPACE', [['#broker-platform', 'Trading platform'], ['#ai-companion', 'Aynzenix Intelligence'], ['#global-markets', 'Global markets'], ['#platform-gallery', 'Platform showcase']]],
-  ['Footer learning navigation', 'KEEP EXPLORING', [['#academy', 'Aynzenix Academy'], ['#academy-topics', 'Learning topics'], ['#recurring-investing', 'Recurring investing'], ['#financial-future', 'Your next chapter']]],
+const routes = [
+  { d: 'M1020 64Q1260 10 1435 261', time: '9s' },
+  { d: 'M1435 261Q1525 225 1566 307', time: '6s' },
+  { d: 'M1435 261Q1660 70 1876 283', time: '11s' },
+  { d: 'M1020 64Q1470 -200 1876 283', time: '14s' },
 ];
 
-/** `home` is put in front of section links, which only exist on the homepage. */
-export default function Footer({ home = '' }) {
-  const to = href => (href.startsWith('#') ? `${home}${href}` : href);
-
+/** The horizon of the homepage globe: city lights, trade routes and local times. */
+function Horizon() {
   return (
-    <footer className="photo-footer relative z-2 bg-(--brand-background) pt-[clamp(25px,5vw,80px)] text-[#eeefec] max-[37.5625rem]:pt-[26px]" aria-label="Aynzenix footer">
-      <div className="w-full overflow-hidden bg-(--brand-background)">
-        <div className="relative isolate h-[clamp(350px,30vw,465px)] overflow-hidden max-[37.5625rem]:h-[430px]">
-          <h2 className="absolute top-8 left-8 text-[clamp(26px,3.3vw,52px)] leading-[1.05] font-medium tracking-[-.045em] max-[56.3125rem]:top-[27px] max-[56.3125rem]:left-[25px] max-[56.3125rem]:text-[31px] max-[37.5625rem]:top-[26px] max-[37.5625rem]:left-[23px] max-[37.5625rem]:text-[33px]">Good conversations.<br />Great possibilities.</h2>
-          <p className="absolute top-[34px] right-[34px] w-[36%] max-w-[420px] text-[clamp(11px,1.05vw,15px)] leading-[1.6] text-(--brand-muted-dark) max-[56.3125rem]:top-7 max-[56.3125rem]:right-[25px] max-[56.3125rem]:w-[37%] max-[56.3125rem]:text-[11px] max-[37.5625rem]:top-[116px] max-[37.5625rem]:right-6 max-[37.5625rem]:left-6 max-[37.5625rem]:w-auto max-[37.5625rem]:max-w-[360px] max-[37.5625rem]:text-[12px]">More than a platform. A place for fresh perspectives, shared ideas, and your next chapter. Discover a connected world of trading, technology, and learning with Aynzenix.</p>
-
-          <div className="footer-photo-deck absolute inset-0" aria-label="Explore the world of Aynzenix">
-            {photos.map(photo => (photo ? (
-              <a key={photo.caption} className={`${photoCard} ${photo.place}`} href={to(photo.href)} aria-label={photo.label}>
-                <img className={`block min-h-0 w-full flex-1 object-cover ${photo.position || ''}`} src={`/images/${photo.image[0]}`} alt={photo.image[1]} width={photo.image[2]} height={photo.image[3]} loading="lazy" decoding="async" />
-                <span className="block flex-[0_0_25px] pt-[7px] text-[clamp(6px,.65vw,10px)] tracking-[.025em] max-[37.5625rem]:basis-[21px] max-[37.5625rem]:text-[6px]">{photo.caption}</span>
-              </a>
-            ) : (
-              <a key="note" className={`footer-note-card ${card} left-[33%] bottom-[-70px] z-2 flex flex-col items-start gap-[14px] bg-(--brand-surface) p-[23px] text-(--brand-muted-dark) shadow-[0_7px_24px_#0004] [--card-angle:3deg] max-[56.3125rem]:gap-2.5 max-[56.3125rem]:p-4 max-[37.5625rem]:bottom-[-41px] max-[37.5625rem]:left-[34%] max-[37.5625rem]:w-[28%] max-[37.5625rem]:gap-2 max-[37.5625rem]:p-3`} href={to('#contact')}>
-                <img className="size-[54px] object-contain max-[37.5625rem]:size-9" src="/images/aynzenixLogo2-BY5WS16M.webp" alt="" width="60" height="60" loading="lazy" />
-                <span className="text-[clamp(9px,.9vw,13px)] leading-[1.6] max-[37.5625rem]:text-[8px]">One connected world.<br />A world of possibilities.</span>
-                <strong className="text-[12px] font-normal text-(--brand-violet) max-[37.5625rem]:text-[10px]">Let&apos;s talk <span aria-hidden="true" className="ml-[15px] max-[37.5625rem]:ml-[5px]">↗</span></strong>
-              </a>
-            )))}
-          </div>
+    <div className="pointer-events-none absolute inset-0 -z-1" aria-hidden="true">
+      <div className={`${disc} opacity-55 blur-[46px] [background:linear-gradient(90deg,#7543d6_32%,#8f6bf0_46%,#3acac8_66%)]`} />
+      <div className={`${disc} -mt-[2px] [background:linear-gradient(90deg,#7543d6_30%,#d9c8ff_47%,#7be9e6_58%,#3acac8_70%)]`} />
+      <div className={`${disc} overflow-hidden bg-[#06070d]`}>
+        <div className={`${stage} h-[380px] overflow-hidden [mask-image:linear-gradient(#000_55%,transparent)]`}>
+          <img className="absolute top-[-225px] left-[-330px] w-[2700px] max-w-none brightness-150 contrast-125 grayscale" src="/images/earth-night-4k.jpg" alt="" width="4096" height="2048" loading="lazy" decoding="async" />
+          <div className="absolute inset-0 mix-blend-multiply [background:linear-gradient(90deg,#9a6bff_30%,#b9a4ff_48%,#4fe0dc_68%)]" />
         </div>
-
-        <div className="relative z-6 grid grid-cols-[2fr_repeat(3,1fr)] gap-[35px] border-t border-[#ffffff09] bg-(--brand-background) px-[34px] pt-9 pb-[30px] max-[56.3125rem]:grid-cols-[1.3fr_repeat(3,1fr)] max-[56.3125rem]:gap-6 max-[56.3125rem]:px-[25px] max-[37.5625rem]:grid-cols-[repeat(2,minmax(0,1fr))] max-[37.5625rem]:gap-x-6 max-[37.5625rem]:gap-y-[30px] max-[37.5625rem]:px-[23px] max-[37.5625rem]:py-7">
-          <div className="flex flex-col items-start justify-between gap-[34px] max-[37.5625rem]:gap-5">
-            <a href="/" aria-label="Aynzenix home"><img className="size-11 object-contain" src="/images/aynzenixLogo2-BY5WS16M.webp" alt="Aynzenix Technology Limited" width="54" height="54" loading="lazy" /></a>
-            <p className="text-[clamp(18px,1.8vw,28px)] leading-[1.05] font-medium tracking-[-.6px] max-[37.5625rem]:text-[22px]">Think. Trade.<br />Learn. Connect.<br /><span className="text-(--brand-muted-dark)">Repeat.</span></p>
-          </div>
-          {columns.map(([label, title, links]) => (
-            <nav key={title} className="flex flex-col items-start gap-2.5" aria-label={label}>
-              <h3 className="mb-[7px] text-[8px] font-normal tracking-[1.2px] text-[#928aab] max-[56.3125rem]:text-[7px] max-[56.3125rem]:tracking-[.6px] max-[37.5625rem]:text-[8px]">{title}</h3>
-              {links.map(([href, text, arrow]) => (
-                <a key={href} href={to(href)} className="text-[11px] leading-[1.4] text-(--brand-muted-dark) underline-offset-4 transition-colors duration-200 hover:text-(--brand-violet) hover:underline motion-reduce:transition-none max-[56.3125rem]:text-[10px] max-[37.5625rem]:text-[11px]">
-                  {text}{arrow && <> <span aria-hidden="true" className="ml-[5px]">↗</span></>}
-                </a>
-              ))}
-            </nav>
+      </div>
+      <div className={`${stage} h-[380px]`}>
+        <svg className="absolute inset-0 h-full w-full overflow-visible" viewBox="0 0 2700 380" fill="none" strokeLinecap="round">
+          <defs><linearGradient id="footer-route" gradientUnits="userSpaceOnUse" x1="1020" y1="0" x2="1876" y2="0"><stop stopColor="#b899f5" /><stop offset="1" stopColor="#3acac8" /></linearGradient></defs>
+          {routes.map(({ d, time }) => (
+            <g key={d}>
+              <path d={d} stroke="url(#footer-route)" strokeWidth="1.5" opacity=".6" />
+              {/* One bright dash per 134 units keeps the shared kx-flow loop seamless. */}
+              <path d={d} pathLength="134" stroke="#fff" strokeWidth="2.5" strokeDasharray="5 129" className="animate-kx-flow motion-reduce:hidden" style={{ animationDuration: time }} />
+            </g>
           ))}
-        </div>
+        </svg>
+        {cities.map(({ name, zone, x, y, label }) => (
+          <div key={name} className="absolute" style={{ left: x, top: y }}>
+            <span className="absolute size-[9px] -translate-1/2 rounded-full bg-white shadow-[0_0_0_5px_#ffffff26,0_0_22px_5px_#a98bff]" />
+            <span className={`absolute flex gap-2 text-[14px] leading-none whitespace-nowrap text-white [text-shadow:0_0_6px_#000,0_0_12px_#000] max-lg:hidden ${name === 'Hong Kong' ? 'max-xl:hidden' : ''} ${label}`}>
+              <b className="font-semibold">{name}</b><span data-footer-time={zone} className="text-[#cbc6d9] tabular-nums" suppressHydrationWarning />
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
-        <div className="flex items-center justify-between gap-5 px-[34px] py-5 text-[9px] text-[#928aab] max-[56.3125rem]:px-[25px] max-[37.5625rem]:items-start max-[37.5625rem]:gap-[15px] max-[37.5625rem]:px-[23px] max-[37.5625rem]:pt-4 max-[37.5625rem]:pb-[23px] max-[37.5625rem]:text-[8px]">
-          <span>© <span id="photo-footer-year" suppressHydrationWarning>{new Date().getFullYear()}</span> Aynzenix. All rights reserved.</span>
-          <a className="text-(--brand-muted-dark) max-[37.5625rem]:whitespace-nowrap" href={to('#')}>Back to top <span aria-hidden="true" className="ml-[14px] text-[#c1a3ff]">↑</span></a>
+export default function Footer() {
+  return (
+    <footer className="relative isolate z-2 overflow-hidden bg-(--brand-background) text-(--brand-text)" aria-label="Aynzenix footer">
+      <div className="px-6 pt-[clamp(72px,9vw,136px)] pb-[clamp(64px,7vw,104px)] text-center">
+        <h2 className="mx-auto max-w-[15ch] text-[clamp(38px,5.4vw,84px)] leading-[1.03] font-bold tracking-[-.045em] text-balance text-white">Tell us what you want to launch.</h2>
+        <p className="mx-auto mt-5 max-w-[46ch] text-[clamp(16px,1.25vw,19px)] leading-[1.6] text-pretty text-[#d3cee0]">A brokerage, an exchange or one missing piece. Describe it and we will help you plan the technology.</p>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-7 gap-y-4">
+          <a href="/contact" className="inline-flex min-h-[52px] items-center rounded-[8px] bg-(--brand-primary) px-7 text-[16px] font-semibold text-white transition-colors duration-200 hover:bg-(--brand-primary-hover) motion-reduce:transition-none">Contact us</a>
+          <a href="mailto:sales@aynzenix.com" className="inline-flex min-h-11 items-center text-[16px] text-white underline decoration-[#ffffff59] underline-offset-[6px] transition-colors duration-200 hover:decoration-(--brand-cyan) motion-reduce:transition-none">sales@aynzenix.com</a>
+        </div>
+      </div>
+
+      <div className="relative isolate">
+        <Horizon />
+        <div className="mx-auto max-w-[1500px] px-[clamp(24px,5vw,96px)] pt-[370px] pb-8 max-lg:pt-[290px] max-md:pt-[205px]">
+          <div className="grid grid-cols-5 gap-x-8 gap-y-11 max-lg:grid-cols-3 max-md:grid-cols-2 max-md:gap-x-5">
+            {columns.map(({ slug, title, links }) => (
+              <nav key={slug} aria-labelledby={`footer-${slug}`} className={slug === 'company' ? 'max-lg:col-span-2' : ''}>
+                <h3 id={`footer-${slug}`} className="text-[17px] font-semibold text-white">{title}</h3>
+                <ul className={`mt-3 ${slug === 'company' ? 'max-lg:grid max-lg:grid-cols-2 max-lg:gap-x-8 max-md:gap-x-5' : ''}`}>
+                  {links.map(([href, label]) => <li key={href}><a href={href} className={`${quiet} inline-block py-[7px] text-[15px] leading-[1.35]`}>{label}</a></li>)}
+                </ul>
+              </nav>
+            ))}
+          </div>
+
+          <div className="mt-[clamp(48px,5vw,76px)] flex items-center gap-x-8 gap-y-5 border-t border-[#ffffff1f] pt-7 text-[14px] max-lg:flex-wrap">
+            <a href="/" aria-label="Aynzenix home" className="shrink-0"><img className="size-[60px] object-contain" src="/images/aynzenixLogo2-BY5WS16M.webp" alt="" width="60" height="60" loading="lazy" /></a>
+            <p className="max-w-[62ch] leading-[1.55] text-(--brand-muted-dark) max-lg:min-w-[220px] max-lg:flex-1">© <span id="footer-year" suppressHydrationWarning>{new Date().getFullYear()}</span> Aynzenix. All rights reserved. Prices, charts and balances shown on this site are illustrative.</p>
+            <div className="ml-auto flex gap-7 max-lg:ml-0 max-lg:w-full">
+              <a className={`${quiet} py-2 whitespace-nowrap`} href="https://www.aynzenix.com/privacy-policy">Privacy policy</a>
+              <a className={`${quiet} py-2 whitespace-nowrap`} href="#">Back to top</a>
+            </div>
+          </div>
         </div>
       </div>
     </footer>

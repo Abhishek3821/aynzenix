@@ -14,7 +14,7 @@ import SiteFrame from '../components/site-frame';
 
 export const metadata = { title: 'Aynzenix' };
 
-const scripts = ['globe', 'recurring', 'broker-tabs', 'platform-gallery', 'academy-market', 'companion-logo'].map(name => `/dist/${name}.js`);
+const scripts = ['globe', 'recurring', 'platform-gallery', 'academy-market', 'companion-logo'].map(name => `/dist/${name}.js`);
 
 export default function HomePage() {
   return (

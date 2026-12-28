@@ -172,40 +172,21 @@ window.matchMedia('(min-width: 1024px)').addEventListener('change', () => {
   if (header) observer.observe(header);
   measure();
 })();
-(function setupPhotoFooter() {
-  const footer = document.querySelector('.photo-footer');
-  if (!footer) return;
-  const year = footer.querySelector('#photo-footer-year');
-  if (year) year.textContent = String(new Date().getFullYear());
-  const deck = footer.querySelector('.footer-photo-deck');
-  const cards = [...footer.querySelectorAll('.footer-photo-card')];
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let visible = false;
-  let hovered = false;
-  let focused = false;
-  let timer = null;
-  let active = -1;
-  function clear() {
-    window.clearInterval(timer);
-    timer = null;
-    cards.forEach((card) => card.classList.remove('is-lifted'));
-  }
+// Pages are prerendered, so the copyright year is refreshed in the browser.
+const footerYear = document.querySelector('#footer-year');
+if (footerYear) footerYear.textContent = String(new Date().getFullYear());
+
+// Local time beside each city on the footer horizon.
+(function setupFooterTimes() {
+  const clocks = [...document.querySelectorAll('[data-footer-time]')].map(element => ({
+    element,
+    format: new Intl.DateTimeFormat('en-GB', { timeZone: element.dataset.footerTime, hour: '2-digit', minute: '2-digit' }),
+  }));
+  if (!clocks.length) return;
   function update() {
-    clear();
-    if (!visible || hovered || focused || reduced.matches || document.hidden || !cards.length) return;
-    timer = window.setInterval(() => {
-      cards.forEach((card) => card.classList.remove('is-lifted'));
-      active = (active + 1) % cards.length;
-      cards[active].classList.add('is-lifted');
-    }, 2300);
+    const now = new Date();
+    clocks.forEach(({ element, format }) => { element.textContent = format.format(now); });
   }
-  deck.addEventListener('pointerenter', (event) => { if (event.pointerType !== 'touch') { hovered = true; update(); } });
-  deck.addEventListener('pointerleave', () => { hovered = false; update(); });
-  deck.addEventListener('focusin', () => { focused = true; update(); });
-  deck.addEventListener('focusout', (event) => { if (!deck.contains(event.relatedTarget)) { focused = false; update(); } });
-  reduced.addEventListener('change', update);
-  document.addEventListener('visibilitychange', update);
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); }, { threshold: .2 }).observe(deck);
-  }
+  update();
+  window.setInterval(update, 15000);
 })();

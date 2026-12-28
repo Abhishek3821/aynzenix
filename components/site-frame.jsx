@@ -10,7 +10,7 @@ export default function SiteFrame({ route, scripts = noScripts, children }) {
     <>
       <Header current={route} />
       {children}
-      <Footer home={route === '/' ? '' : '/'} />
+      <Footer />
       <PageScripts scripts={scripts} />
     </>
   );
