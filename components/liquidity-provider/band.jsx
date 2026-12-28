@@ -14,7 +14,7 @@ export default function Band() {
     <section className="relative min-h-[100svh] grid max-md:flex grid-cols-[.8fr_1.4fr] md:max-[68.8125rem]:grid-cols-[.9fr_1.2fr] items-center max-md:items-stretch bg-[#f7f5fa] text-[#312439] max-md:flex-col px-[clamp(22px,4vw,76px)] max-md:px-[20px] md:max-[68.8125rem]:px-[27px] py-[50px] max-md:py-[35px] gap-[clamp(30px,5vw,85px)] max-md:gap-[29px] md:max-[68.8125rem]:gap-[28px] overflow-hidden" aria-labelledby="lp-band-heading">
       <div className="min-w-0">
         <h2 className="mt-[27px] max-md:mt-[20px] text-[clamp(48px,5.5vw,100px)] max-md:text-[55px] md:max-[68.8125rem]:text-[58px] leading-[.99] font-medium tracking-[-.065em]" id="lp-band-heading">Bring your<br />next idea<br className="max-md:hidden" /><span className="text-[#9a6cbb] max-md:before:content-['_']">to life.</span></h2>
-        <p className="mt-[27px] max-md:mt-[22px] text-[12px] max-[68.8125rem]:text-[11px] leading-[1.85] text-[#84718f] max-w-[300px] max-md:max-w-[430px]">A fresh perspective. A world of possibilities. Find the connections that give your vision a clearer direction.</p>
+        <p className="mt-[27px] max-md:mt-[22px] text-[clamp(16px,1.15vw,20px)] leading-[1.85] text-[#84718f] max-w-[300px] max-md:max-w-[430px]">A fresh perspective. A world of possibilities. Find the connections that give your vision a clearer direction.</p>
       </div>
       <div className="grid grid-cols-[1.12fr_1fr] max-md:grid-cols-[1fr_1fr] grid-rows-[repeat(2,minmax(0,1fr))] h-[clamp(500px,72svh,740px)] max-md:h-[450px] md:max-[68.8125rem]:h-[64svh] md:max-[68.8125rem]:min-h-[530px] gap-[16px] max-md:gap-[11px] md:max-[68.8125rem]:gap-[12px]">
         {bentoGrid.map((item) => (

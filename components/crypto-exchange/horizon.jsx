@@ -1,7 +1,7 @@
 const horizonLinks = [
-  { href: '/products/aynx-trader', imgClass: '', src: '/images/vortex-markets.jpg', alt: 'Digital market chart.', text: '01 / TRADING', title: 'A clearer view.', title2: 'A better workspace.', body: 'Explore AynX Trader' },
-  { href: '/products/aynx-core', imgClass: 'object-[57%_center]', src: '/images/platform-accounts.svg', alt: 'Illustrative account management workspace.', text: '02 / OPERATIONS', title: 'Your business.', title2: 'Working together.', body: 'Discover AynX Core' },
-  { href: '/products/aynx-connect', imgClass: '', src: '/images/hero-connect-art.svg', alt: 'An original connected technology illustration.', text: '03 / CONNECTIONS', title: 'Every connection.', title2: 'One ecosystem.', body: 'Meet AynX Connect' },
+  { href: '/products/aynx-trader', imgClass: '', src: '/images/vortex-markets.jpg', alt: 'Digital market chart.', text: 'Trading', title: 'A clearer view.', title2: 'A better workspace.', body: 'Explore AynX Trader' },
+  { href: '/products/aynx-core', imgClass: 'object-[57%_center]', src: '/images/platform-accounts.svg', alt: 'Illustrative account management workspace.', text: 'Operations', title: 'Your business.', title2: 'Working together.', body: 'Discover AynX Core' },
+  { href: '/products/aynx-connect', imgClass: '', src: '/images/hero-connect-art.svg', alt: 'An original connected technology illustration.', text: 'Connections', title: 'Every connection.', title2: 'One ecosystem.', body: 'Meet AynX Connect' },
 ];
 
 const itemsImgClass = 'block w-full h-full object-cover [flex-shrink:0] rounded-none [transition:transform_.5s] motion-reduce:[transition:none] motion-reduce:group-[:hover]/a:[transform:none] motion-safe:group-[:hover]/a:[transform:scale(1.055)]';
@@ -12,7 +12,7 @@ export default function Horizon() {
       <img className="absolute z-0 block w-full h-full object-cover object-[center_50%] max-md:object-[50%_center] opacity-100 [filter:none] inset-0" src="/images/vortex-city.jpg" alt="A city financial district illuminated at dusk." loading="lazy" decoding="async" />
       <div className="relative z-1 flex justify-between items-start max-md:flex-col gap-[30px] max-md:gap-[22px]">
         <h2 className="text-[clamp(34px,3.7vw,65px)] max-md:text-[36px] min-[68.8125rem]:[@media(max-height:800px)]:text-[clamp(30px,3vw,45px)] leading-[1.12] tracking-[-.045em] font-normal rounded-[15px] bg-[#f7f5fae8] [backdrop-filter:blur(10px)] px-[21px] max-md:px-[16px] py-[16px] max-md:py-[13px]" id="ce-horizon-title">Where ambition<br />meets possibility.</h2>
-        <a className="inline-flex justify-between items-center rounded-[7px] text-[10px] bg-[#34243f] text-[#f5edf9] no-underline px-[18px] py-[13px] gap-[24px] focus-visible:[outline:2px_solid_#a881d7] focus-visible:[outline-offset:5px]" href="/contact">Let's talk <span aria-hidden="true">↗</span></a>
+        <a className="inline-flex justify-between items-center rounded-[7px] text-[15px] bg-[#34243f] text-[#f5edf9] no-underline px-[18px] py-[13px] gap-[24px] focus-visible:[outline:2px_solid_#a881d7] focus-visible:[outline-offset:5px]" href="/contact">Let's talk <span aria-hidden="true">↗</span></a>
       </div>
       <div className="relative z-1 grid grid-cols-[repeat(3,minmax(0,1fr))] max-md:grid-cols-[1fr] items-stretch gap-[18px] max-[68.8125rem]:gap-[12px]">
         {horizonLinks.map((item) => (
@@ -21,9 +21,9 @@ export default function Horizon() {
               <img className={`${itemsImgClass} ${item.imgClass}`} src={item.src} alt={item.alt} loading="lazy" decoding="async" />
             </figure>
             <div className="min-w-0">
-              <span className="block text-[6px] max-md:text-[5px] min-[100rem]:text-[7px] font-medium leading-[1.5] tracking-[1px] max-md:tracking-[.8px] text-[#9a7aaf] mb-[13px] max-[68.8125rem]:mb-[8px]">{item.text}</span>
+              <span className="block text-[14px] font-medium leading-[1.5] text-[#9a7aaf] mb-[13px] max-[68.8125rem]:mb-[8px]">{item.text}</span>
               <h3 className="font-medium leading-[1.2] max-md:leading-[1.15] tracking-[-.035em] text-[clamp(14px,1.15vw,21px)] max-md:text-[16px] md:max-[68.8125rem]:text-[17px]">{item.title}<br />{item.title2}</h3>
-              <p className="mt-[12px] max-[68.8125rem]:mt-[8px] text-[8px] min-[100rem]:text-[10px] leading-[1.5] text-[#8e759e]">{item.body}</p>
+              <p className="mt-[12px] max-[68.8125rem]:mt-[8px] text-[14px] leading-[1.5] text-[#8e759e]">{item.body}</p>
             </div>
             <span className="grid place-items-center w-[29px] min-[100rem]:w-[34px] h-[29px] min-[100rem]:h-[34px] rounded-[50%] bg-[#e4d5ef] text-[#73518b] text-[16px] mb-[3px] [align-self:end] max-md:self-center [transition:background_.25s,color_.25s] motion-reduce:[transition:none] group-[:hover]/a:bg-[#765090] group-[:hover]/a:text-[#fff]" aria-hidden="true">↗</span>
           </a>

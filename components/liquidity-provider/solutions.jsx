@@ -9,7 +9,7 @@ export default function Solutions() {
     <section className="relative min-h-[100svh] flex flex-col justify-center bg-[#101014] text-[#f4eef9] px-[clamp(22px,4vw,76px)] max-md:px-[20px] md:max-[68.8125rem]:px-[27px] py-[clamp(40px,6svh,75px)] max-md:py-[40px] md:[@media(max-height:800px)]:py-[35px] overflow-hidden" aria-labelledby="lp-solutions-heading">
       <header className="text-center max-md:text-left mb-[42px] [@media(max-height:800px)]:mb-[30px] max-md:mb-[30px] mx-auto max-md:mx-0">
         <h2 className="mt-[17px] max-md:mt-[14px] text-[clamp(39px,5vw,88px)] max-md:text-[42px] md:max-[68.8125rem]:text-[57px] min-[68.8125rem]:[@media(max-height:800px)]:text-[54px] leading-[1.05] font-[650] tracking-[-.055em]" id="lp-solutions-heading">WHAT WE CONNECT</h2>
-        <p className="mt-[16px] max-md:mt-[15px] text-[12px] max-md:text-[11px] leading-[1.8] text-[#b2a4bc]">A few simple ideas. A world of possibilities to explore.</p>
+        <p className="mt-[16px] max-md:mt-[15px] text-[clamp(16px,1.15vw,20px)] leading-[1.8] text-[#b2a4bc]">A few simple ideas. A world of possibilities to explore.</p>
       </header>
       <div className="grid grid-cols-[repeat(3,minmax(0,1fr))] max-md:grid-cols-[1fr] gap-[clamp(24px,3.5vw,65px)] max-md:gap-[36px] md:max-[68.8125rem]:gap-[24px]">
         {solutionsGrid.map((item) => (
@@ -24,8 +24,8 @@ export default function Solutions() {
             </div>
             <div className="border-t border-t-[#baa0cf30] pt-[23px] max-md:pt-[20px]">
               <h3 className="text-[clamp(19px,1.7vw,30px)] max-md:text-[25px] md:max-[68.8125rem]:text-[21px] leading-[1.15] font-medium tracking-[-.035em]">{item.title}</h3>
-              <p className="mt-[17px] text-[11px] md:max-[68.8125rem]:text-[10px] leading-[1.8] text-[#b2a4bc]">{item.body}</p>
-              <ul className="pl-[13px] mt-[18px] mb-[6px] text-[#ae9cbc] text-[10px] md:max-[68.8125rem]:text-[9px] leading-[2.1]">
+              <p className="mt-[17px] text-[15px] leading-[1.8] text-[#b2a4bc]">{item.body}</p>
+              <ul className="pl-[13px] mt-[18px] mb-[6px] text-[#ae9cbc] text-[15px] leading-[2.1]">
                 <li>{item.point}</li>
                 <li>{item.point2}</li>
                 <li>{item.point3}</li>

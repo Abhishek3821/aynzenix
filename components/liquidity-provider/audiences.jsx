@@ -11,7 +11,7 @@ export default function Audiences() {
     <section className="relative min-h-[100svh] flex flex-col justify-center bg-[#f7f5fa] text-[#312439] px-[clamp(22px,4vw,76px)] max-md:px-[20px] md:max-[68.8125rem]:px-[27px] py-[clamp(40px,6svh,75px)] max-md:py-[40px] md:[@media(max-height:800px)]:py-[35px] overflow-hidden" aria-labelledby="lp-audiences-heading">
       <header className="text-center max-md:text-left mb-[42px] [@media(max-height:800px)]:mb-[30px] max-md:mb-[30px] mx-auto max-md:mx-0">
         <h2 className="mt-[17px] max-md:mt-[14px] text-[clamp(39px,5vw,88px)] max-md:text-[42px] md:max-[68.8125rem]:text-[57px] min-[68.8125rem]:[@media(max-height:800px)]:text-[54px] leading-[1.05] font-[650] tracking-[-.055em]" id="lp-audiences-heading">BUILT AROUND YOU</h2>
-        <p className="mt-[16px] max-md:mt-[15px] text-[12px] max-md:text-[11px] leading-[1.8] text-[#84718f]">Different journeys. New perspectives. One place to begin.</p>
+        <p className="mt-[16px] max-md:mt-[15px] text-[clamp(16px,1.15vw,20px)] leading-[1.8] text-[#84718f]">Different journeys. New perspectives. One place to begin.</p>
       </header>
       <div className="grid grid-cols-[repeat(3,minmax(0,1fr))] max-md:grid-cols-[1fr] px-[10px] max-md:px-[5px] gap-[clamp(24px,4vw,75px)] max-md:gap-[32px] md:max-[68.8125rem]:gap-[24px]">
         {audienceGrid.map((item) => (
@@ -20,7 +20,7 @@ export default function Audiences() {
               <img className="block w-full h-full object-cover" src={item.src} alt={item.alt} loading="lazy" decoding="async" />
             </figure>
             <h3 className="text-[27px] max-md:text-[28px] md:max-[68.8125rem]:text-[24px] leading-[1.15] font-normal tracking-[-.035em] font-[Georgia,serif] text-[#34273e]">{item.title}</h3>
-            <p className="mt-[16px] max-md:mt-[12px] text-[11px] md:max-[68.8125rem]:text-[10px] leading-[1.8] text-[#84718f]">{item.body}</p>
+            <p className="mt-[16px] max-md:mt-[12px] text-[15px] leading-[1.8] text-[#84718f]">{item.body}</p>
           </article>
         ))}
       </div>

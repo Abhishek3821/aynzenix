@@ -6,10 +6,10 @@ export default function Manifesto() {
       <div className="mb-[22px] grid h-[60px] w-[60px] place-items-center rounded-2xl border border-[#c5b0df66] bg-[#ffffff85] [box-shadow:0_7px_20px_#7543d608] max-md:mb-[19px] max-md:h-[52px] max-md:w-[52px] max-md:rounded-[14px]">
         <img className="block h-11 w-11 object-contain max-md:h-[38px] max-md:w-[38px]" src="/images/aynzenixLogo2-BY5WS16M.webp" alt="" width="60" height="60" loading="lazy" />
       </div>
-      <span className="text-[8px] leading-normal tracking-[1.8px] text-[#87719f] max-md:text-[6px] max-md:tracking-[1.2px]">THE THINKING BEHIND THE TECHNOLOGY</span>
+      <span className="text-[14px] leading-normal text-[#87719f]">The thinking behind the technology</span>
       <h2 id="fx-manifesto-heading" className="relative z-1 mt-[22px] font-[Arial,Helvetica,sans-serif] text-[clamp(35px,4.4vw,70px)] leading-[1.04] font-medium tracking-[-.055em] text-(--brand-ink) max-md:mt-5 max-md:text-[clamp(33px,7.9vw,53px)]">Big ideas.<br /><span className="text-(--brand-purple-ink)">Thoughtfully connected.</span></h2>
-      <p className="relative z-1 mx-auto mt-6 max-w-[510px] text-[13px] leading-[1.85] text-balance text-(--brand-muted) max-md:mt-5 max-md:text-[12px] max-md:leading-[1.8]">Your brokerage is more than a collection of tools. It&#39;s how every detail works together. We bring a considered approach to the technology behind your next chapter.</p>
-      <EditorialLink className="relative z-1 mt-[27px] gap-6 border-[#d1c1e3] bg-[#ffffffa6] pl-[22px] text-[11px] text-(--brand-ink) hover:border-[#b899f5] hover:bg-[#fbf9ff] max-md:mt-[23px] max-md:gap-[18px] max-md:pl-[17px] max-md:text-[10px]" href="/company/about-us">Discover the Aynzenix approach</EditorialLink>
+      <p className="relative z-1 mx-auto mt-6 max-w-[510px] text-[clamp(16px,1.15vw,20px)] leading-[1.85] text-balance text-(--brand-muted) max-md:mt-5 max-md:leading-[1.8]">Your brokerage is more than a collection of tools. It&#39;s how every detail works together. We bring a considered approach to the technology behind your next chapter.</p>
+      <EditorialLink className="relative z-1 mt-[27px] gap-6 border-[#d1c1e3] bg-[#ffffffa6] pl-[22px] text-[15px] text-(--brand-ink) hover:border-[#b899f5] hover:bg-[#fbf9ff] max-md:mt-[23px] max-md:gap-[18px] max-md:pl-[17px]" href="/company/about-us">Discover the Aynzenix approach</EditorialLink>
     </section>
   );
 }

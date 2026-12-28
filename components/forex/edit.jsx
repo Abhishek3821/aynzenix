@@ -27,7 +27,7 @@ export default function Edit() {
         </div>
         <div className="flex min-h-0 min-w-0 flex-col items-start pt-[clamp(42px,6vw,100px)] pb-[5px] max-md:col-[1/-1] max-md:p-0">
           <Figure className="w-full flex-1 max-md:h-[260px] max-md:flex-none" position="object-[49%_center]" href="/company/partnership" label="Explore partnership with Aynzenix" src="/images/project-team.jpg" alt="A team collaborating around a laptop and sharing ideas." width="1200" height="720" />
-          <EditorialLink className={`${lightTone} mt-[25px] min-w-[215px] gap-6 pl-[22px] text-[10px] md:max-lg:w-full md:max-lg:min-w-0 md:max-lg:gap-2.5 md:max-lg:pl-[15px] md:max-lg:text-[9px] max-md:mt-5 max-md:self-center`} href="/products/aynx-trader">Explore the ecosystem</EditorialLink>
+          <EditorialLink className={`${lightTone} mt-[25px] min-w-[215px] gap-6 pl-[22px] text-[15px] md:max-lg:w-full md:max-lg:min-w-0 md:max-lg:gap-2.5 md:max-lg:pl-[15px] max-md:mt-5 max-md:self-center`} href="/products/aynx-trader">Explore the ecosystem</EditorialLink>
         </div>
       </div>
     </section>

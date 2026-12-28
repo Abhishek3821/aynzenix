@@ -14,19 +14,19 @@ export default function Explorer() {
     <section className="grid grid-cols-[minmax(245px,.7fr)_minmax(0,1.8fr)] grid-rows-[auto_auto_auto] [align-items:start] gap-x-[45px] gap-y-[25px] bg-(--brand-paper) px-[clamp(18px,3vw,55px)] pt-[35px] pb-[clamp(65px,7vw,110px)] text-(--brand-ink) md:max-[68.8125rem]:grid-cols-[minmax(215px,.8fr)_minmax(0,1.6fr)] md:max-[68.8125rem]:gap-[25px] max-md:grid-cols-[1fr] max-md:gap-[22px] max-md:px-2 max-md:pt-[25px] max-md:pb-[50px]" aria-labelledby="fx-explorer-heading">
       <header className="col-[1/-1] mb-[15px] flex items-end justify-between gap-[35px] max-md:col-[1] max-md:mb-0 max-md:flex-col max-md:items-start max-md:gap-[17px]">
         <div>
-          <p className={`${eyebrow} text-(--brand-purple-ink)`}>A CLOSER LOOK AT AYNZENIX</p>
+          <p className={`${eyebrow} text-(--brand-purple-ink)`}>A closer look at Aynzenix</p>
           <h2 id="fx-explorer-heading" className="mt-4 text-[clamp(33px,3.3vw,53px)] leading-[1.07] font-medium tracking-[-1.9px] max-md:text-[clamp(32px,7.7vw,47px)] max-md:tracking-[-1.5px]">Find your perspective.<br /><span className="text-(--brand-purple-ink)">Make it your workspace.</span></h2>
         </div>
-        <p className="max-w-[310px] text-[12px] leading-[1.9] text-(--brand-muted) max-md:m-0 max-md:leading-[1.7]">Explore the details. Switch your view.<br />See how every piece comes together.</p>
+        <p className="max-w-[310px] text-[clamp(16px,1.15vw,20px)] leading-[1.9] text-(--brand-muted) max-md:m-0 max-md:leading-[1.7]">Explore the details. Switch your view.<br />See how every piece comes together.</p>
       </header>
       <div className="col-[1] row-[2/4] flex flex-col items-start self-stretch pt-7 max-md:row-[4] max-md:pt-[7px]">
-        <span className="text-[7px] tracking-[1.4px] text-[#9d8cae]">YOUR SELECTED WORKSPACE</span>
+        <span className="text-[14px] text-[#9d8cae]">Your selected workspace</span>
         <h3 className="mt-[22px] text-[clamp(25px,2.4vw,37px)] leading-[1.12] font-medium tracking-[-1.2px] max-md:mt-3.5 max-md:text-[29px]" id="fx-explorer-product-title">AynX Trader</h3>
-        <p className="mt-5 min-h-[115px] max-w-[315px] text-[13px] leading-[1.85] text-(--brand-muted) md:max-[68.8125rem]:text-[12px] max-md:mt-[15px] max-md:min-h-0 max-md:max-w-[500px] max-md:text-[12px]" id="fx-explorer-description">{tabs[0].description}</p>
-        <EditorialLink className={`${lightTone} mt-5 gap-5 pl-[17px] text-[10px]`} id="fx-explorer-link" href="/products/aynx-trader">Explore AynX Trader</EditorialLink>
+        <p className="mt-5 min-h-[115px] max-w-[315px] text-[clamp(16px,1.15vw,20px)] leading-[1.85] text-(--brand-muted) max-md:mt-[15px] max-md:min-h-0 max-md:max-w-[500px]" id="fx-explorer-description">{tabs[0].description}</p>
+        <EditorialLink className={`${lightTone} mt-5 gap-5 pl-[17px] text-[15px]`} id="fx-explorer-link" href="/products/aynx-trader">Explore AynX Trader</EditorialLink>
         <div className="mt-auto w-full pt-[30px] pb-[15px] max-md:hidden">
-          <span className="block border-t border-t-(--brand-border) pt-[23px] text-[7px] tracking-[1.2px] text-[#92829f]">DESIGNED TO CONNECT</span>
-          <p className="mt-3 text-[12px] leading-[1.8] text-[#8a7f95]">Desktop to mobile.<br />One considered experience.</p>
+          <span className="block border-t border-t-(--brand-border) pt-[23px] text-[14px] text-[#92829f]">Designed to connect</span>
+          <p className="mt-3 text-[clamp(16px,1.15vw,20px)] leading-[1.8] text-[#8a7f95]">Desktop to mobile.<br />One considered experience.</p>
         </div>
       </div>
       <div className="group col-[2] row-[2] w-full min-w-0 max-md:col-[1]" id="fx-explorer-panel" role="tabpanel" aria-labelledby="fx-explorer-tab-trader" aria-busy="false">
@@ -38,7 +38,7 @@ export default function Explorer() {
         {tabs.map((tab, i) => (
           <button key={tab.key} className={thumb} id={`fx-explorer-tab-${tab.key}`} type="button" role="tab" aria-selected={i === 0} aria-controls="fx-explorer-panel" tabIndex={i ? -1 : 0} data-preview={tab.image} data-title={tab.title} data-description={tab.description} data-href={tab.href}>
             <img className="block h-10 w-[62px] rounded-[5px] object-cover opacity-80 group-aria-selected:opacity-100 md:max-[68.8125rem]:h-11 md:max-[68.8125rem]:w-full max-md:h-[39px] max-md:w-full" src={`/images/${tab.image}`} alt="" width="1280" height="660" loading="lazy" />
-            <span className="text-left text-[9px] leading-[1.4] md:max-[68.8125rem]:text-[8px] max-md:text-center max-md:text-[7px]">{tab.label}</span>
+            <span className="text-left text-[15px] leading-[1.4] max-md:text-center">{tab.label}</span>
           </button>
         ))}
       </div>

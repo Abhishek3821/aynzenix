@@ -18,18 +18,32 @@ export function Blocks() {
   );
 }
 
-function Week({ title, line, open }) {
-  return <article className="flex flex-col gap-4"><svg className="w-full" viewBox="0 0 242 72" aria-hidden="true">{Array.from({ length: 168 }, (_, i) => { const day = Math.floor(i / 24); return <circle key={i} cx={6 + (i % 24) * 10} cy={6 + day * 10} r="3.6" fill={open(day, i % 24) ? 'var(--c2)' : '#ffffff1f'} />; })}</svg><div className="flex items-baseline justify-between gap-5 max-md:flex-col max-md:gap-1"><h3 className={name}>{title}</h3><p className={small}>{line}</p></div></article>;
-}
+const week = [
+  ['Monday', 'Open all day', 'New clients sign up after the weekend.'],
+  ['Tuesday', 'Open all day', 'Deposits arrive from every time zone.'],
+  ['Wednesday', 'Open all day', 'Support answers questions about wallets.'],
+  ['Thursday', 'Open all day', 'The team reviews limits and fees.'],
+  ['Friday', 'Closes at about 22:00', 'Trading carries on into the night.'],
+  ['Saturday', 'Closed', 'Still open. Clients trade and withdraw.'],
+  ['Sunday', 'Opens at about 22:00', 'Still open. Someone is on call.'],
+];
 
-/** Every hour of a week as a dot: forex rests, crypto does not. */
-export function WeekDots() {
+/** One week in words: forex rests on Saturday, crypto does not. */
+export function WeekPlan() {
+  const cell = 'px-[clamp(8px,1.1vw,20px)] py-[clamp(7px,1.35svh,15px)] text-left align-middle';
   return (
     <Look colours={colours}>
       <Section id="cb-week" tone="dark">
-        <div className={`${inner} grid grid-cols-[.8fr_1.2fr] gap-[clamp(20px,5vw,90px)] max-lg:grid-cols-1`}>
+        <div className={`${inner} grid grid-cols-[.7fr_1.3fr] gap-[clamp(20px,4vw,76px)] max-lg:grid-cols-1`}>
           <div className="flex flex-col justify-between gap-5"><h2 id="cb-week" className={huge}>Saturday, 3 a.m. Still open.</h2><p className={lead}>Crypto has no closing bell, so plan for the weekend: who answers, who watches payments and what can wait until Monday.</p></div>
-          <div className="flex flex-col justify-between gap-6"><Week title="A forex week" line="Rests at the weekend" open={(day, hour) => day < 4 || (day === 4 && hour < 22) || (day === 6 && hour > 21)} /><Week title="A crypto week" line="All 168 hours" open={() => true} /><p className={small}>Each dot is one hour, each row one day from Monday to Sunday. Forex hours are approximate, in UTC.</p></div>
+          <div className="flex flex-col justify-between gap-4">
+            <table className="w-full flex-1 border-collapse text-[clamp(13px,min(1.25vw,2.4svh),21px)] leading-[1.35]">
+              <caption className="sr-only">An example week in forex and in crypto</caption>
+              <thead><tr><td /><th scope="col" className={`${cell} ${name}`}>Forex</th><th scope="col" className={`${cell} ${name}`}>Crypto</th></tr></thead>
+              <tbody>{week.map(([day, forex, crypto]) => <tr key={day} className={day === 'Saturday' ? `bg-(--c2) ${ink}` : 'border-t border-white/20'}><th scope="row" className={`${cell} font-semibold`}>{day}</th><td className={`${cell} ${day === 'Saturday' ? 'font-semibold' : 'text-(--brand-muted-dark)'}`}>{forex}</td><td className={`${cell} ${day === 'Saturday' ? 'font-semibold' : ''}`}>{crypto}</td></tr>)}</tbody>
+            </table>
+            <p className={small}>An example week. Forex hours are approximate, in UTC.</p>
+          </div>
         </div>
       </Section>
     </Look>

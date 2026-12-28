@@ -5,7 +5,7 @@ import Mosaic from '../../../components/crypto-broker/mosaic';
 import Process from '../../../components/crypto-broker/process';
 import Services from '../../../components/crypto-broker/services';
 import Welcome from '../../../components/crypto-broker/welcome';
-import { BigCoin, Blocks, WeekDots } from '../../../components/sections/only/crypto-broker';
+import { BigCoin, Blocks, WeekPlan } from '../../../components/sections/only/crypto-broker';
 import SiteFrame from '../../../components/site-frame';
 
 export const metadata = { title: 'Crypto Broker | Aynzenix' };
@@ -24,7 +24,7 @@ export default function CryptoBrokerPage() {
         <Welcome />
         <Mosaic />
         <Blocks />
-        <WeekDots />
+        <WeekPlan />
         <BigCoin />
       </main>
     </SiteFrame>
