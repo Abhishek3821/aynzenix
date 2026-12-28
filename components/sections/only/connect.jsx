@@ -71,19 +71,22 @@ export function Metro({ id, tone, h, items }) {
   );
 }
 
-/** Two rows of giant words slide past each other. */
-export function Ticker({ id, tone, h, lead: text, words, imgs }) {
-  const row = (list, img, back) => (
-    <div className="flex w-max animate-trader-tick motion-reduce:animate-none" style={back ? { animationDirection: 'reverse' } : undefined} data-bleed>
-      {[0, 1].map(copy => <div key={copy} className="flex shrink-0 items-center" aria-hidden={copy === 1}>{[...list, ...list].map((word, i) => <span key={i} className={`${face} flex items-center text-[clamp(56px,min(11vw,20svh),200px)] leading-[1.1] whitespace-nowrap`}><span className={i % 2 ? 'text-transparent [-webkit-text-stroke:2px_var(--c1)]' : ''}>{word}</span>{i % 3 === 0 ? <span className="relative mx-[.3em] h-[.7em] w-[1.5em] overflow-hidden rounded-full"><Pic src={img} /></span> : <span className="mx-[.3em] size-[.22em] rounded-full bg-(--c2)" />}</span>)}</div>)}
+/** Two bright ribbons of words cross the page, with what each word means underneath. */
+export function Ticker({ id, tone, h, lead: text, items, imgs }) {
+  const ribbon = (list, photos, look, back) => (
+    <div className={`absolute left-1/2 w-[112vw] -translate-x-1/2 -translate-y-1/2 overflow-hidden py-[clamp(8px,1.5svh,18px)] shadow-[0_18px_40px_#0b1f2a26] ${ink} ${look}`}>
+      <div className="flex w-max animate-trader-tick group-hover/ribbons:[animation-play-state:paused] motion-reduce:animate-none" style={back ? { animationDirection: 'reverse' } : undefined} data-bleed>
+        {[0, 1].map(copy => <div key={copy} className="flex shrink-0 items-center">{[...list, ...list, ...list].map(([word], i) => <span key={i} className={`${face} flex items-center text-[clamp(38px,min(5.6vw,9.6svh),110px)] leading-[1.12] whitespace-nowrap`}>{word}<span className="relative mx-[.34em] h-[.68em] w-[1.3em] overflow-hidden rounded-full"><Pic src={photos[i % photos.length]} /></span></span>)}</div>)}
+      </div>
     </div>
   );
-  const half = Math.ceil(words.length / 2);
   return (
-    <Section id={id} tone={tone} className="justify-between gap-8">
-      <div className={`${inner} flex-none!`}><h2 id={id} className={head}>{h}</h2></div>
-      <div className="-mx-[clamp(16px,3.5vw,56px)] grid gap-[2svh] overflow-hidden">{row(words.slice(0, half), imgs[0])}{row(words.slice(half), imgs[1], true)}</div>
-      <div className={`${inner} flex-none!`}><p className={`${lead} ml-auto`}>{text}</p></div>
+    <Section id={id} tone={tone}>
+      <div className={`${inner} justify-between gap-[clamp(14px,3svh,34px)]`}>
+        <div className="flex items-end justify-between gap-8 max-lg:flex-col max-lg:items-start max-lg:gap-3"><h2 id={id} className={head}>{h}</h2><p className={`${lead} text-[clamp(15px,1.2vw,20px)]!`}>{text}</p></div>
+        <div className="group/ribbons relative -mx-[50vw] min-h-[clamp(200px,40svh,400px)] flex-1 max-lg:min-h-[210px]" aria-hidden="true">{ribbon(items.slice(3), imgs.slice(0, 2), 'top-[77%] rotate-[2deg] bg-(--c2)', true)}{ribbon(items.slice(0, 3), imgs.slice(2), 'top-[23%] -rotate-[2deg] bg-(--c1)')}</div>
+        <ul className="grid grid-cols-6 gap-[clamp(12px,1.6vw,30px)] max-lg:grid-cols-3 max-md:grid-cols-2">{items.map((item, i) => <li key={item[0]} className={`border-t-[5px] pt-3 ${i < 3 ? 'border-(--c1)' : 'border-(--c2)'}`}><Item of={item} /></li>)}</ul>
+      </div>
     </Section>
   );
 }
