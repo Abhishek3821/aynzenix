@@ -1,6 +1,6 @@
 import VertexHero from '../../../components/platform-heroes/vertex';
 import { Stages, Toolkit, Confidence, Places, Closing } from '../../../components/platforms/vertex';
-import More from '../../../components/sections/more';
+import Extra from '../../../components/sections/only/vertex';
 import { PlatformPage } from '../../../components/platforms/shared';
 
 export const metadata = { title: 'VertexFX | Aynzenix' };
@@ -13,7 +13,7 @@ export default function Page() {
       <Toolkit />
       <Confidence />
       <Places />
-      <More of="vertex" />
+      <Extra />
       <Closing />
     </PlatformPage>
   );

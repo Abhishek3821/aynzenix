@@ -6,6 +6,7 @@ import Journey from '../../../components/liquidity-provider/journey';
 import Perspectives from '../../../components/liquidity-provider/perspectives';
 import Solutions from '../../../components/liquidity-provider/solutions';
 import Why from '../../../components/liquidity-provider/why';
+import { BestOf, BigOrder } from '../../../components/sections/only/liquidity';
 import SiteFrame from '../../../components/site-frame';
 
 export const metadata = { title: 'Liquidity Provider | Aynzenix' };
@@ -23,6 +24,8 @@ export default function LiquidityProviderPage() {
           <Audiences />
           <Why />
           <Band />
+          <BestOf />
+          <BigOrder />
           <Capabilities />
           <Journey />
         </div>

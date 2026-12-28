@@ -1,6 +1,6 @@
 import SirixHero from '../../../components/platform-heroes/sirix';
 import { Together, Circle, Panels, Valley, Closing } from '../../../components/platforms/sirix';
-import More from '../../../components/sections/more';
+import Extra from '../../../components/sections/only/sirix';
 import { PlatformPage } from '../../../components/platforms/shared';
 
 export const metadata = { title: 'Sirix | Aynzenix' };
@@ -13,7 +13,7 @@ export default function Page() {
       <Circle />
       <Panels />
       <Valley />
-      <More of="sirix" />
+      <Extra />
       <Closing />
     </PlatformPage>
   );

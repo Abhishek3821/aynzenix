@@ -1,5 +1,6 @@
 import SiteFrame from '../../components/site-frame';
 import EnquiryForm from '../../components/contact/enquiry-form';
+import Extra from '../../components/sections/only/contact';
 
 export const metadata = { title: 'Contact Us | Aynzenix' };
 
@@ -31,6 +32,7 @@ export default function Page() {
             </ol>
           </div>
         </section>
+        <Extra />
       </main>
     </SiteFrame>
   );

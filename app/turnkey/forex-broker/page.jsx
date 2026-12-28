@@ -1,3 +1,4 @@
+import { Quote } from '../../../components/sections/only/forex';
 import SiteFrame from '../../../components/site-frame';
 import Edit from '../../../components/forex/edit';
 import Explorer from '../../../components/forex/explorer';
@@ -24,6 +25,7 @@ export default function ForexBrokerPage() {
         <Suite />
         <Manifesto />
         <Philosophy />
+        <Quote />
         <Explorer />
         <Foundations />
       </main>

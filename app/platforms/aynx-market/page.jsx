@@ -1,6 +1,6 @@
 import MarketHero from '../../../components/platform-heroes/market';
 import { Markets, Perspective, Focus, Worries, Closing } from '../../../components/platforms/market';
-import More from '../../../components/sections/more';
+import Extra from '../../../components/sections/only/market';
 import { PlatformPage } from '../../../components/platforms/shared';
 
 export const metadata = { title: 'AynX Market | Aynzenix' };
@@ -13,7 +13,7 @@ export default function Page() {
       <Perspective />
       <Focus />
       <Worries />
-      <More of="market" />
+      <Extra />
       <Closing />
     </PlatformPage>
   );

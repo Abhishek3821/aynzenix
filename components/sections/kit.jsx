@@ -1,28 +1,36 @@
+import { colourVars } from '../platforms/shared';
 import { body, dark, inner, lead, light, primary, screen, secondary } from '../pamm/shared';
+
+export { body, inner, lead } from '../pamm/shared';
 
 // Full-screen section layouts shared by the Connect, service, company, contact and documentation pages.
 // A page picks a different layout for every section (see pages.js) and sets its own colours:
 // --pd and --pl are the dark and light backgrounds, --c1 to --c4 are accents that carry dark text.
 
-const ink = 'text-[#16131f]';
-const accents = ['bg-(--c1)', 'bg-(--c2)', 'bg-(--c3)', 'bg-(--c4)'];
-const face = 'font-(family-name:--face) [font-weight:var(--weight,600)] tracking-[-.045em] text-balance';
-const head = `${face} text-[clamp(28px,min(4.2vw,7.6svh),70px)] leading-[1.05]`;
-const huge = `${face} text-[clamp(42px,min(7vw,13svh),128px)] leading-[.97]`;
-const name = `${face} text-[clamp(18px,min(2.3vw,4.6svh),42px)] leading-[1.08]`;
-const small = 'text-[clamp(13px,min(1.25vw,2.5svh),20px)] leading-[1.45]';
-const gap = 'gap-[clamp(8px,1vw,16px)]';
+export const ink = 'text-[#16131f]';
+export const accents = ['bg-(--c1)', 'bg-(--c2)', 'bg-(--c3)', 'bg-(--c4)'];
+export const face = 'font-(family-name:--face) [font-weight:var(--weight,600)] tracking-[-.045em] text-balance';
+export const head = `${face} text-[clamp(28px,min(4.2vw,7.6svh),70px)] leading-[1.05]`;
+export const huge = `${face} text-[clamp(42px,min(7vw,13svh),128px)] leading-[.97]`;
+export const name = `${face} text-[clamp(18px,min(2.3vw,4.6svh),42px)] leading-[1.08]`;
+export const small = 'text-[clamp(13px,min(1.25vw,2.5svh),20px)] leading-[1.45]';
+export const gap = 'gap-[clamp(8px,1vw,16px)]';
 
-function Section({ id, tone, className = '', children }) {
+export function Section({ id, tone, className = '', children }) {
   const look = tone === 'dark' ? `${dark} bg-(--pd,var(--brand-background))!` : `${light} bg-(--pl,var(--brand-paper))!`;
   return <section className={`${screen} isolate ${look} ${className}`} aria-labelledby={id}>{children}</section>;
 }
 
-function Pic({ src, alt = '', className = '', eager = false }) {
+/** A title with one line under it. */
+export function Item({ of: [title, line], className = '', size = name }) {
+  return <div className={`min-w-0 ${className}`}><h3 className={size}>{title}</h3><p className={`${small} mt-1.5`}>{line}</p></div>;
+}
+
+export function Pic({ src, alt = '', className = '', eager = false }) {
   return <img className={`absolute inset-0 h-full w-full object-cover ${className}`} src={`/images/sections/${src}.webp`} alt={alt} {...(eager ? { fetchPriority: 'high' } : { loading: 'lazy' })} />;
 }
 
-function Actions({ actions, className = '', onPhoto = false }) {
+export function Actions({ actions, className = '', onPhoto = false }) {
   if (!actions?.length) return null;
   return (
     <div className={`flex flex-wrap gap-3 ${className}`}>
@@ -37,7 +45,7 @@ const shapes = [
   <path key="c" d="M8 8h40v40H8zM52 52h40v40H52zM92 28a20 20 0 1 1-40 0 20 20 0 0 1 40 0ZM48 72a20 20 0 1 1-40 0 20 20 0 0 1 40 0Z" />,
   <path key="d" d="M6 50a44 44 0 0 1 88 0Zm0 6h88a44 44 0 0 1-88 0Zm20 0a24 24 0 0 0 48 0Z" fillRule="evenodd" />,
 ];
-function Shape({ i, className = '' }) {
+export function Shape({ i, className = '' }) {
   return <svg className={className} viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">{shapes[i % shapes.length]}</svg>;
 }
 
@@ -475,4 +483,9 @@ export function Cutword({ id, tone, h, lead: text, actions, img }) {
       </div>
     </Section>
   );
+}
+
+/** Sets the colours for sections on a page that does not use PlatformPage. */
+export function Look({ colours, serif, children }) {
+  return <div className="font-[Arial,sans-serif]" style={colourVars(colours, serif)}>{children}</div>;
 }

@@ -1,5 +1,5 @@
 import { Hero, Work, Circles, Around, Steps, Closing } from '../../../components/platforms/ark';
-import More from '../../../components/sections/more';
+import Extra from '../../../components/sections/only/ark';
 import { PlatformPage } from '../../../components/platforms/shared';
 
 export const metadata = { title: 'Ark Trading | Aynzenix' };
@@ -12,7 +12,7 @@ export default function Page() {
       <Circles />
       <Around />
       <Steps />
-      <More of="ark" />
+      <Extra />
       <Closing />
     </PlatformPage>
   );

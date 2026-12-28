@@ -7,6 +7,7 @@ import Horizon from '../../../components/crypto-exchange/horizon';
 import Insights from '../../../components/crypto-exchange/insights';
 import Landscape from '../../../components/crypto-exchange/landscape';
 import Story from '../../../components/crypto-exchange/story';
+import { OrderBook } from '../../../components/sections/only/exchange';
 import SiteFrame from '../../../components/site-frame';
 
 export const metadata = { title: 'Crypto Exchange | Aynzenix' };
@@ -25,6 +26,7 @@ export default function CryptoExchangePage() {
           <Build />
           <Gallery />
         </div>
+        <OrderBook />
         <Campaign />
       </main>
     </SiteFrame>

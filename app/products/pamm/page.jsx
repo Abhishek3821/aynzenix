@@ -7,7 +7,7 @@ import Orbit from '../../../components/pamm/orbit';
 import Trust from '../../../components/pamm/trust';
 import Workflow from '../../../components/pamm/workflow';
 import { colourVars } from '../../../components/platforms/shared';
-import More from '../../../components/sections/more';
+import { Lanes, Rules, Shares } from '../../../components/sections/only/pamm';
 import SiteFrame from '../../../components/site-frame';
 
 export const metadata = { title: 'PAMM | Aynzenix' };
@@ -25,8 +25,10 @@ export default function PammPage() {
         <Trust />
         <Benefits />
         <Workflow />
-        <More of="pamm" />
+        <Lanes />
+        <Rules />
         <Gallery />
+        <Shares />
       </main>
     </SiteFrame>
   );

@@ -7,6 +7,7 @@ import OrderRoute from '../../../components/aynx-trader/order-route';
 import Showcase from '../../../components/aynx-trader/showcase';
 import Statement from '../../../components/aynx-trader/statement';
 import Tools from '../../../components/aynx-trader/tools';
+import { LockScreen } from '../../../components/sections/only/trader';
 import SiteFrame from '../../../components/site-frame';
 
 export const metadata = { title: 'AynX Trader | Aynzenix' };
@@ -25,6 +26,7 @@ export default function AynxTraderPage() {
         <OrderRoute />
         <Devices />
         <Brand />
+        <LockScreen />
         <Closing />
       </main>
     </SiteFrame>

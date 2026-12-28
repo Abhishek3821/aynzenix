@@ -1,5 +1,5 @@
 import { Hero, Path, Teams, Everyday, Safety, Closing } from '../../../components/platforms/mt5';
-import More from '../../../components/sections/more';
+import Extra from '../../../components/sections/only/mt5';
 import { PlatformPage } from '../../../components/platforms/shared';
 
 export const metadata = { title: 'MT5 | Aynzenix' };
@@ -12,7 +12,7 @@ export default function Page() {
       <Teams />
       <Everyday />
       <Safety />
-      <More of="mt5" />
+      <Extra />
       <Closing />
     </PlatformPage>
   );

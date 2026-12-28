@@ -7,6 +7,7 @@ import Hero from '../../../components/mam/hero';
 import Manager from '../../../components/mam/manager';
 import Methods from '../../../components/mam/methods';
 import Setup from '../../../components/mam/setup';
+import { Allocation, StatementPaper } from '../../../components/sections/only/mam';
 import SiteFrame from '../../../components/site-frame';
 
 export const metadata = { title: 'MAM | Aynzenix' };
@@ -24,6 +25,8 @@ export default function MamPage() {
         <Controls />
         <Compare />
         <Setup />
+        <Allocation />
+        <StatementPaper />
         <Closing />
       </main>
     </SiteFrame>

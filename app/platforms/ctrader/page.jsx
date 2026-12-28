@@ -1,5 +1,5 @@
 import { Hero, Arches, Tiles, Stairs, Cluster, Closing } from '../../../components/platforms/ctrader';
-import More from '../../../components/sections/more';
+import Extra from '../../../components/sections/only/ctrader';
 import { PlatformPage } from '../../../components/platforms/shared';
 
 export const metadata = { title: 'cTrader | Aynzenix' };
@@ -12,7 +12,7 @@ export default function Page() {
       <Tiles />
       <Stairs />
       <Cluster />
-      <More of="ctrader" />
+      <Extra />
       <Closing />
     </PlatformPage>
   );

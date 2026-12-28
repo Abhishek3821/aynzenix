@@ -1,5 +1,5 @@
 import { Hero, Desk, People, Plan, Time, Closing } from '../../../components/platforms/ntrader';
-import More from '../../../components/sections/more';
+import Extra from '../../../components/sections/only/ntrader';
 import { PlatformPage } from '../../../components/platforms/shared';
 
 export const metadata = { title: 'nTrader | Aynzenix' };
@@ -12,7 +12,7 @@ export default function Page() {
       <People />
       <Plan />
       <Time />
-      <More of="ntrader" />
+      <Extra />
       <Closing />
     </PlatformPage>
   );
