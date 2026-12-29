@@ -1,18 +1,18 @@
 import { accents, Actions, face, gap, head, huge, ink, inner, Item, lead, Pic, Section, small } from '../kit';
 
 /** Six plugs hang from one rail on cables of different lengths. */
-export function Plugs({ id, tone, h, items }) {
-  const drop = ['lg:h-[9svh]', 'lg:h-[21svh]', 'lg:h-[13svh]', 'lg:h-[25svh]', 'lg:h-[7svh]', 'lg:h-[17svh]'];
+export function Plugs({ id, tone, h, lead: text, items }) {
+  const drop = ['lg:h-[4svh]', 'lg:h-[12svh]', 'lg:h-[4svh]', 'lg:h-[8svh]', 'lg:h-[12svh]', 'lg:h-[6svh]'];
   return (
     <Section id={id} tone={tone}>
       <div className={`${inner} gap-[clamp(18px,4svh,44px)]`}>
-        <h2 id={id} className={`${head} max-w-[18ch]`}>{h}</h2>
+        <div className="flex items-end justify-between gap-8 max-lg:flex-col max-lg:items-start max-lg:gap-4"><h2 id={id} className={`${head} max-w-[20ch]`}>{h}</h2><p className={lead}>{text}</p></div>
         <ul className="grid flex-1 grid-cols-6 border-t-[clamp(8px,1vw,14px)] border-(--c1) max-lg:grid-cols-2 max-lg:gap-y-6">
           {items.map((item, i) => (
             <li key={item[0]} className="flex min-w-0 flex-col items-center px-2 text-center">
               <span className={`h-6 w-1.5 ${drop[i]} ${accents[i % 4]}`} />
               <span className={`flex h-[clamp(54px,6vw,92px)] w-[clamp(44px,4.6vw,70px)] items-end justify-center gap-[24%] rounded-t-[12px] rounded-b-[26px] pb-3 ${accents[i % 4]}`} aria-hidden="true"><i className="h-1/3 w-1.5 rounded bg-[#16131f]" /><i className="h-1/3 w-1.5 rounded bg-[#16131f]" /></span>
-              <Item of={item} className="mt-4" />
+              <Item of={item} className="mt-3" size={`${face} text-[clamp(18px,1.6vw,28px)] leading-[1.1]`} />
             </li>
           ))}
         </ul>
@@ -31,7 +31,7 @@ export function Nested({ id, tone, h, lead: text, items }) {
   return (
     <Section id={id} tone={tone}>
       <div className={`${inner} grid grid-cols-[.8fr_1.5fr] gap-[clamp(20px,4vw,72px)] max-lg:grid-cols-1`}>
-        <div className="flex flex-col justify-end gap-5"><h2 id={id} className={huge}>{h}</h2><p className={lead}>{text}</p></div>
+        <div className="flex flex-col justify-end gap-5"><h2 id={id} className={huge}>{h}</h2>{text && <p className={lead}>{text}</p>}</div>
         <div className="flex">{box(0)}</div>
       </div>
     </Section>
@@ -39,13 +39,13 @@ export function Nested({ id, tone, h, lead: text, items }) {
 }
 
 /** A thin panorama runs edge to edge behind an oversized sentence. */
-export function Panorama({ id, tone, h, items, img }) {
+export function Panorama({ id, tone, h, items, img, note }) {
   return (
     <Section id={id} tone={tone}>
       <div className="absolute inset-x-0 top-[30%] h-[30%]"><Pic src={img} /></div>
       <div className={`${inner} justify-between gap-10`}>
-        <h2 id={id} className={`${face} max-w-[15ch] text-[clamp(44px,min(8vw,15svh),148px)] leading-[.98]`}><span className={`box-decoration-clone px-[.14em] ${tone === 'dark' ? 'bg-(--pd)' : 'bg-(--pl)'}`}>{h}</span></h2>
-        <ul className="grid grid-cols-3 gap-[clamp(14px,3vw,56px)] max-md:grid-cols-1">{items.map((item, i) => <li key={item[0]} className={`${accents[i]} ${ink} rounded-2xl p-[clamp(14px,1.6vw,26px)]`}><Item of={item} /></li>)}</ul>
+        <h2 id={id} className={`${face} max-w-[15ch] text-[max(36px,calc(clamp(44px,min(8vw,15svh),148px)*var(--fit,1)))] leading-[1.06]`}><span className={`box-decoration-clone px-[.14em] ${tone === 'dark' ? 'bg-(--pd)' : 'bg-(--pl)'}`}>{h}</span></h2>
+        <ul className="grid grid-cols-3 gap-[clamp(14px,3vw,56px)] max-md:grid-cols-1">{items.map((item, i) => <li key={item[0]} className={`${accents[i]} ${ink} rounded-2xl p-[clamp(14px,1.6vw,26px)]`}><Item of={item} /></li>)}{note && <li className={`${small} col-span-full -mt-1 font-semibold`}>{note}</li>}</ul>
       </div>
     </Section>
   );
@@ -83,7 +83,7 @@ export function Ticker({ id, tone, h, lead: text, items, imgs }) {
   return (
     <Section id={id} tone={tone}>
       <div className={`${inner} justify-between gap-[clamp(14px,3svh,34px)]`}>
-        <div className="flex items-end justify-between gap-8 max-lg:flex-col max-lg:items-start max-lg:gap-3"><h2 id={id} className={head}>{h}</h2><p className={`${lead} text-[clamp(15px,1.2vw,20px)]!`}>{text}</p></div>
+        <div className="flex items-end justify-between gap-8 max-lg:flex-col max-lg:items-start max-lg:gap-3"><h2 id={id} className={head}>{h}</h2>{text && <p className={`${lead} text-[clamp(15px,1.2vw,20px)]!`}>{text}</p>}</div>
         <div className="group/ribbons relative -mx-[50vw] min-h-[clamp(200px,40svh,400px)] flex-1 max-lg:min-h-[210px]" aria-hidden="true">{ribbon(items.slice(3), imgs.slice(0, 2), 'top-[77%] rotate-[2deg] bg-(--c2)', true)}{ribbon(items.slice(0, 3), imgs.slice(2), 'top-[23%] -rotate-[2deg] bg-(--c1)')}</div>
         <ul className="grid grid-cols-6 gap-[clamp(12px,1.6vw,30px)] max-lg:grid-cols-3 max-md:grid-cols-2">{items.map((item, i) => <li key={item[0]} className={`border-t-[5px] pt-3 ${i < 3 ? 'border-(--c1)' : 'border-(--c2)'}`}><Item of={item} /></li>)}</ul>
       </div>
@@ -97,11 +97,11 @@ export function Film({ id, tone, h, lead: text, items }) {
   return (
     <Section id={id} tone={tone}>
       <div className={`${inner} justify-between gap-6`}>
-        <div className="grid grid-cols-[1.4fr_1fr] items-end gap-6 max-lg:grid-cols-1"><h2 id={id} className={huge}>{h}</h2><p className={lead}>{text}</p></div>
+        <div className="grid grid-cols-[1.4fr_1fr] items-end gap-6 max-lg:grid-cols-1"><h2 id={id} className={huge}>{h}</h2>{text && <p className={lead}>{text}</p>}</div>
         <div className="-mx-[clamp(16px,3.5vw,56px)] flex flex-1 flex-col gap-3 bg-[#0c0b10] py-3 text-white">
           {holes}
           <ul className="grid flex-1 grid-cols-4 gap-3 px-3 max-lg:grid-cols-2">
-            {items.map(([title, line, img]) => <li key={title} className="relative flex min-h-[210px] flex-col justify-end overflow-hidden rounded-md p-[clamp(12px,1.4vw,24px)]"><Pic src={img} /><div className="absolute inset-0 bg-linear-to-t from-black/85 to-transparent to-70%" /><Item of={[title, line]} className="relative" /></li>)}
+            {items.map(([title, line, img]) => <li key={title} className="relative flex min-h-[210px] flex-col justify-end overflow-hidden rounded-md p-[clamp(12px,1.4vw,24px)]"><Pic src={img} /><div className="absolute inset-0 bg-linear-to-t from-black/95 via-black/70 via-35% to-transparent to-80%" /><Item of={[title, line]} className="relative" /></li>)}
           </ul>
           {holes}
         </div>
@@ -110,15 +110,14 @@ export function Film({ id, tone, h, lead: text, items }) {
   );
 }
 
-/** Two systems talking to each other, line by line. */
-export function Dialogue({ id, tone, h, lead: text, sides, lines }) {
+/** Systems talking to each other, line by line. `me` speaks from the right. */
+export function Dialogue({ id, tone, h, lead: text, me, lines }) {
   return (
     <Section id={id} tone={tone}>
       <div className={`${inner} grid grid-cols-[1fr_1.3fr] items-center gap-[clamp(20px,5vw,90px)] max-lg:grid-cols-1`}>
-        <div className="flex flex-col gap-5"><h2 id={id} className={huge}>{h}</h2><p className={lead}>{text}</p></div>
+        <div className="flex flex-col gap-5"><h2 id={id} className={huge}>{h}</h2>{text && <p className={lead}>{text}</p>}</div>
         <div className="rounded-[clamp(20px,2.4vw,40px)] border border-(--pm-line) bg-(--pm-panel) p-[clamp(16px,2.4vw,40px)]">
-          <p className="flex justify-between border-b border-(--pm-line) pb-4 font-semibold"><span>{sides[0]}</span><span>{sides[1]}</span></p>
-          <ol className="mt-5 grid gap-3">{lines.map(([from, line], i) => <li key={line} className={`${ink} w-fit max-w-[78%] px-5 py-3.5 ${small} ${from ? 'ml-auto rounded-[22px] rounded-br-md bg-(--c2)' : 'rounded-[22px] rounded-bl-md bg-(--c1)'}`}><span className="sr-only">{sides[from]}: </span>{line}{i === lines.length - 1 && ' ✓'}</li>)}</ol>
+          <ol className="grid gap-[clamp(8px,1.6svh,14px)]">{lines.map(([who, line]) => <li key={line} className={`${ink} w-fit max-w-[78%] px-5 py-[clamp(8px,1.5svh,14px)] ${small} ${who === me ? 'ml-auto rounded-[22px] rounded-br-md bg-(--c2)' : 'rounded-[22px] rounded-bl-md bg-(--c1)'}`}><b className="block text-[15px]">{who}:</b> {line}</li>)}</ol>
         </div>
       </div>
     </Section>
@@ -131,7 +130,7 @@ export function Diamonds({ id, tone, h, lead: text, actions, imgs }) {
   return (
     <Section id={id} tone={tone}>
       <div className={`${inner} grid grid-cols-[1.1fr_1fr] items-center gap-[clamp(20px,4vw,70px)] max-lg:grid-cols-1`}>
-        <div><h2 id={id} className={huge}>{h}</h2><p className={`${lead} mt-6`}>{text}</p><Actions actions={actions} className="mt-7" /></div>
+        <div><h2 id={id} className={huge}>{h}</h2>{text && <p className={`${lead} mt-6`}>{text}</p>}<Actions actions={actions} className="mt-7" /></div>
         <div className="relative mx-auto aspect-square w-[min(100%,74svh)]" aria-hidden="true">
           {imgs.map((img, i) => <div key={img} className={`absolute size-1/2 p-[1.1%] ${at[i]}`}><div className="relative h-full w-full [clip-path:polygon(50%_0,100%_50%,50%_100%,0_50%)]"><Pic src={img} /></div></div>)}
           <span className="absolute top-0 right-0 size-1/4 bg-(--c2) [clip-path:polygon(50%_0,100%_50%,50%_100%,0_50%)]" /><span className="absolute bottom-0 left-0 size-1/4 bg-(--c3) [clip-path:polygon(50%_0,100%_50%,50%_100%,0_50%)]" />

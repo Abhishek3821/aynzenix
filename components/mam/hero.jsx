@@ -10,11 +10,11 @@ export default function Hero() {
       <div className="absolute inset-0 -z-10 [background:linear-gradient(90deg,#0b0c14cc_0%,#0b0c1480_45%,#0b0c1440),linear-gradient(0deg,#0b0c14_1%,transparent_30%,transparent_78%,#0b0c14b3)]" />
       <div className={`${inner} grid grid-cols-[1.1fr_1fr] items-center gap-[clamp(8px,3vw,56px)] max-lg:flex max-lg:items-start`}>
         <div>
-          <h1 id="mam-heading" className="font-[Georgia,serif] text-[clamp(36px,min(6.4vw,12.5svh),116px)] leading-[1.02] font-normal tracking-[-.035em]">One order.<br />Many accounts,<br />each its own size.</h1>
-          <p className={`${lead} mt-[clamp(12px,3svh,32px)] text-[#e0dbee]!`}>MAM (multi-account management) lets a manager trade many investor accounts at once. Money is never pooled: every account keeps its own balance, settings and trade size.</p>
+          <h1 id="mam-heading" className="font-[Georgia,serif] text-[clamp(36px,min(5vw,10svh),92px)] leading-[1.05] text-balance font-normal tracking-[-.035em]">MAM Software for Brokers and Money Managers</h1>
+          <p className={`${lead} mt-[clamp(12px,3svh,32px)] text-[#e0dbee]!`}>Aynzenix MAM software for brokers lets a money manager place a trade once and apply it across separate investor accounts, each following its own allocation settings.</p>
           <div className="mt-[clamp(16px,4svh,40px)] flex flex-wrap gap-3">
-            <a className={primary} href="/contact">Discuss your MAM setup</a>
-            <a className={`${secondary} bg-[#0b0c1466] backdrop-blur-md`} href="#mam-accounts">See how it works</a>
+            <a className={primary} href="/contact">Book a demo</a>
+            <a className={`${secondary} bg-[#0b0c1466] backdrop-blur-md`} href="#mam-manager">Watch the order flow</a>
           </div>
         </div>
         <MobileArt className="h-full max-h-[78svh] w-full max-lg:min-h-0 max-lg:flex-1 max-lg:basis-0" />

@@ -6,7 +6,7 @@ const watch = [
   ['EUR/USD', '1.0842', 'up'], ['XAU/USD', '2,381.6', 'up'], ['US 500', '5,214.3', 'down'], ['BRENT', '82.47', 'down'], ['BTC/USD', '64,120', 'up'],
 ];
 
-const label = 'mb-[10px] block text-[13px] text-[#8d86a0]';
+const label = 'mb-[10px] block text-[15px] text-[#8d86a0]';
 const fieldset = 'flex flex-wrap gap-[10px]';
 const radio = `peer pointer-events-none absolute opacity-0 ${ring} focus-visible:outline-(--brand-primary)`;
 const radioRing = 'peer-focus-visible:outline-2 peer-focus-visible:outline-solid peer-focus-visible:outline-(--brand-violet) peer-focus-visible:outline-offset-3';
@@ -18,12 +18,12 @@ export default function Brand() {
   return (
     <section className={`at-brand ${section} grid grid-cols-[.85fr_1.15fr] items-center gap-[clamp(32px,5vw,88px)] bg-(--brand-background) text-[#f3f0fa] [--accent:#7543d6] max-[56.3125rem]:grid-cols-[1fr]`} aria-labelledby="at-brand-heading">
       <div>
-        <h2 id="at-brand-heading" className={h2}>Make it yours in a minute.</h2>
-        <p className={`${text} mt-[22px] max-w-[42ch] text-[#b4aec4]`}>Try it: type your brokerage name and pick a colour. This is how far white-labelling goes in AynX Trader. The whole platform follows.</p>
+        <h2 id="at-brand-heading" className={h2}>Put your brokerage on the screen.</h2>
+        <p className={`${text} mt-[22px] max-w-[42ch] text-[#b4aec4]`}>Picture your launch before the first call. Enter your company name, try your brand colour and switch between dark and light.</p>
         <form className="mt-[36px] grid gap-[26px] max-[56.3125rem]:grid-cols-[1fr_1fr] max-[56.3125rem]:gap-x-[32px] max-md:grid-cols-[1fr]" id="at-brand-form">
           <div className="max-[56.3125rem]:col-span-full">
             <label className={label} htmlFor="at-brand-name">Brokerage name</label>
-            <input className="w-full max-w-[360px] rounded-[12px] border border-[#ffffff24] bg-[#ffffff0a] px-[16px] py-[14px] text-[16px] text-white focus:border-(--accent) focus:[outline:none] focus:[box-shadow:0_0_0_3px_color-mix(in_srgb,var(--accent)_35%,transparent)] max-md:max-w-none" id="at-brand-name" type="text" maxLength="18" defaultValue="Northwind Markets" autoComplete="off" />
+            <input className="w-full max-w-[360px] rounded-[12px] border border-[#ffffff24] bg-[#ffffff0a] px-[16px] py-[14px] text-[16px] text-white focus:border-(--accent) focus:[outline:none] focus:[box-shadow:0_0_0_3px_color-mix(in_srgb,var(--accent)_35%,transparent)] max-md:max-w-none" id="at-brand-name" type="text" maxLength="18" defaultValue="Your brand" autoComplete="off" />
           </div>
           <fieldset className={fieldset}>
             <legend className={`${label} w-full`}>Brand colour</legend>
@@ -60,8 +60,8 @@ export default function Brand() {
       >
         <div className="overflow-hidden rounded-[22px] bg-(--bg) text-(--fg) [box-shadow:0_60px_100px_-50px_color-mix(in_srgb,var(--accent)_60%,#000),0_0_0_1px_#ffffff14] [transform:rotateY(-8deg)_rotateX(4deg)] [transition:background_.35s,color_.35s,box-shadow_.35s] motion-reduce:[transition:none] motion-reduce:[&_*]:[transition:none] max-md:rounded-[18px] max-md:[transform:none]">
           <div className="flex items-center gap-[12px] border-b border-(--rule) px-[20px] py-[16px]">
-            <span className="grid h-[32px] w-[32px] place-items-center rounded-[9px] bg-(--accent) font-bold text-white [transition:background_.35s]" id="at-app-logo">N</span>
-            <strong className="truncate text-[16px] tracking-[-.01em]" id="at-app-name">Northwind Markets</strong>
+            <span className="grid h-[32px] w-[32px] place-items-center rounded-[9px] bg-(--accent) font-bold text-white [transition:background_.35s]" id="at-app-logo">Y</span>
+            <strong className="truncate text-[16px] tracking-[-.01em]" id="at-app-name">Your brand</strong>
             <span className="ml-auto flex gap-[18px] text-[13px] text-(--dim) max-md:hidden">
               <i className="text-(--accent) not-italic">Trade</i><i className="not-italic">Markets</i><i className="not-italic">Account</i>
             </span>

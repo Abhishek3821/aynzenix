@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "",
   "scripts": {
-    "assets": "node scripts/generate-forex-preview.cjs && node scripts/generate-hero-art.cjs && node scripts/prepare-assets.cjs && tailwindcss -i ./src/input.css -o ./public/dist/output.css --minify && esbuild src/globe.js src/recurring.js src/broker-tabs.js src/platform-gallery.js src/academy-market.js src/companion-logo.js src/forex-sections.js src/hero-collection.js src/crypto-globe.js src/aynx-trader.js src/aynx-copy.js --bundle --minify --format=esm --splitting --outdir=public/dist",
+    "assets": "node scripts/generate-forex-preview.cjs && node scripts/generate-hero-art.cjs && node scripts/prepare-assets.cjs && tailwindcss -i ./src/input.css -o ./public/dist/output.css --minify && esbuild src/globe.js src/recurring.js src/broker-tabs.js src/platform-gallery.js src/academy-market.js src/companion-logo.js src/forex-sections.js src/forex-hero.js src/hero-collection.js src/crypto-globe.js src/aynx-trader.js src/aynx-copy.js --bundle --minify --format=esm --splitting --outdir=public/dist",
     "dev": "npm run assets && node scripts/dev.cjs",
     "build": "npm run assets && next build",
     "start": "next start"

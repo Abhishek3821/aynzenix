@@ -6,6 +6,7 @@ if (tablist) {
   const title = document.querySelector('#fx-explorer-product-title');
   const description = document.querySelector('#fx-explorer-description');
   const link = document.querySelector('#fx-explorer-link');
+  const view = document.querySelector('#fx-explorer-view');
   const status = document.querySelector('#fx-explorer-status');
   const mobile = window.matchMedia('(max-width: 767px)');
   const cache = new Map();
@@ -38,9 +39,9 @@ if (tablist) {
       preview.src = source;
       preview.alt = `${tab.dataset.title}: illustrative demo workspace.`;
       title.textContent = tab.dataset.title;
+      view.hidden = tab.dataset.title !== 'AynX Trader';
       description.textContent = tab.dataset.description;
       link.href = tab.dataset.href;
-      link.querySelector('span').textContent = `Explore ${tab.dataset.title}`;
       panel.setAttribute('aria-labelledby', tab.id);
       tabs.forEach(item => {
         const selected = item === tab;
@@ -72,12 +73,13 @@ if (tablist) {
 }
 const suite = document.querySelector('.fx-suite');
 if (suite) {
+  // Only the trading platform has its own copy. The other tabs show the product name and its role.
   const products = {
-    trader: { name: 'AynX Trader', category: 'THE TRADING EXPERIENCE', title: ['Your markets.', 'A clearer view.'], description: 'Bring charts, watchlists, and trading tools into one considered workspace. Give your traders room to see the bigger picture.', features: ['Interactive chart workspace', 'Organized market watchlists', 'A connected desktop and mobile view'], image: 'forex-broker-workspace.svg', href: '/products/aynx-trader' },
-    core: { name: 'AynX Core', category: 'THE BUSINESS PERSPECTIVE', title: ['Your operations.', 'In perspective.'], description: 'Bring account management and brokerage operations together. Explore a workspace that keeps the details and the bigger picture in view.', features: ['A considered account overview', 'Organized brokerage workspaces', 'A connected operational perspective'], image: 'platform-accounts.svg', href: '/products/aynx-core' },
-    copy: { name: 'AynX Copy', category: 'THE SHARED PERSPECTIVE', title: ['New ideas.', 'Shared possibilities.'], description: 'Connect people, market perspectives, and trading technology. Explore a product shaped around a more social trading experience.', features: ['A shared market perspective', 'Connected trading workspaces', 'Room for your next idea'], image: 'platform-design.svg', href: '/products/aynx-copy' },
-    connect: { name: 'AynX Connect', category: 'THE CONNECTED ECOSYSTEM', title: ['Every connection.', 'More possibility.'], description: 'Bring platforms, tools, and business processes into the same conversation. Consider your integrations as part of one connected ecosystem.', features: ['Integration-led technology', 'A broader ecosystem perspective', 'Connections around your business'], image: 'platform-overview.svg', href: '/products/aynx-connect' },
-    pamm: { name: 'PAMM', category: 'THE ALLOCATION PERSPECTIVE', title: ['Allocation.', 'A wider view.'], description: 'Explore percentage allocation management as part of your brokerage setup. Bring the right conversations and technology together from the start.', features: ['A considered management approach', 'Connected account perspectives', 'A setup shaped around your brokerage'], image: 'platform-chart.svg', href: '/products/pamm' },
+    trader: { name: 'AynX Trader', category: 'WHAT YOUR CLIENTS SEE', title: 'White label forex broker platform.', description: 'Offer charts, watchlists and order tools under your brand, with access on desktop, web and mobile.', features: ['Your name, logo and colours', 'Forex and other asset classes', 'One login across devices'], link: 'See the trading platform', image: 'forex-broker-workspace.svg', href: '/products/aynx-trader' },
+    core: { name: 'AynX Core', title: 'Teams manage', image: 'platform-accounts.svg', href: '/products/aynx-core' },
+    copy: { name: 'AynX Copy', title: 'Clients follow', image: 'platform-design.svg', href: '/products/aynx-copy' },
+    connect: { name: 'AynX Connect', title: 'Systems talk', image: 'platform-overview.svg', href: '/products/aynx-connect' },
+    pamm: { name: 'PAMM', title: 'Funds allocate', image: 'platform-chart.svg', href: '/products/pamm' },
   };
   const tabs = [...suite.querySelectorAll('[role="tab"]')];
   const panel = suite.querySelector('[role="tabpanel"]');
@@ -109,18 +111,16 @@ if (suite) {
       if (request !== revision) return;
       image.src = source;
       image.alt = `${product.name}: illustrative demo workspace.`;
-      suite.querySelector('#fx-suite-category').textContent = product.category;
-      const title = suite.querySelector('#fx-suite-title');
-      title.replaceChildren(document.createTextNode(product.title[0]), document.createElement('br'), document.createTextNode(product.title[1]));
-      suite.querySelector('#fx-suite-description').textContent = product.description;
-      suite.querySelector('#fx-suite-features').replaceChildren(...product.features.map(text => {
+      suite.querySelector('#fx-suite-category').textContent = product.category ?? '';
+      suite.querySelector('#fx-suite-title').textContent = product.title;
+      suite.querySelector('#fx-suite-description').textContent = product.description ?? '';
+      suite.querySelector('#fx-suite-features').replaceChildren(...(product.features ?? []).map(text => {
         const item = document.createElement('li'); item.textContent = text; return item;
       }));
       const link = suite.querySelector('#fx-suite-link');
       link.href = product.href;
-      link.querySelector('span').textContent = `Discover ${product.name}`;
+      link.querySelector('span').textContent = product.link ?? product.name;
       suite.querySelector('#fx-suite-preview-name').textContent = product.name;
-      suite.querySelector('#fx-suite-count').textContent = `${String(tabs.indexOf(tab) + 1).padStart(2, '0')} / 05`;
       tabs.forEach(item => { item.setAttribute('aria-selected', String(item === tab)); item.tabIndex = item === tab ? 0 : -1; });
       panel.setAttribute('aria-labelledby', tab.id);
       panel.setAttribute('aria-busy', 'false');

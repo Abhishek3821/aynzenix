@@ -11,9 +11,10 @@ export const ink = 'text-[#16131f]';
 export const accents = ['bg-(--c1)', 'bg-(--c2)', 'bg-(--c3)', 'bg-(--c4)'];
 export const face = 'font-(family-name:--face) [font-weight:var(--weight,600)] tracking-[-.045em] text-balance';
 export const head = `${face} text-[clamp(28px,min(4.2vw,7.6svh),70px)] leading-[1.05]`;
-export const huge = `${face} text-[clamp(42px,min(7vw,13svh),128px)] leading-[.97]`;
+// --fit (set by page.jsx) makes long headings smaller, so a section still fits one screen.
+export const huge = `${face} text-[max(34px,calc(clamp(42px,min(7vw,13svh),128px)*var(--fit,1)))] leading-[1]`;
 export const name = `${face} text-[clamp(18px,min(2.3vw,4.6svh),42px)] leading-[1.08]`;
-export const small = 'text-[clamp(13px,min(1.25vw,2.5svh),20px)] leading-[1.45]';
+export const small = 'text-[clamp(15px,min(1.25vw,2.5svh),20px)] leading-[1.45]';
 export const gap = 'gap-[clamp(8px,1vw,16px)]';
 
 export function Section({ id, tone, className = '', children }) {
@@ -58,7 +59,7 @@ export function Corner({ id, tone, h, lead: text, actions, img, alt, at = '' }) 
       <Pic src={img} alt={alt} eager className={`-z-10 ${at}`} />
       <div className="mt-auto -ml-[clamp(16px,3.5vw,56px)] w-[min(66vw,1040px)] rounded-tr-[clamp(40px,6vw,100px)] bg-(--pl) pt-[clamp(22px,5svh,56px)] pr-[clamp(22px,5vw,80px)] pb-[clamp(20px,5svh,48px)] pl-[clamp(16px,3.5vw,56px)] max-lg:w-[92vw]">
         <h1 id={id} className={huge}>{h}</h1>
-        <p className={`${lead} mt-4`}>{text}</p>
+        {text && <p className={`${lead} mt-4`}>{text}</p>}
         <Actions actions={actions} className="mt-5" />
       </div>
     </Section>
@@ -74,7 +75,7 @@ export function Poster({ id, tone, h, lead: text, actions, img, alt, at = '' }) 
       <div className={`${inner} flex-row! items-end justify-between gap-[clamp(20px,4vw,72px)] max-lg:flex-col! max-lg:items-start max-lg:justify-end max-lg:gap-5`}>
         <h1 id={id} className={`${face} max-w-[7.2em] text-[clamp(50px,min(10.8vw,23svh),220px)] leading-[.88] text-white`}>{h}</h1>
         <div className="max-w-[380px] pb-[2svh] max-lg:max-w-none">
-          <p className={`${lead} text-white!`}>{text}</p>
+          {text && <p className={`${lead} text-white!`}>{text}</p>}
           <Actions actions={actions} onPhoto className="mt-5" />
         </div>
       </div>
@@ -91,7 +92,7 @@ export function Diagonal({ id, tone, h, lead: text, actions, img, alt, at = '' }
       <div className="absolute inset-0 -z-10 bg-(--pd) [clip-path:polygon(0_0,56.5%_0,32.5%_100%,0_100%)] max-lg:[clip-path:polygon(0_46%,100%_58%,100%_100%,0_100%)]" />
       <div className={`${inner} justify-between gap-6 max-lg:justify-end`}>
         <h1 id={id} className={`${huge} lg:max-w-[46%] lg:pt-[4svh]`}>{h}</h1>
-        <div className="lg:max-w-[32%] lg:pb-[2svh]"><p className={lead}>{text}</p><Actions actions={actions} className="mt-5" /></div>
+        <div className="lg:max-w-[32%] lg:pb-[2svh]">{text && <p className={lead}>{text}</p>}<Actions actions={actions} className="mt-5" /></div>
       </div>
     </Section>
   );
@@ -108,7 +109,7 @@ export function Tabs({ id, tone, h, lead: text, actions, img, alt, at = '' }) {
           {h.map((line, i) => <span key={line} className={`${tab} block rounded-br-[clamp(18px,2vw,32px)] ${i ? 'rounded-tr-[clamp(18px,2vw,32px)]' : ''}`}>{line}{' '}</span>)}
         </h1>
         <div className={`relative mt-auto ml-auto w-[min(88%,520px)] rounded-tl-[clamp(26px,3vw,48px)] bg-(--here) pt-[clamp(18px,3.4svh,34px)] pl-[clamp(18px,2.4vw,40px)]`}>
-          <p className={lead}>{text}</p><Actions actions={actions} className="mt-4" />
+          {text && <p className={lead}>{text}</p>}<Actions actions={actions} className="mt-4" />
         </div>
       </div>
     </Section>
@@ -123,7 +124,7 @@ export function Arc({ id, tone, h, lead: text, actions, img, alt, at = '' }) {
       <div className={`absolute top-[43%] left-1/2 -z-10 h-[160%] w-[max(150vw,900px)] -translate-x-1/2 rounded-[50%] ${tone === 'dark' ? 'bg-(--pd)' : 'bg-(--pl)'}`} />
       <div className="mx-auto mt-auto flex w-full max-w-[1100px] flex-col items-center text-center">
         <h1 id={id} className={huge}>{h}</h1>
-        <p className={`${lead} mt-4`}>{text}</p>
+        {text && <p className={`${lead} mt-4`}>{text}</p>}
         <Actions actions={actions} className="mt-5 justify-center" />
       </div>
     </Section>
@@ -137,7 +138,7 @@ export function Placard({ id, tone, h, lead: text, actions, img, alt, at = '' })
       <Pic src={img} alt={alt} eager className={`-z-10 ${at}`} />
       <div className={`mt-auto ml-auto flex w-[min(100%,620px)] flex-col gap-[clamp(16px,4svh,40px)] rounded-[clamp(26px,3vw,48px)] bg-(--c1) p-[clamp(22px,3vw,48px)] lg:mt-[2svh] lg:flex-1 lg:justify-between ${ink}`}>
         <h1 id={id} className={`${face} text-[clamp(40px,min(5.6vw,11.5svh),104px)] leading-[.98]`}>{h}</h1>
-        <div><p className={`${lead} text-current!`}>{text}</p><Actions actions={actions} className="mt-5 [&>a+a]:border-black/40!" /></div>
+        <div>{text && <p className={`${lead} text-current!`}>{text}</p>}<Actions actions={actions} className="mt-5 [&>a+a]:border-black/40!" /></div>
       </div>
     </Section>
   );
@@ -150,12 +151,12 @@ const scallop = {
 };
 
 /** Four scalloped stamps, set slightly out of line. */
-export function Stamps({ id, tone, h, lead: text, items }) {
+export function Stamps({ id, tone, h, eyebrow, lead: text, items }) {
   const shift = ['lg:mt-[1svh] lg:mb-[4svh]', 'lg:mt-[5svh]', 'lg:-mt-[3svh] lg:mb-[4svh]', 'lg:mt-[1svh]'];
   return (
     <Section id={id} tone={tone}>
       <div className={`${inner} grid grid-cols-[1fr_1.45fr] items-stretch gap-[clamp(16px,4vw,72px)] max-lg:grid-cols-1 max-lg:grid-rows-[auto_1fr]`}>
-        <div className="flex flex-col justify-center gap-5"><h2 id={id} className={huge}>{h}</h2><p className={lead}>{text}</p></div>
+        <div className="flex flex-col justify-center gap-5">{eyebrow && <p className={`${name} text-(--brand-violet)`}>{eyebrow}</p>}<h2 id={id} className={huge}>{h}</h2>{text && <p className={lead}>{text}</p>}</div>
         <ul className={`grid grid-cols-2 grid-rows-2 ${gap}`}>
           {items.map(([title, line], i) => (
             <li key={title} style={scallop} className={`${accents[i]} ${ink} ${shift[i]} flex min-w-0 flex-col justify-between gap-3 p-[clamp(20px,2.4vw,40px)]`}>
@@ -230,7 +231,7 @@ export function Corners({ id, tone, h, lead: text, items }) {
   return (
     <Section id={id} tone={tone}>
       <div className={`${inner} gap-[clamp(16px,4.5svh,48px)]`}>
-        <div className="text-center"><h2 id={id} className={head}>{h}</h2><p className={`${lead} mx-auto mt-3`}>{text}</p></div>
+        <div className="text-center"><h2 id={id} className={head}>{h}</h2>{text && <p className={`${lead} mx-auto mt-3`}>{text}</p>}</div>
         <ul className="grid flex-1 grid-cols-3 gap-[clamp(14px,2.4vw,40px)] max-md:grid-cols-1">
           {items.map(([title, line], i) => (
             <li key={title} className="relative flex min-w-0 flex-col justify-between gap-4 p-[clamp(18px,2.6vw,44px)] [--hole:var(--pm-panel)] max-md:flex-row max-md:items-center max-md:justify-start">
@@ -270,13 +271,13 @@ export function Numerals({ id, tone, h, items }) {
 export function Pills({ id, tone, h, lead: text, words, imgs }) {
   const pill = 'flex h-[clamp(50px,min(9.4vw,18svh),176px)] max-lg:h-[min(17vw,9.4svh)] items-center rounded-full';
   const photo = src => <li key={src} aria-hidden="true" className={`${pill} relative min-w-[96px] flex-1 overflow-hidden`}><Pic src={src} /></li>;
-  const list = words.map((word, i) => <li key={word} className={`${pill} ${accents[i % 4]} ${ink} ${face} px-[.7em] text-[clamp(23px,min(5vw,9.6svh),94px)] max-lg:text-[min(8.6vw,4.9svh)] whitespace-nowrap`}>{word}</li>);
+  const list = words.map((word, i) => <li key={word} className={`${pill} ${accents[i % 4]} ${ink} ${face} px-[.7em] text-[calc(clamp(23px,min(5vw,9.6svh),94px)*var(--fit,1))] max-lg:text-[calc(min(8.6vw,4.9svh)*var(--fit,1))] whitespace-nowrap`}>{word}</li>);
   list.splice(1, 0, photo(imgs[0]));
   list.splice(5, 0, photo(imgs[1]));
   return (
     <Section id={id} tone={tone}>
       <div className={`${inner} justify-between gap-6`}>
-        <div className="flex items-end justify-between gap-8 max-lg:flex-col max-lg:items-start max-lg:gap-3"><h2 id={id} className={`${head} max-w-[20ch]`}>{h}</h2><p className={`${lead} max-w-[400px]`}>{text}</p></div>
+        <div className="flex items-end justify-between gap-8 max-lg:flex-col max-lg:items-start max-lg:gap-3"><h2 id={id} className={`${head} max-w-[20ch]`}>{h}</h2>{text && <p className={`${lead} max-w-[400px]`}>{text}</p>}</div>
         <ul className={`flex flex-1 flex-wrap content-center ${gap}`}>{list}</ul>
       </div>
     </Section>
@@ -308,7 +309,7 @@ export function Prints({ id, tone, h, lead: text, items }) {
   return (
     <Section id={id} tone={tone}>
       <div className={`${inner} gap-[clamp(14px,3.4svh,36px)]`}>
-        <div className="flex items-end justify-between gap-8 max-lg:flex-col max-lg:items-start max-lg:gap-2"><h2 id={id} className={`${head} max-w-[18ch]`}>{h}</h2><p className={`${lead} max-w-[400px]`}>{text}</p></div>
+        <div className="flex items-end justify-between gap-8 max-lg:flex-col max-lg:items-start max-lg:gap-2"><h2 id={id} className={`${head} max-w-[18ch]`}>{h}</h2>{text && <p className={`${lead} max-w-[400px]`}>{text}</p>}</div>
         <ul className="grid flex-1 grid-cols-4 gap-[clamp(10px,1.8vw,30px)] max-lg:grid-cols-2 max-lg:grid-rows-2 lg:px-3">
           {items.map(([title, line, img], i) => (
             <li key={title} className={`${lay[i]} ${ink} flex min-w-0 flex-col bg-white p-[clamp(8px,.9vw,16px)] shadow-[0_16px_38px_#00000038]`}>
@@ -331,7 +332,7 @@ export function Statement({ id, tone, h, items, img, at = '' }) {
     <Section id={id} tone={tone}>
       <Pic src={img} className={`-z-10 ${at}`} /><div className={`absolute inset-0 -z-10 ${shade}`} />
       <div className={`${inner} justify-between gap-8`}>
-        <h2 id={id} className={`${face} max-w-[17ch] text-[clamp(38px,min(6.6vw,12.4svh),120px)] leading-[1] lg:pt-[3svh]`}>{h}</h2>
+        <h2 id={id} className={`${face} max-w-[17ch] text-[max(34px,calc(clamp(38px,min(6.6vw,12.4svh),120px)*var(--fit,1)))] leading-[1] lg:pt-[3svh]`}>{h}</h2>
         <ul className="grid grid-cols-3 gap-[clamp(14px,3vw,56px)] max-md:grid-cols-1">
           {items.map(([title, line], i) => <li key={title} className="flex items-start gap-3"><span className={`mt-1 size-[clamp(18px,1.6vw,26px)] shrink-0 rounded-full ${accents[i]} ${tone === 'light' ? 'ring-2 ring-[#16131f]' : ''}`} /><div><h3 className={name}>{title}</h3><p className={`${small} mt-1.5`}>{line}</p></div></li>)}
         </ul>
@@ -367,7 +368,7 @@ export function Layers({ id, tone, h, lead: text, items }) {
   return (
     <Section id={id} tone={tone}>
       <div className={`${inner} gap-[clamp(12px,3svh,32px)]`}>
-        <div className="flex items-end justify-between gap-8 max-lg:flex-col max-lg:items-start max-lg:gap-2"><h2 id={id} className={`${head} max-w-[17ch]`}>{h}</h2><p className={`${lead} max-w-[420px]`}>{text}</p></div>
+        <div className="flex items-end justify-between gap-8 max-lg:flex-col max-lg:items-start max-lg:gap-2"><h2 id={id} className={`${head} max-w-[17ch]`}>{h}</h2>{text && <p className={`${lead} max-w-[420px]`}>{text}</p>}</div>
         <div className="grid min-h-[300px] flex-1 grid-cols-[1.25fr_1fr] gap-[clamp(12px,3vw,56px)] max-lg:grid-cols-[.8fr_1fr]">
           <div className="relative"><svg className="absolute inset-0 h-full w-full" viewBox="0 0 600 402" preserveAspectRatio="none" aria-hidden="true">
             {[3, 2, 1, 0].map(i => (
@@ -416,7 +417,7 @@ export function Shelf({ id, tone, h, lead: text, items }) {
   return (
     <Section id={id} tone={tone}>
       <div className={`${inner} grid grid-cols-[1fr_1.7fr] gap-[clamp(16px,4vw,72px)] max-lg:grid-cols-1 max-lg:grid-rows-[auto_1fr]`}>
-        <div className="flex flex-col justify-center gap-5"><h2 id={id} className={huge}>{h}</h2><p className={lead}>{text}</p></div>
+        <div className="flex flex-col justify-center gap-5"><h2 id={id} className={huge}>{h}</h2>{text && <p className={lead}>{text}</p>}</div>
         <ul className="flex min-h-[340px] items-end gap-[clamp(3px,.4vw,7px)] border-b-[clamp(8px,1vw,14px)] border-(--c4) px-[2%]">
           {items.map(([title, href], i) => {
             const spine = `absolute bottom-0 flex ${tall[i]} w-full items-center justify-between rounded-t-[6px] pt-[clamp(14px,3svh,30px)] pb-[clamp(12px,2.4svh,24px)] [writing-mode:vertical-rl] ${accents[i % 4]} ${ink} no-underline`;
@@ -437,7 +438,7 @@ export function Ticket({ id, tone, h, lead: text, actions, img }) {
     <Section id={id} tone={tone}>
       <Pic src={img} className="-z-10" /><div className={`absolute inset-0 -z-10 opacity-45 ${tone === 'dark' ? 'bg-(--pd)' : 'bg-(--pl)'}`} />
       <div className={`${ink} m-auto grid w-full max-w-[1240px] grid-cols-[1fr_24%] bg-(--c2) [mask:radial-gradient(circle_clamp(18px,2vw,30px)_at_76%_0,transparent_98%,#000)_top/100%_51%_no-repeat,radial-gradient(circle_clamp(18px,2vw,30px)_at_76%_100%,transparent_98%,#000)_bottom/100%_51%_no-repeat] lg:min-h-[62svh]`}>
-        <div className="flex flex-col justify-between gap-7 p-[clamp(24px,4.4vw,76px)] max-md:p-6"><h2 id={id} className={huge}>{h}</h2><div><p className={`${lead} text-current!`}>{text}</p><Actions actions={actions} className="mt-6 [&>a+a]:border-black/40!" /></div></div>
+        <div className="flex flex-col justify-between gap-7 p-[clamp(24px,4.4vw,76px)] max-md:p-6"><h2 id={id} className={huge}>{h}</h2><div>{text && <p className={`${lead} text-current!`}>{text}</p>}<Actions actions={actions} className="mt-6 [&>a+a]:border-black/40!" /></div></div>
         <div className="flex flex-col items-center justify-around border-l-[3px] border-dashed border-black/45 py-8 [--hole:var(--c2)]">{[0, 1, 3].map(i => <Shape key={i} i={i} className="w-[42%]" />)}</div>
       </div>
     </Section>
@@ -468,7 +469,7 @@ export function Wave({ id, tone, h, lead: text, actions, img }) {
         <path d="M0 74C240-30 430 150 720 92S1210-20 1440 70V460H0Z" fill="var(--c1)" />
         <path d="M0 116C250 20 450 190 730 134S1220 34 1440 112V460H0Z" fill={tone === 'dark' ? 'var(--pd)' : 'var(--pl)'} />
       </svg>
-      <div className="mx-auto mt-auto grid w-full max-w-[1500px] grid-cols-[1.5fr_1fr] items-end gap-8 max-lg:grid-cols-1 max-lg:gap-4"><h2 id={id} className={huge}>{h}</h2><div><p className={lead}>{text}</p><Actions actions={actions} className="mt-5" /></div></div>
+      <div className="mx-auto mt-auto grid w-full max-w-[1500px] grid-cols-[1.5fr_1fr] items-end gap-8 max-lg:grid-cols-1 max-lg:gap-4"><h2 id={id} className={huge}>{h}</h2><div>{text && <p className={lead}>{text}</p>}<Actions actions={actions} className="mt-5" /></div></div>
     </Section>
   );
 }
@@ -478,7 +479,7 @@ export function Cutword({ id, tone, h, lead: text, actions, img }) {
   return (
     <Section id={id} tone={tone}>
       <div className={`${inner} grid grid-cols-[auto_1fr] items-center gap-[clamp(20px,5vw,90px)] max-lg:flex max-lg:items-stretch max-lg:gap-6`}>
-        <h2 id={id} className="flex flex-1 flex-col justify-center bg-cover bg-center bg-clip-text font-[Impact,Haettenschweiler,sans-serif] text-[clamp(96px,min(20vw,41svh),460px)] leading-[.92] text-transparent uppercase max-lg:text-[min(37vw,22svh)]" style={{ backgroundImage: `url(/images/sections/${img}.webp)` }}>{h.map(line => <span key={line} className="block whitespace-nowrap">{line}{' '}</span>)}</h2>
+        <h2 id={id} className="flex flex-1 flex-col justify-center bg-cover bg-center bg-clip-text font-[Impact,Haettenschweiler,sans-serif] text-[calc(clamp(96px,min(20vw,41svh),460px)*var(--fit,1))] leading-[.92] text-transparent uppercase max-lg:text-[calc(min(37vw,22svh)*var(--fit,1))]" style={{ backgroundImage: `${tone === 'dark' ? 'linear-gradient(#ffd9a08c,#ffd9a08c),' : ''}url(/images/sections/${img}.webp)` }}>{h.map(line => <span key={line} className="block whitespace-nowrap">{line}{' '}</span>)}</h2>
         <div><p className="max-w-[24ch] text-[clamp(20px,min(2.2vw,4.4svh),40px)] leading-[1.25] tracking-[-.02em]">{text}</p><Actions actions={actions} className="mt-6" /></div>
       </div>
     </Section>

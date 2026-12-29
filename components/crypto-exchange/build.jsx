@@ -1,41 +1,49 @@
-const build = [
-  { figureClass: 'bg-[radial-gradient(ellipse_at_50%_30%,#e0c9f4,#eae0f2)] pt-[20px] max-md:pt-[10px] pb-[36px] max-md:pb-[10px] px-[25px] max-md:px-[10px]', imgClass: 'block w-full h-full object-contain max-md:object-cover object-[center] max-md:object-[56%_center] [filter:drop-shadow(0_10px_12px_#38244133)]', src: '/images/platform-overview.svg', alt: 'An illustrative Aynzenix trading workspace with charts and a market watchlist.', width: '1280', height: '660', spanClass: 'text-[#887098]', text: 'AynX Trader / Platform preview', text2: 'The trading experience', title: 'A workspace that', title2: 'brings it all together.', pClass: '', body: 'Give your traders a clear perspective, with charts, markets, and account tools in one connected place.', point: 'Interactive charts', point2: 'Market watchlists', point3: 'Account perspectives', href: '/products/aynx-trader', text3: 'Explore AynX Trader ', spanClass2: 'bg-[#8960b1] text-[#fff]' },
-  { figureClass: 'after:content-[\'\'] after:absolute after:top-[45%] after:bottom-0 after:bg-[linear-gradient(transparent,#1c142f66)] after:inset-x-0', imgClass: 'block w-full h-full object-cover object-[center_47%] max-md:object-[45%_center]', src: '/images/learning-workspace.jpg', alt: 'Colleagues exploring ideas together on a laptop.', width: '1200', height: '800', spanClass: 'text-[#fff]', text: 'A shared vision / A clearer direction', text2: 'The way forward', title: 'Your ambition.', title2: 'A considered plan.', pClass: '', body: 'Start with your priorities. Explore the possibilities and shape the next steps around your business.', point: 'Discover your needs', point2: 'Explore the technology', point3: 'Plan the next chapter', href: '/contact', text3: 'Let\'s start a conversation ', spanClass2: 'bg-[#ede2f5] text-[#8b64a5]' },
-];
+import WorkspaceArt from './workspace-art';
 
-const buildFeaturesLiClass = 'rounded-[25px] text-[14px] text-[#9176a4] leading-[1.3] bg-[#f8f4fb] px-[9px] max-md:px-[6px] md:max-lg:px-[8px] py-[6px] max-md:py-[4px] border border-[#dfd0ea]';
-const buildProductFigureClass = 'min-w-0 h-[clamp(180px,25svh,260px)] max-md:h-full md:max-lg:h-[23svh] lg:[@media(max-height:800px)]:h-[19svh] relative min-h-0 [flex-shrink:0] overflow-hidden';
-const buildVisualLabelClass = 'max-md:hidden absolute z-1 bottom-[8px] left-[25px] max-md:left-[10px] text-[14px] max-md:right-[10px] max-md:leading-[1.6]';
-const itemsPClass = 'mt-[12px] max-md:mt-[10px] text-[15px] leading-[1.75] max-md:leading-[1.6] max-w-[470px] text-[#8c789a]';
-const buildCardLinkSpanClass = 'grid place-items-center w-[30px] max-md:w-[24px] h-[30px] max-md:h-[24px] rounded-[50%] text-[17px] max-md:text-[14px] max-md:[flex-shrink:0]';
+// The order matters: each choice builds on the one before.
+const steps = [
+  ['Set the model', <path key="a" d="M16.500 16.500 21 21M18 10.500a7.500 7.500 0 1 1-15 0 7.500 7.500 0 0 1 15 0z" />],
+  ['Pick providers', <path key="b" d="m12 3 8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9" />],
+  ['Agree the scope', <path key="c" d="M5 21V4M5 5h13l-3 4 3 4H5" />],
+];
 
 export default function Build() {
   return (
-    <section className="relative grid max-md:flex grid-cols-[1fr_1fr] gap-y-[27px] max-md:gap-y-[18px] md:[@media(max-height:800px)]:gap-y-[20px] gap-x-[22px] max-md:gap-x-[18px] md:[@media(max-height:800px)]:gap-x-[20px] bg-[#f7f5fa] min-h-[100svh] max-md:flex-col max-md:justify-center items-stretch [align-content:center] text-[#2d2437] px-[clamp(22px,4vw,76px)] max-md:px-[20px] md:max-[68.8125rem]:px-[28px] py-[clamp(32px,5.5svh,70px)] max-md:py-[28px] md:[@media(max-height:800px)]:py-[30px] overflow-hidden" aria-labelledby="ce-build-heading">
-      <header className="col-[1/-1] text-center max-md:text-left mb-[7px] max-md:mb-[6px] max-w-[850px] mx-auto">
-        <span className="block text-[14px] leading-[1.7] text-[#9176b0]">The platform. The partnership. The possibilities.</span>
-        <h2 className="mt-[16px] max-md:mt-[13px] md:[@media(max-height:800px)]:mt-[12px] text-[clamp(31px,3vw,53px)] max-md:text-[28px] md:[@media(max-height:800px)]:text-[36px] leading-[1.1] tracking-[-.045em] font-normal" id="ce-build-heading">Built for your vision.<br /><span className="text-[#9165b5]">Connected for what comes next.</span></h2>
-        <p className="mt-[17px] max-md:mt-[13px] md:[@media(max-height:800px)]:mt-[12px] text-[clamp(16px,1.15vw,20px)] leading-[1.7] max-w-[570px] text-[#8f7b9d] mx-auto">Explore the technology your traders see, and the considered process that brings your exchange together.</p>
+    <section className="flex min-h-[100svh] flex-col gap-[clamp(18px,3.4svh,40px)] bg-[#f7f5fa] px-[clamp(24px,4.6vw,88px)] pt-[clamp(112px,16svh,150px)] pb-[clamp(24px,4.5svh,56px)] text-[#231a2e] md:h-[100svh] md:min-h-[640px] max-md:px-4 max-md:pt-[96px]" aria-labelledby="ce-build-heading">
+      <header className="flex shrink-0 items-end justify-between gap-x-[5vw] gap-y-3 max-lg:flex-col max-lg:items-start">
+        <h2 id="ce-build-heading" className="shrink-0 text-[clamp(30px,min(3.5vw,7.4svh),68px)] max-lg:shrink max-lg:text-[clamp(44px,6.1vw,58px)] max-md:text-[clamp(27px,8.2vw,44px)] leading-[1.04] font-[700] tracking-[-.045em]">White label cryptocurrency <span className="block text-balance text-[#7543d6]">exchange software.</span></h2>
+        <p className="max-w-[27em] text-[clamp(16px,1.2vw,20px)] leading-[1.5] text-[#544a61]">Your name on the front. A clear plan for the systems and people behind it.</p>
       </header>
-      {build.map((item) => (
-        <article key={item.figureClass} className="bg-[#fff] text-[#36223e] flex max-md:grid grid-cols-[1fr_1fr] max-md:grid-cols-[.75fr_1.25fr] min-w-0 rounded-[24px] max-md:rounded-[18px] min-h-0 max-md:min-h-[278px] flex-col h-auto [box-shadow:0_12px_28px_#3f234908] [transition:transform_.25s,box-shadow_.25s] motion-reduce:[transition:none] border border-[#c7b0da45] overflow-hidden [&:hover]:[box-shadow:0_18px_38px_#3f234914] motion-reduce:[&:hover]:[transform:none] motion-safe:[&:hover]:[transform:translateY(-4px)]">
-          <figure className={`${buildProductFigureClass} ${item.figureClass}`}>
-            <img className={item.imgClass} src={item.src} alt={item.alt} width={item.width} height={item.height} loading="lazy" decoding="async" />
-            <span className={`${buildVisualLabelClass} ${item.spanClass}`}>{item.text}</span>
-          </figure>
-          <div className="min-w-0 flex flex-col items-start pt-[24px] max-md:pt-[18px] md:max-lg:pt-[22px] lg:[@media(max-height:800px)]:pt-[19px] pb-[20px] max-md:pb-[18px] md:max-lg:pb-[22px] lg:[@media(max-height:800px)]:pb-[16px] [flex:1] px-[27px] max-md:px-[15px] md:max-lg:px-[22px] lg:[@media(max-height:800px)]:px-[23px]">
-            <span className="text-[#a084b4] text-[14px]">{item.text2}</span>
-            <h3 className="mt-[14px] [@media(max-height:800px)]:mt-[12px] max-md:mt-[12px] font-normal leading-[1.12] tracking-[-.025em] text-[clamp(24px,2.25vw,39px)] max-md:text-[23px] md:[@media(max-height:800px)]:text-[28px] md:max-lg:text-[28px]">{item.title}<br />{item.title2}</h3>
-            <p className={`${itemsPClass} ${item.pClass}`}>{item.body}</p>
-            <ul className="flex flex-wrap mt-[18px] max-md:mt-[12px] md:[@media(max-height:800px)]:mt-[13px] mb-[20px] max-md:mb-[12px] md:[@media(max-height:800px)]:mb-[14px] list-none gap-[6px] max-md:gap-[4px]">
-              <li className={buildFeaturesLiClass}>{item.point}</li>
-              <li className={buildFeaturesLiClass}>{item.point2}</li>
-              <li className={buildFeaturesLiClass}>{item.point3}</li>
-            </ul>
-            <a className="flex justify-between items-center w-full border-t border-t-[#e9deef] mt-auto pt-[14px] max-md:pt-[11px] text-[#79558d] text-[15px] no-underline gap-[20px] max-md:gap-[8px] focus-visible:[outline:2px_solid_#a881d7] focus-visible:[outline-offset:5px]" href={item.href}>{item.text3}<span className={`${buildCardLinkSpanClass} ${item.spanClass2}`} aria-hidden="true">↗</span></a>
+      <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,2fr)_minmax(0,1fr)] gap-[clamp(12px,1.1vw,20px)] max-lg:grid-cols-1 max-lg:grid-rows-[minmax(0,1fr)_auto] max-md:grid-rows-none max-md:content-start">
+        <article className="flex min-h-0 flex-col overflow-hidden rounded-[28px] bg-[linear-gradient(115deg,#252e30,#344255_65%,#556078)] pt-[clamp(18px,1.7vw,30px)] pl-[clamp(18px,1.9vw,34px)] text-white max-md:rounded-[22px]">
+          <div className="mb-[clamp(12px,2svh,22px)] flex shrink-0 items-center justify-between gap-5 pr-[clamp(18px,1.9vw,34px)] max-md:flex-col max-md:items-start max-md:gap-3">
+            <div>
+              <p className="mb-2 flex flex-wrap gap-x-5 text-[14px] font-semibold text-[#cdb6ff]"><span>AYNX TRADER / YOUR BRAND</span><span>01 / WHAT TRADERS USE</span></p>
+              <h3 className="text-[clamp(22px,1.95vw,36px)] leading-[1.1] font-semibold tracking-[-.035em]">One screen. Every next move.</h3>
+              <p className="mt-2 text-[clamp(15px,1.1vw,18px)] leading-[1.45] text-[#dfe4ee]">Help users follow prices, study charts and manage orders without jumping between tools.</p>
+              <ul className="mt-3 flex list-none flex-wrap gap-x-5 gap-y-1 text-[15px] font-medium text-white">{['Live watchlists', 'Chart tools', 'Order history'].map(item => <li key={item} className="flex items-center gap-2"><i className="size-2 rounded-full bg-[#63e6c8]" aria-hidden="true" />{item}</li>)}</ul>
+            </div>
+            <a href="/products/aynx-trader" className="inline-flex min-h-[46px] shrink-0 items-center rounded-[14px] bg-white px-5 text-[16px] font-semibold text-[#231a2e] [transition:background-color_.2s] hover:bg-[#e6dcfb] focus-visible:[outline:2px_solid_#fff] focus-visible:[outline-offset:3px] motion-reduce:[transition:none]">View the platform</a>
           </div>
+          <div className="min-h-0 flex-1 pr-[clamp(18px,1.9vw,34px)] pb-[clamp(12px,1.8svh,24px)] max-md:aspect-[760/320] max-md:flex-none"><WorkspaceArt /></div>
         </article>
-      ))}
+        <article className="relative isolate flex min-h-0 flex-col justify-between gap-[clamp(8px,1.6svh,24px)] overflow-hidden rounded-[28px] bg-[#7543d6] p-[clamp(18px,1.9vw,34px)] text-white max-md:rounded-[22px]">
+          <div className="absolute inset-0 -z-1 [background:radial-gradient(circle_at_100%_0%,#a67cf2,transparent_52%),radial-gradient(circle_at_0%_110%,#4a22a0,transparent_60%)]" aria-hidden="true" />
+          <p className="relative text-[14px] leading-[1.35] font-semibold text-[#efe6ff]"><span className="block">YOUR ROADMAP / YOUR PRIORITIES</span><span className="block">02 / WHAT YOU DECIDE</span></p>
+          <h3 className="text-[clamp(26px,min(2.5vw,5svh),46px)] leading-[1.04] font-semibold tracking-[-.04em] lg:[@media(max-height:800px)]:[&>br]:hidden">Your model.<br /> Your scope.</h3>
+          <p className="relative text-[16px] leading-[1.45] text-[#f1eafd] lg:[@media(max-height:680px)]:text-[15px] lg:[@media(max-height:680px)]:leading-[1.35]">Centralized crypto exchange development begins with choices on custody, markets, fees and verification.</p>
+          <ol className="grid md:max-lg:grid-cols-3 gap-[clamp(8px,1.6svh,30px)]">
+            {steps.map(([name, icon], index) => (
+              <li key={name} className="relative flex items-center gap-4">
+                {index < 2 && <span className="md:max-lg:hidden absolute top-full left-[clamp(17px,2.6svh,23px)] h-[clamp(8px,1.6svh,30px)] w-0.5 bg-white/60" aria-hidden="true" />}
+                <span className="grid size-[clamp(30px,5.4svh,48px)] lg:[@media(max-height:680px)]:size-[28px] shrink-0 place-items-center rounded-full bg-white text-[#6232c2]"><svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{icon}</svg></span>
+                <span className="text-[clamp(17px,1.3vw,22px)] leading-[1.2] font-semibold tracking-[-.015em]">{name}</span>
+              </li>
+            ))}
+          </ol>
+          <a href="/contact" className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-[14px] bg-[#1c1230] px-5 text-[16px] font-semibold [transition:background-color_.2s] hover:bg-[#33225a] focus-visible:[outline:2px_solid_#fff] focus-visible:[outline-offset:3px] motion-reduce:[transition:none]">Talk to our team</a>
+        </article>
+      </div>
     </section>
   );
 }

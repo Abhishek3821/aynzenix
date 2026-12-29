@@ -87,38 +87,6 @@ function initHeroCarousel() {
 
   render();
   restart();
-  initTicker(hero);
-}
-
-// Hero ticker: duplicate the list for a seamless loop, then nudge prices so it feels live.
-function initTicker(hero) {
-  const track = hero?.querySelector('.at-tick-track');
-  if (!track) return;
-  const base = [...track.children];
-  base.forEach(li => track.appendChild(li.cloneNode(true)));
-  if (reduceMotion.matches) return;
-  const rows = base.map((li, i) => {
-    const txt = li.querySelector('.at-tick-p').textContent;
-    const dec = (txt.split('.')[1] || '').length;
-    return { i, dec, v: parseFloat(txt.replace(/,/g, '')), comma: txt.includes(',') };
-  });
-  const fmt = (r) => r.comma ? r.v.toLocaleString('en-US', { minimumFractionDigits: r.dec, maximumFractionDigits: r.dec }) : r.v.toFixed(r.dec);
-  let visible = true;
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(track);
-  setInterval(() => {
-    if (!visible || document.hidden) return;
-    const r = rows[Math.floor(Math.random() * rows.length)];
-    const up = Math.random() > 0.5;
-    r.v = Math.max(0, r.v * (1 + (up ? 1 : -1) * (0.0002 + Math.random() * 0.0006)));
-    [track.children[r.i], track.children[r.i + rows.length]].forEach(li => {
-      const p = li.querySelector('.at-tick-p');
-      p.textContent = fmt(r);
-      p.classList.remove('is-up', 'is-down');
-      void p.offsetWidth;
-      p.classList.add(up ? 'is-up' : 'is-down');
-      setTimeout(() => p.classList.remove('is-up', 'is-down'), 120);
-    });
-  }, 900);
 }
 
 /* ---------- 2. 3D candlestick field ---------- */
@@ -291,13 +259,11 @@ function initTools() {
   const tabs = [...document.querySelectorAll('.at-tools-list [role="tab"]')];
   const panel = document.getElementById('at-panel');
   const img = document.getElementById('at-tools-img');
-  const caption = document.getElementById('at-tools-caption');
   if (!tabs.length || !img) return;
   let swap;
   function select(tab, focus) {
     tabs.forEach(t => { const on = t === tab; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
     panel.setAttribute('aria-labelledby', tab.id);
-    caption.textContent = tab.dataset.caption;
     if (focus) tab.focus();
     if (img.getAttribute('src') === tab.dataset.src) return;
     clearTimeout(swap);

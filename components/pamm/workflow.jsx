@@ -2,16 +2,16 @@ import { body, inner, light, screen, title } from './shared';
 
 // Each step sits on the ribbon: its column, its height on the curve, and its colours.
 const steps = [
-  ['Connect your ecosystem', 'Connect master and investor accounts to your brokerage, then define permissions and reporting needs with our team.', '16.67%', '68%', '#cbb2fb,#7543d6 55%,#3d1c86'],
-  ['Configure your allocations', 'Define participation, allocation methods and fee structures to suit your brokerage model.', '50%', '34%', '#8fe9e6,#167a7f 55%,#0a4348'],
-  ['Monitor and manage', 'Review strategy activity and investor reporting, then refine your workflows as your network grows.', '83.33%', '60%', '#f4b6cb,#a94a6c 55%,#5f1f3a'],
+  ['Map your model', 'Tell us about your platform, client types and how you want managers to earn.', '16.67%', '68%', '#cbb2fb,#7543d6 55%,#3d1c86'],
+  ['Set up and test', 'Configure accounts, fees and permissions, then check sample trades before going live.', '50%', '34%', '#8fe9e6,#167a7f 55%,#0a4348'],
+  ['Open to investors', 'Publish approved strategies, monitor activity and adjust as your programme grows.', '83.33%', '60%', '#f4b6cb,#a94a6c 55%,#5f1f3a'],
 ];
 
 export default function Workflow() {
   return (
     <section className={`${screen} ${light}`} id="pamm-workflow" aria-labelledby="pamm-workflow-heading">
       <div className={inner}>
-        <h2 id="pamm-workflow-heading" className={title}>From connection to clarity, in three steps.</h2>
+        <h2 id="pamm-workflow-heading" className={title}>Three Steps for Your PAMM Solution for Brokers</h2>
         <div className="relative my-[clamp(8px,2svh,24px)] min-h-[150px] flex-1" aria-hidden="true">
           <svg className="absolute inset-y-0 left-1/2 h-full w-screen -translate-x-1/2 overflow-visible" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none">
             <defs>

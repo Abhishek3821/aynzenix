@@ -1,9 +1,9 @@
 import { h2, section, text } from './styles';
 
 const sync = [
-  ['Watchlists', 'stay in the same order.'],
-  ['Chart layouts', 'keep their indicators and drawings.'],
-  ['Alerts', 'fire on whichever screen is closest.'],
+  ['At the desk:', 'study several charts in detail.'],
+  ['In a browser:', 'sign in and trade, nothing to install.'],
+  ['On the phone:', 'act on alerts wherever you are.'],
 ];
 
 const device = 'absolute overflow-hidden border-solid border-[#191a26] bg-[#0f1019] [box-shadow:0_60px_80px_-40px_#2a1b4dd9]';
@@ -12,8 +12,8 @@ export default function Devices() {
   return (
     <section className={`${section} grid min-h-[min(100svh,880px)] grid-cols-[.8fr_1.2fr] items-center gap-[clamp(24px,4vw,64px)] bg-[linear-gradient(180deg,#efeaf8_0%,var(--brand-paper)_100%)] text-[#1d1a2b] max-[56.3125rem]:min-h-0 max-[56.3125rem]:grid-cols-[1fr]`} aria-labelledby="at-devices-heading">
       <div>
-        <h2 id="at-devices-heading" className={h2}>One login.<br />Desk, browser, phone.</h2>
-        <p className={`${text} mt-[22px] max-w-[40ch] text-(--brand-muted)`}>Traders start on a desktop and finish on a train. Whatever they set up follows them.</p>
+        <h2 id="at-devices-heading" className={`${h2} text-[clamp(32px,3.5vw,60px)]! text-balance`}>One multi asset trading platform on desktop, web and mobile</h2>
+        <p className={`${text} mt-[22px] max-w-[40ch] text-(--brand-muted)`}>Offer a white label trading app for iOS and Android, backed by the same account on desktop and web.</p>
         <ul className="mt-[34px] border-t border-[#e3ddec]">
           {sync.map(([what, rest]) => <li key={what} className="border-b border-[#e3ddec] py-[16px] text-[15px] text-(--brand-muted)"><b className="font-semibold text-[#1d1a2b]">{what}</b> {rest}</li>)}
         </ul>

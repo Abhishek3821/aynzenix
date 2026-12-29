@@ -88,3 +88,12 @@
     scroll-snap-type: y proximity;
   }
 }
+
+@keyframes exchange-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes quote-flow {
+  to { stroke-dashoffset: -22; }
+}

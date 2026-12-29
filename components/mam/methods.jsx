@@ -1,18 +1,19 @@
-import { body, dark, inner, screen, title } from '../pamm/shared';
+import { body, dark, inner, lead, screen, title } from '../pamm/shared';
 import { methodArt } from './art';
 
 const methods = [
-  ['balance', 'By balance', 'Larger accounts take a larger part of the order.'],
-  ['equity', 'By equity', 'Sizes follow live equity, open trades included.'],
-  ['equal', 'Equal lots', 'Every account receives exactly the same size.'],
-  ['custom', 'Custom lots', 'The manager sets a size for each account.'],
+  ['balance', 'Balance weighted', 'Trade size reflects the funds recorded in each account.'],
+  ['equity', 'Equity weighted', 'Open profit and loss are considered when sizing.'],
+  ['equal', 'Matched volume', 'Participating accounts receive the same lot size.'],
+  ['custom', 'Manual volume', 'The manager chooses the size account by account.'],
 ];
 
 export default function Methods() {
   return (
     <section className={`${screen} ${dark} [background-image:radial-gradient(ellipse_at_50%_55%,#7543d659,transparent_62%)]`} id="mam-methods" aria-labelledby="mam-methods-heading">
       <div className={inner}>
-        <h2 id="mam-methods-heading" className={`${title} text-center`}>Four ways to size a trade.</h2>
+        <h2 id="mam-methods-heading" className={`${title} mx-auto max-w-[20em] text-center`}>MAM Account Software with Flexible Lot Allocation</h2>
+        <p className={`${lead} mx-auto mt-3 text-center`}>MAM software with lot allocation gives managers a method for each kind of strategy.</p>
         <ul className="mt-[clamp(14px,4svh,44px)] grid flex-1 grid-cols-4 max-lg:grid-cols-2 max-lg:grid-rows-2">
           {methods.map(([key, name, text]) => (
             <li key={key} className="flex min-w-0 flex-col border-l border-(--pm-line) px-[clamp(10px,1.8vw,32px)] text-center first:border-l-0 max-lg:py-3 max-lg:odd:border-l-0">

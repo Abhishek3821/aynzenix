@@ -2,9 +2,9 @@ import { body, inner, lead, light, screen, title } from './shared';
 import { promiseArt } from './art';
 
 const promises = [
-  ['brand', 'Your brand. Your experience.', 'A consistent investor journey with a branded interface and tailored account workflows.', '#e4d8fc'],
-  ['share', 'Allocation, without the complexity.', 'Connect master accounts and investor allocations with configurable rules.', '#c9f1ef'],
-  ['view', 'Visibility at every step.', 'Bring account activity and strategy performance into focus for your team and investors.', '#f8d9e3'],
+  ['brand', 'White label PAMM, your identity.', 'Your logo, colours and client journey, so investors stay with your brand.', '#e4d8fc'],
+  ['share', 'One master, many investors.', 'One position is divided across participants according to their portion of the pool.', '#c9f1ef'],
+  ['view', 'Every figure in view.', 'Track equity, activity and fees without piecing together separate reports.', '#f8d9e3'],
 ];
 
 export default function Trust() {
@@ -12,8 +12,11 @@ export default function Trust() {
     <section className={`${screen} ${light}`} aria-labelledby="pamm-trust-heading">
       <div className={inner}>
         <div className="flex items-end justify-between gap-8 max-md:block">
-          <h2 id="pamm-trust-heading" className={`${title} max-w-[760px]`}>Your technology partner for managed investing.</h2>
-          <p className={`${lead} max-w-[440px] max-md:mt-3`}>From your first strategy to a growing manager network, a PAMM experience that fits how your brokerage works.</p>
+          <div>
+            <p className="mb-2 text-[16px] font-semibold text-(--brand-primary)">Technology partner</p>
+            <h2 id="pamm-trust-heading" className={`${title} max-w-[760px]`}>Forex PAMM software, shaped by you.</h2>
+          </div>
+          <p className={`${lead} max-w-[440px] max-md:mt-3`}>Start with a few trusted managers and expand at your pace. We help you plan the setup around your clients and operations.</p>
         </div>
         <ul className="mt-[clamp(14px,4svh,44px)] grid flex-1 grid-cols-3 gap-[clamp(16px,3vw,48px)] max-md:grid-cols-1 max-md:gap-3">
           {promises.map(([key, name, text, colour]) => (

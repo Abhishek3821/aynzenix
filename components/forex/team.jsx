@@ -20,22 +20,22 @@ export default function Team() {
     <section className="grid grid-cols-[.9fr_1.25fr] gap-[clamp(35px,7vw,120px)] border-t border-t-(--brand-border) bg-(--brand-paper) px-[clamp(18px,3vw,55px)] py-[clamp(45px,6vw,90px)] text-(--brand-ink) md:max-[68.8125rem]:grid-cols-[.8fr_1.3fr] md:max-[68.8125rem]:gap-[30px] max-md:grid-cols-[1fr] max-md:gap-[29px] max-md:px-2 max-md:pt-[38px] max-md:pb-12" aria-labelledby="fx-team-heading">
       <div className="flex flex-col items-start justify-between gap-[45px] pt-2.5 pb-[5px] max-md:gap-[25px] max-md:p-0">
         <div>
-          <p className={`${eyebrow} text-(--brand-purple-ink)`}>People. Technology. Possibility.</p>
-          <h2 id="fx-team-heading" className="mt-[23px] text-[clamp(38px,4.3vw,70px)] leading-[1.02] font-medium tracking-[-2.7px] md:max-[68.8125rem]:text-[42px] max-md:mt-4 max-md:text-[clamp(38px,9vw,58px)] max-md:tracking-[-1.9px]">Build your<br />next chapter.<br /><span className="text-(--brand-purple-ink)">Together.</span></h2>
+          <p className={`${eyebrow} text-(--brand-purple-ink)`}>FOR FOUNDERS AND GROWING TEAMS</p>
+          <h2 id="fx-team-heading" className="mt-[23px] text-[clamp(38px,4.3vw,70px)] leading-[1.02] font-medium tracking-[-2.7px] md:max-[68.8125rem]:text-[42px] max-md:mt-4 max-md:text-[clamp(38px,9vw,58px)] max-md:tracking-[-1.9px]">Start a forex brokerage. <span className="text-(--brand-purple-ink)">On your terms.</span></h2>
         </div>
         <div>
-          <p className="max-w-[345px] text-[clamp(16px,1.15vw,20px)] leading-[1.8] text-(--brand-muted) max-md:max-w-[470px]">Your ambition deserves a connected approach. Bring the right trading technology, ideas, and expertise into your brokerage journey.</p>
-          <EditorialLink className={`${lightTone} mt-[23px] gap-6 pl-[22px] text-[15px]`} href="/contact">Discuss your brokerage</EditorialLink>
-          <span className="mt-4 block text-[14px] text-(--brand-muted)">A shared vision. The Aynzenix approach.</span>
+          <p className="max-w-[345px] text-[clamp(16px,1.15vw,20px)] leading-[1.8] text-(--brand-muted) max-md:max-w-[470px]">A white label forex brokerage for startups lets you begin with proven building blocks and shape them as your client base grows.</p>
+          <EditorialLink className={`${lightTone} mt-[23px] gap-6 pl-[22px] text-[15px]`} href="/contact">Talk through your plan</EditorialLink>
+          <span className="mt-4 block text-[14px] text-(--brand-muted)">One conversation. A clearer next step.</span>
         </div>
       </div>
       <div className="grid h-[clamp(490px,62svh,650px)] min-w-0 grid-cols-[1fr_1fr_1fr] grid-rows-[repeat(3,1fr)] gap-3.5 md:max-[68.8125rem]:h-[620px] md:max-[68.8125rem]:gap-2.5 max-md:h-auto max-md:grid-cols-[repeat(2,1fr)] max-md:grid-rows-[repeat(3,minmax(200px,auto))] max-md:gap-3 max-[23.1875rem]:gap-[9px]">
-        <Portrait className="col-[1] row-[1/3]" src="/images/style-yellow.jpg" alt="A thoughtful professional portrait in warm studio light." caption="Fresh perspectives." />
-        <article className={`${note} col-[1] row-[3] bg-[#e8def8]`}><h3 className={noteTitle}>A connected<br />ecosystem.</h3><p className={noteText}>Platforms, operations, and integrations. Considered together, from the start.</p></article>
-        <article className={`${note} col-[2] row-[1] bg-(--brand-cyan-soft)`}><h3 className={noteTitle}>Made to<br />adapt.</h3><p className={noteText}>Shape your setup around your vision, with room for your next chapter.</p></article>
-        <Portrait className="col-[2] row-[2/4]" src="/images/style-blue.jpg" alt="A professional portrait in a tailored suit." caption="Ideas into action." />
-        <Portrait className="col-[3] row-[1]" src="/images/style-green.jpg" alt="A creative portrait with purple and blue lighting." caption="A broader outlook." />
-        <article className={`${note} relative col-[3] row-[2/4] bg-[#ded5f1]`}><span className="text-[30px] font-semibold tracking-[-2px] text-[#7543d629]" aria-hidden="true">AYNX</span><h3 className={noteTitle}>Good technology.<br />A considered<br />partnership.</h3><p className={noteText}>Built around the way your business moves forward.</p></article>
+        <Portrait className="col-[1] row-[1/3]" src="/images/style-yellow.jpg" alt="A thoughtful professional portrait in warm studio light." caption="Your first market." />
+        <article className={`${note} col-[1] row-[3] bg-[#e8def8]`}><h3 className={noteTitle}>Forex white label solution.</h3><p className={noteText}>Your logo and colours on the platform your clients use every day.</p></article>
+        <article className={`${note} col-[2] row-[1] bg-(--brand-cyan-soft)`}><h3 className={noteTitle}>Grow beyond referrals.</h3><p className={noteText}>Move from introducing broker to full forex broker with your own brand.</p></article>
+        <Portrait className="col-[2] row-[2/4]" src="/images/style-blue.jpg" alt="A professional portrait in a tailored suit." caption="From plan to launch." />
+        <Portrait className="col-[3] row-[1]" src="/images/style-green.jpg" alt="A creative portrait with purple and blue lighting." caption="Room to expand." />
+        <article className={`${note} relative col-[3] row-[2/4] bg-[#ded5f1]`}><span className="text-[30px] font-semibold tracking-[-2px] text-[#7543d629]" aria-hidden="true">AYNX</span><h3 className={noteTitle}>Support for the build. A plan for what follows.</h3><p className={noteText}>Matched to your target clients, markets and budget.</p></article>
       </div>
     </section>
   );

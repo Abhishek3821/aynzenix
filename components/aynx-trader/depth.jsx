@@ -34,8 +34,8 @@ export default function Depth() {
         <canvas className="block h-full w-full" id="at-depth-canvas" />
       </div>
       <div className="relative z-1 max-w-[min(560px,38vw)] max-[68.8125rem]:max-w-[640px]">
-        <h2 id="at-depth-heading" className={h2}>Five asset classes.<br />One field of view.</h2>
-        <p className={`${text} mt-[22px] text-[#b4aec4]`}>Pick a market and watch it come forward. In AynX Trader, switching from currencies to indices is one tap, and your layout stays exactly where you left it.</p>
+        <h2 id="at-depth-heading" className={`${h2} text-[clamp(32px,3.5vw,60px)]! text-balance`}>White label forex trading platform with five asset classes</h2>
+        <p className={`${text} mt-[22px] text-[#b4aec4]`}>When currencies are quiet, your clients can look to metals, indices, energies or crypto without opening an account elsewhere.</p>
         <div
           className="at-depth-switch mt-[34px] flex flex-wrap gap-[8px] max-md:mx-[-20px] max-md:mt-[28px] max-md:flex-nowrap max-md:overflow-x-auto max-md:px-[20px] max-md:py-[2px] max-md:[scrollbar-width:none] max-md:[&::-webkit-scrollbar]:hidden max-[25.0625rem]:mx-[-16px] max-[25.0625rem]:px-[16px]"
           role="group"
@@ -44,7 +44,6 @@ export default function Depth() {
           {markets.map((market, i) => <button key={market} type="button" className={option} data-row={i} aria-pressed={i === 0}>{market}</button>)}
         </div>
       </div>
-      <p className="absolute right-[clamp(20px,5vw,88px)] bottom-[28px] z-1 text-[13px] leading-[1.65] text-[#8d86a0] max-[68.8125rem]:hidden" aria-hidden="true">Move your pointer to look around</p>
-    </section>
+</section>
   );
 }

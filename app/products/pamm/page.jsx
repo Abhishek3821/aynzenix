@@ -8,6 +8,8 @@ import Trust from '../../../components/pamm/trust';
 import Workflow from '../../../components/pamm/workflow';
 import { colourVars } from '../../../components/platforms/shared';
 import { Lanes, Rules, Shares } from '../../../components/sections/only/pamm';
+import Faq from '../../../components/faq';
+import { pamm } from '../../../components/faq-content';
 import SiteFrame from '../../../components/site-frame';
 
 export const metadata = { title: 'PAMM | Aynzenix' };
@@ -29,6 +31,16 @@ export default function PammPage() {
         <Rules />
         <Gallery />
         <Shares />
+        <Faq
+          id="pamm-faq-heading"
+          title="FAQ"
+          items={pamm}
+          closing={{ title: 'Ready to open your first pool?', text: 'Whether you are starting a brokerage or adding managed accounts, tell us where you are and we will help plan the next step.', actions: [['/contact', 'Start the conversation']] }}
+          tone="dark"
+          accent="#c9b3ff"
+          panel="linear-gradient(140deg,#7543d6,#3d1c86)"
+          className="[&_h2]:font-[Georgia,serif] [&_h2]:font-normal"
+        />
       </main>
     </SiteFrame>
   );

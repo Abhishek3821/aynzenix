@@ -1,15 +1,12 @@
 import { focus, focusWhite } from './styles';
-import Ticker from './ticker';
-
 // Hero: curved 3D card carousel. To change a card, edit its entry. Any number of cards (5+) works.
 const cards = [
-  { pos: -2, title: 'Multi-timeframe charts', tag: 'Charting', glow: '#7543d6', image: 'vortex-markets.jpg', alt: 'Candlestick chart with moving averages.', loading: 'lazy' },
-  { pos: -1, title: 'Performance at a glance', tag: 'Analytics', glow: '#3acac8', image: 'vortex-analytics.jpg', alt: 'Analytics dashboard on a laptop.', fetchPriority: 'high' },
-  { pos: 0, title: 'One-click trading', tag: 'Platform', glow: '#8f5cf0', image: 'vortex-terminal.jpg', alt: 'Trading workspace across laptop, phone and watch.', fetchPriority: 'high' },
-  { pos: 1, title: 'Five asset classes', tag: 'Markets', glow: '#dc7d9e', image: 'vortex-assets.jpg', alt: 'Digital asset coins on a dark surface.', fetchPriority: 'high' },
-  { pos: 2, title: 'Built for brokerages', tag: 'Brokers', glow: '#4f6bdc', image: 'vortex-institutional.jpg', alt: 'Glass towers in a financial district.', loading: 'lazy' },
-  { pos: 3, title: 'Trade from anywhere', tag: 'Mobile', glow: '#3acac8', image: 'learning-workspace.jpg', alt: 'Two colleagues reviewing the platform.', loading: 'lazy' },
-  { pos: -3, title: 'Your brand, everywhere', tag: 'Branding', glow: '#b899f5', image: 'financial-workspace.jpg', alt: 'A bright, open office workspace.', loading: 'lazy' },
+  { pos: -1, title: 'Spot the setup', tag: 'Analytics', glow: '#3acac8', image: 'vortex-analytics.jpg', alt: 'Analytics dashboard on a laptop.', fetchPriority: 'high' },
+  { pos: 0, title: 'Know where you stand', tag: 'Platform', glow: '#8f5cf0', image: 'vortex-terminal.jpg', alt: 'Trading workspace across laptop, phone and watch.', fetchPriority: 'high' },
+  { pos: 1, title: 'Price to order, fast', tag: 'Markets', glow: '#dc7d9e', image: 'vortex-assets.jpg', alt: 'Digital asset coins on a dark surface.', fetchPriority: 'high' },
+  { pos: 2, title: 'Beyond currency pairs', tag: 'Brokers', glow: '#4f6bdc', image: 'vortex-institutional.jpg', alt: 'Glass towers in a financial district.', loading: 'lazy' },
+  { pos: 3, title: 'Your desk, your rules', tag: 'Mobile', glow: '#3acac8', image: 'learning-workspace.jpg', alt: 'Two colleagues reviewing the platform.', loading: 'lazy' },
+  { pos: -2, title: 'Markets on the move', tag: 'Branding', glow: '#b899f5', image: 'financial-workspace.jpg', alt: 'A bright, open office workspace.', loading: 'lazy' },
 ];
 
 // src/aynx-trader.js moves cards by changing data-pos, and sets --px/--py on the hero for the parallax.
@@ -40,16 +37,16 @@ const hit = 'at-hc-hit absolute inset-0 z-3 w-full cursor-pointer group-data-[po
 const image = 'h-full w-full object-cover [transition:transform_1.2s_cubic-bezier(.2,.7,.2,1)] motion-reduce:[transition:none] group-data-[pos=0]/card:group-[:hover]/card:[transform:scale(1.05)]';
 
 const tag = [
-  'absolute top-[18px] left-[18px] z-2 rounded-[999px] bg-[#ffffff2e] px-[14px] py-[7px] text-[13px] text-white',
+  'absolute top-[18px] left-[18px] z-2 rounded-[999px] bg-[#ffffff2e] px-[14px] py-[7px] text-[15px] text-white',
   'opacity-0 [transform:translateY(-6px)] [transition:opacity_.5s_.25s,transform_.5s_.25s] motion-reduce:[transition:none]',
-  'group-data-[pos=0]/card:opacity-100 group-data-[pos=0]/card:[transform:none] max-md:top-[14px] max-md:left-[14px] max-md:text-[12px]',
+  'group-data-[pos=0]/card:opacity-100 group-data-[pos=0]/card:[transform:none] max-md:top-[14px] max-md:left-[14px] max-md:text-[14px]',
 ].join(' ');
 
 const cardTitle = [
   'absolute right-[22px] bottom-[24px] left-[22px] z-2 text-[17px] leading-[1.2] font-normal tracking-[.02em] text-white uppercase',
   '[transition:font-size_.6s,letter-spacing_.6s] motion-reduce:[transition:none]',
   'group-data-[pos=0]/card:text-[clamp(20px,1.6vw,26px)] group-data-[pos=0]/card:tracking-[-.01em] group-data-[pos=0]/card:normal-case',
-  'max-md:right-[16px] max-md:bottom-[18px] max-md:left-[16px] max-md:text-[13px] max-md:group-data-[pos=0]/card:text-[19px]',
+  'max-md:right-[16px] max-md:bottom-[18px] max-md:left-[16px] max-md:text-[14px] max-md:group-data-[pos=0]/card:text-[19px]',
 ].join(' ');
 
 const control = [
@@ -69,7 +66,7 @@ const word = 'inline-block bg-[linear-gradient(180deg,#ffffff_30%,#c9b4f0_100%)]
 
 const stage = [
   'at-hc-stage relative min-h-[calc(var(--h)_+_8px)] flex-1 [perspective:1500px] touch-pan-y',
-  '[--w:clamp(200px,min(21vw,calc((100svh_-_392px)_/_1.28)),390px)] [--h:calc(var(--w)*1.28)]',
+  '[--w:clamp(200px,min(21vw,calc((100svh_-_345px)_/_1.28)),410px)] [--h:calc(var(--w)*1.28)]',
   '[--x1:calc(var(--w)*1.08)] [--x2:calc(var(--w)*2.05)] [--x3:calc(var(--w)*2.8)]',
   'max-[68.8125rem]:[--w:clamp(200px,min(34vw,calc((100svh_-_490px)_/_1.28)),360px)]',
   'max-md:[--w:min(70vw,330px)] max-md:[--x1:calc(var(--w)*.78)] max-md:[--x2:calc(var(--w)*1.4)]',
@@ -103,7 +100,7 @@ export default function Hero() {
     >
       <div className="grid grid-cols-[minmax(260px,380px)_1fr] [align-items:start] gap-[clamp(20px,3vw,48px)] max-[68.8125rem]:grid-cols-[1fr]">
         <div className="max-[68.8125rem]:max-w-[520px]">
-          <p className="text-[15px] leading-[1.6] text-[#c9c2d8] italic animate-trader-fade-up [animation-delay:.35s]! motion-reduce:animate-none max-md:text-[14px]">A multi-asset trading platform with fast charts, live watchlists and one-click trading, carrying your brand on desktop, web and mobile.</p>
+          <p className="text-[clamp(16px,1.15vw,19px)] leading-[1.55] text-[#d6d0e2] animate-trader-fade-up [animation-delay:.35s]! motion-reduce:animate-none">Run your forex brokerage on a white label trading platform that your clients know by your name, at their desk or on their phone.</p>
           <div className="mt-[16px] flex flex-wrap items-center gap-x-[18px] gap-y-[12px] animate-trader-fade-up [animation-delay:.5s]! motion-reduce:animate-none">
             <a className={`rounded-[999px] bg-[#f3f0fa] px-[20px] py-[12px] text-[14px] font-semibold text-[#0b0c14] [transition:background_.25s] [&:hover]:bg-(--brand-violet) ${focus}`} href="/contact">Book a demo</a>
             <a className={`text-[14px] text-[#e6dff3] underline underline-offset-4 ${focus}`} href="#at-tools-heading">Explore the platform</a>
@@ -127,17 +124,15 @@ export default function Hero() {
         <div className="mt-[4px] flex items-center justify-center gap-[16px] animate-trader-fade-up motion-safe:[animation-delay:.8s] motion-reduce:animate-none">
           <button type="button" className={control} data-dir="-1" aria-label="Previous card">{chevron('M15 5l-7 7 7 7')}</button>
           <span className="at-hc-count inline-flex min-w-0 items-center gap-[12px] text-center text-[14px] text-[#8d86a0] tabular-nums" aria-live="polite">
-            <b className="font-semibold text-white">03</b>
+            <b className="font-semibold text-white">02</b>
             <span className="at-hc-progress relative h-[2px] w-[72px] overflow-hidden rounded-[2px] bg-[#ffffff26] max-md:w-[48px] motion-reduce:hidden" aria-hidden="true">
               <i className="absolute inset-0 origin-left bg-white [transform:scaleX(0)] animate-trader-progress group-[.is-paused]/hc:[animation-play-state:paused] group-[.is-static]/hc:animate-none group-[.is-static]/hc:opacity-50 group-[.is-static]/hc:[transform:scaleX(1)]" />
             </span>
-            <span className="absolute h-px w-px overflow-hidden whitespace-nowrap [clip:rect(0_0_0_0)]"> of </span>07
-          </span>
+            <span className="absolute h-px w-px overflow-hidden whitespace-nowrap [clip:rect(0_0_0_0)]"> of </span>06
+</span>
           <button type="button" className={control} data-dir="1" aria-label="Next card">{chevron('M9 5l7 7-7 7')}</button>
         </div>
       </div>
-
-      <Ticker />
     </section>
   );
 }

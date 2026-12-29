@@ -1,9 +1,9 @@
 import { button, cover, dark, focus, screen, text, title } from './shared';
 
 const plans = [
-  ['Pilot', 'shoreline', 'A blue sea meeting a pale beach, seen from above', 'A few traders to follow and a small group of clients. Enough to learn what people ask.', 'Start small.', 'Change things while it is still easy.'],
-  ['Launch', 'golden-gate', 'A red suspension bridge over blue water', 'Open copy trading to every client, with your branding and your support team ready.', 'Open the doors.', 'We stay close in the first weeks.'],
-  ['Expand', 'lake-city', 'A city of towers beside a lake', 'Welcome more lead traders, new regions and partners who bring their own clients.', 'Make room.', 'Grow without starting again.'],
+  ['Launch', 'shoreline', 'A blue sea meeting a pale beach, seen from above', 'For new brokers testing demand with a focused set of strategy providers.', 'Start small.', 'Learn what clients follow before you widen the offer.'],
+  ['Growth', 'golden-gate', 'A red suspension bridge over blue water', 'For active brokers bringing providers, followers and fee plans together.', 'Build a community.', 'Reward providers and keep followers informed.'],
+  ['Scale', 'lake-city', 'A city of towers beside a lake', 'For larger firms with several brands, regions or trading platforms.', 'Extend your reach.', 'Plan permissions and rules for each market.'],
 ];
 
 // src/aynx-copy.js moves .is-active between the panels; the parts inside follow it through group-[.is-active]/plan.
@@ -11,10 +11,10 @@ export default function Growth() {
   return (
     <section className={`${screen} ${dark}`} aria-labelledby="ac-growth-heading">
       <header className="mx-auto flex w-full max-w-[1500px] items-end justify-between gap-8 max-md:flex-col max-md:items-start max-md:gap-3">
-        <h2 id="ac-growth-heading" className={`${title} font-normal`}>Grow your copy trading<br />on <span className="relative before:absolute before:-bottom-[.2em] before:right-[-5%] before:left-[-4%] before:h-[.24em] before:-rotate-3 before:rounded-[50%] before:border-t-3 before:border-[#a5b292]">your</span> terms</h2>
-        <div className="flex max-w-[400px] flex-col gap-3.5 max-md:gap-3">
-          <p className={`${text} text-[#cbc7d0]`}>Three ways to begin. Move from one to the next when you are ready.</p>
-          <a className={`${button} bg-[#eeeae3] text-[#302d34] hover:bg-white`} href="/contact">Choose a start <span aria-hidden="true">→</span></a>
+        <div><p className="mb-2 text-[15px] font-semibold text-[#c3d0b0]">ROLLOUT OPTIONS</p><h2 id="ac-growth-heading" className={`${title} font-normal`}>Add copy trading<br />at <span className="relative before:absolute before:-bottom-[.2em] before:right-[-5%] before:left-[-4%] before:h-[.24em] before:-rotate-3 before:rounded-[50%] before:border-t-3 before:border-[#a5b292]">your own</span> pace</h2></div>
+        <div className="flex max-w-[480px] flex-col gap-3.5 max-md:gap-3">
+          <p className={`${text} text-[#cbc7d0]`}>Your copy trading software price depends on platforms, user numbers, branding and support. Tell us your plans for a quote.</p>
+          <a className={`${button} bg-[#eeeae3] text-[#302d34] hover:bg-white`} href="/contact">Request pricing <span aria-hidden="true">→</span></a>
         </div>
       </header>
       <div className="mx-auto mt-[clamp(14px,3.4svh,36px)] flex w-full max-w-[1500px] flex-1 gap-[clamp(8px,1vw,16px)] max-md:min-h-[370px] max-md:flex-col">

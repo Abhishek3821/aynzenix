@@ -1,11 +1,11 @@
-import { body, dark, inner, lead, screen, title } from '../pamm/shared';
+import { body, dark, inner, screen, title } from '../pamm/shared';
 
 // The cards rise like a staircase on wide screens, leaving the top left for the heading.
 const steps = [
-  ['handshake', 'Agree the model', 'Tell us about your managers, investors and platform.', 'lg:h-[56%]'],
-  ['notes', 'Set the rules', 'Choose sizing methods, permissions and fees.', 'lg:h-[62%]'],
-  ['security', 'Connect and test', 'Link accounts and check sizing with demo trades.', 'lg:h-[80%]'],
-  ['tower', 'Open to managers', 'Start with one group, then add more as you grow.', 'lg:h-full'],
+  ['handshake', 'Shape the offer', 'Discuss your clients, managers and trading environment.', 'lg:h-[56%]'],
+  ['notes', 'Define the terms', 'Agree allocation, authority and charges.', 'lg:h-[62%]'],
+  ['security', 'Rehearse the trades', 'Test sizing and exceptions on demo accounts.', 'lg:h-[80%]'],
+  ['tower', 'Welcome managers', 'Start with a small group and review before expanding.', 'lg:h-full'],
 ];
 
 export default function Setup() {
@@ -13,8 +13,7 @@ export default function Setup() {
     <section className={`${screen} ${dark} [background-image:radial-gradient(ellipse_at_20%_10%,#7543d640,transparent_55%)]`} id="mam-setup" aria-labelledby="mam-setup-heading">
       <div className={inner}>
         <div className="z-1 lg:absolute lg:top-0 lg:left-0 lg:w-[49%]">
-          <h2 id="mam-setup-heading" className={title}>From first call to first manager.</h2>
-          <p className={`${lead} mt-[clamp(8px,1.8svh,18px)]`}>Four steps, planned with our team around the way your brokerage already works.</p>
+          <h2 id="mam-setup-heading" className={title}>Implementing Your MAM Trading Platform</h2>
         </div>
         <ol className="grid flex-1 grid-cols-4 items-end gap-4 max-lg:mt-4 max-lg:grid-cols-2 max-lg:items-stretch max-md:grid-cols-1 max-md:gap-3">
           {steps.map(([image, name, text, height], i) => (

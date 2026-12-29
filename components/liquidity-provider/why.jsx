@@ -6,28 +6,28 @@ const whyOverlays = [
 
 const whyDetailsDetailsClass = 'border-t border-t-[#b89bc72b] py-[13px]';
 const whyDetailsSummaryClass = 'text-[15px] text-[#d4bfdf] cursor-pointer [list-style-position:inside]';
-const whyDetailsPClass = 'mt-[10px] text-[15px] leading-[1.8] text-[#b2a4bc]';
+const whyDetailsPClass = 'mt-[10px] text-[16px] leading-[1.6] text-[#d0c7da]';
 const whyOverlaysFigureClass = 'min-h-0 border-t-[6px] max-md:border-t-[4px] border-b-[13px] max-md:border-b-[9px] [box-shadow:0_10px_20px_#0003] bg-[#2d213e] min-w-0 border-x-[6px] max-md:border-x-[4px] border-[#fff] overflow-hidden';
 const itemsImgClass = 'block w-full h-full object-[58%_center]';
 
 export default function Why() {
   return (
-    <section className="relative min-h-[100svh] grid grid-cols-[.8fr_1.4fr] max-md:grid-cols-[1fr] md:max-[68.8125rem]:grid-cols-[.85fr_1.15fr] items-center bg-[#101014] text-[#f4eef9] px-[clamp(22px,4vw,76px)] max-md:px-[20px] md:max-[68.8125rem]:px-[27px] py-[clamp(40px,6svh,75px)] max-md:py-[40px] md:[@media(max-height:800px)]:py-[35px] gap-[40px] max-md:gap-[30px] md:max-[68.8125rem]:gap-[25px] overflow-hidden" aria-labelledby="lp-why-heading">
+    <section className="relative min-h-[100svh] grid grid-cols-[.8fr_1.4fr] max-md:grid-cols-[1fr] md:max-[68.8125rem]:grid-cols-[.85fr_1.15fr] items-center bg-(--brand-background) text-[#f4eef9] px-[clamp(22px,4vw,76px)] max-md:px-[20px] md:max-[68.8125rem]:px-[27px] py-[clamp(40px,6svh,75px)] max-md:py-[40px] md:[@media(max-height:800px)]:py-[35px] gap-[40px] max-md:gap-[30px] md:max-[68.8125rem]:gap-[25px] overflow-hidden" aria-labelledby="lp-why-heading">
       <div>
-        <h2 className="mt-[20px] text-[clamp(34px,3.2vw,57px)] max-md:text-[42px] md:max-[68.8125rem]:text-[37px] leading-[1.05] font-semibold tracking-[-.055em]" id="lp-why-heading">A FRESH PERSPECTIVE<br /><em className="font-[Georgia,serif] font-normal text-[#c4a1e4]">for what<br />comes next.</em></h2>
-        <p className="mt-[25px] max-md:mt-[23px] text-[clamp(16px,1.15vw,20px)] leading-[1.8] text-[#b2a4bc] max-w-[400px]">Good ideas become clearer through conversation. Explore a simple approach with your vision at the center.</p>
+        <h2 className="mt-[20px] text-[clamp(34px,3.2vw,57px)] max-md:text-[42px] md:max-[68.8125rem]:text-[37px] leading-[1.05] font-semibold tracking-[-.055em]" id="lp-why-heading">PRIME OF PRIME LIQUIDITY<br /><em className="font-[Georgia,serif] font-normal text-[#c4a1e4]">explained before<br />you commit.</em></h2>
+        <p className="mt-[25px] max-md:mt-[23px] text-[clamp(16px,1.15vw,20px)] leading-[1.6] text-[#d0c7da] max-w-[400px]">Access to bigger market pools usually runs through an intermediary. Know who yours is and on what terms.</p>
         <div className="mt-[25px] max-md:mt-[22px] max-w-[410px]">
           <details className={whyDetailsDetailsClass} open>
-            <summary className={whyDetailsSummaryClass}>Technology in context</summary>
-            <p className={whyDetailsPClass}>Look at the details, understand the starting point, and make space for a fresh direction.</p>
+            <summary className={whyDetailsSummaryClass}>Who holds your margin</summary>
+            <p className={whyDetailsPClass}>Ask where funds sit, which entity you contract with and how withdrawals work.</p>
           </details>
           <details className={whyDetailsDetailsClass}>
-            <summary className={whyDetailsSummaryClass}>A clearer conversation</summary>
-            <p className={whyDetailsPClass}>Bring questions, ideas, and different perspectives into one open conversation.</p>
+            <summary className={whyDetailsSummaryClass}>How orders are filled</summary>
+            <p className={whyDetailsPClass}>Check the execution model, rejection rates and slippage in both directions.</p>
           </details>
           <details className={whyDetailsDetailsClass}>
-            <summary className={whyDetailsSummaryClass}>Your vision at the center</summary>
-            <p className={whyDetailsPClass}>Start with what matters to you and explore a way forward, one considered step at a time.</p>
+            <summary className={whyDetailsSummaryClass}>What you pay</summary>
+            <p className={whyDetailsPClass}>Forex liquidity provider pricing may include markups, commissions, swaps, platform fees and minimums.</p>
           </details>
         </div>
       </div>

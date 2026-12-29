@@ -5,11 +5,11 @@ export default function Closing() {
     <section className={`${screen} ${light}`} aria-labelledby="mam-closing-heading">
       <div className={`${inner} grid grid-cols-[1fr_1.1fr] items-center gap-[clamp(16px,4vw,72px)] max-lg:flex max-lg:items-stretch`}>
         <div>
-          <h2 id="mam-closing-heading" className="font-[Georgia,serif] text-[clamp(36px,min(6vw,12svh),108px)] leading-[1.03] tracking-[-.035em] text-balance">Plan your MAM offer with us.</h2>
-          <p className={`${lead} mt-[clamp(12px,3svh,32px)]`}>Bring your platform, your managers and your questions. We will look at your current setup, tell you what is possible and map the next steps with you.</p>
+          <h2 id="mam-closing-heading" className="font-[Georgia,serif] text-[clamp(36px,min(5.2vw,10.5svh),96px)] leading-[1.03] tracking-[-.035em] text-balance">Request a MAM Software Demo</h2>
+          <p className={`${lead} mt-[clamp(12px,3svh,32px)]`}>Request a MAM software demo using your own workflow. MAM software price depends on your platform, integrations and setup, so we quote after understanding your scope.</p>
           <div className="mt-[clamp(16px,4svh,40px)] flex flex-wrap gap-3">
-            <a className={primary} href="/contact">Discuss your MAM setup</a>
-            <a className={secondary} href="/products/pamm">Explore PAMM</a>
+            <a className={primary} href="/contact">Request a demo</a>
+            <a className={secondary} href="/products/pamm">Compare with PAMM</a>
           </div>
         </div>
         {/* Photo collage: a tall pill, a circle and an arch. */}

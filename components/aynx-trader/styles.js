@@ -6,7 +6,7 @@ export const section = [
   'max-md:px-[20px] max-md:py-[64px] max-[25.0625rem]:px-[16px] max-[25.0625rem]:py-[56px]',
 ].join(' ');
 
-export const h2 = 'text-[clamp(34px,4.4vw,72px)] leading-[1.02] font-semibold tracking-[-.045em] max-md:text-[clamp(32px,9vw,44px)]';
+export const h2 = 'text-[clamp(34px,4.4vw,72px)] leading-[1.02] font-semibold tracking-[-.045em] text-balance max-md:text-[clamp(32px,9vw,44px)]';
 
 export const text = 'text-[16px] leading-[1.65] max-md:text-[15px]';
 

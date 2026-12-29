@@ -10,7 +10,11 @@ export default function SectionPage({ page }) {
   );
 }
 
+/** A section can set `fit` (for example 0.6) when its heading is long; the large type scales by it. */
 export function Sections({ list, slug, start }) {
   const other = start === 'dark' ? 'light' : 'dark';
-  return list.map(([Layout, props], i) => <Layout key={i} id={`${slug}-${i + 1}`} tone={i % 2 ? other : start} {...props} />);
+  return list.map(([Layout, { fit, ...props }], i) => {
+    const section = <Layout key={i} id={`${slug}-${i + 1}`} tone={i % 2 ? other : start} {...props} />;
+    return fit ? <div key={i} className="contents" style={{ '--fit': fit }}>{section}</div> : section;
+  });
 }

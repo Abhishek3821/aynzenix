@@ -1,11 +1,11 @@
 import { focus, h2, section, text } from './styles';
 
 const tools = [
-  { id: 'chart', name: 'Charting', summary: 'Read price action across timeframes.', alt: 'Charting workspace with candlesticks and indicators.', caption: 'Multi-timeframe charts with drawing tools, indicators and one-click trading from the chart.' },
-  { id: 'overview', name: 'Workspace', summary: 'Arrange panels the way you trade.', alt: 'Platform overview with watchlist, chart and positions.', caption: 'Watchlist, chart, positions and history arranged in a layout each trader can save.' },
-  { id: 'alerts', name: 'Alerts', summary: 'Know when a level is reached.', alt: 'Price alerts panel.', caption: 'Price and indicator alerts that follow traders from desktop to phone.' },
-  { id: 'accounts', name: 'Accounts', summary: 'Manage funds without leaving the platform.', alt: 'Account management screen.', caption: 'Accounts, deposits and statements in the same place as the trading screen.' },
-  { id: 'mobile', name: 'Mobile', summary: 'The same platform, in a pocket.', alt: 'Mobile trading screens.', caption: 'The full ticket, charts and alerts on iOS and Android.' },
+  { id: 'chart', name: 'Charting', summary: 'Compare the hour with the month.', alt: 'Charting workspace with candlesticks and indicators.' },
+  { id: 'overview', name: 'Workspace', summary: 'Keep the pairs that matter in view.', alt: 'Platform overview with watchlist, chart and positions.' },
+  { id: 'alerts', name: 'Alerts', summary: 'Step away and still catch your price.', alt: 'Price alerts panel.' },
+  { id: 'accounts', name: 'Accounts', summary: 'Check the balance and add funds.', alt: 'Account management screen.' },
+  { id: 'mobile', name: 'Mobile', summary: 'Manage open trades between meetings.', alt: 'Mobile trading screens.' },
 ];
 
 const list = [
@@ -31,30 +31,28 @@ const name = [
   'max-[56.3125rem]:text-[15px] max-[56.3125rem]:opacity-75 max-[56.3125rem]:group-aria-selected/tab:text-white',
 ].join(' ');
 
-// src/aynx-trader.js swaps the image and caption from the tab's data attributes.
+// src/aynx-trader.js swaps the image from the tab's data attributes.
 export default function Tools() {
   const [first] = tools;
   return (
     <section className={`${section} bg-(--brand-paper) text-[#1d1a2b]`} aria-labelledby="at-tools-heading">
       <header>
-        <h2 id="at-tools-heading" className={`${h2} min-[56.3125rem]:whitespace-nowrap`}>The tools your traders open every day.</h2>
-        <p className={`${text} mt-[16px] text-right text-(--brand-muted) max-[56.3125rem]:mt-[12px] max-[56.3125rem]:text-left`}>Choose one to see it in the platform.</p>
+        <h2 id="at-tools-heading" className={`${h2} min-[56.3125rem]:whitespace-nowrap`}>Small tools that shape a trading day.</h2>
       </header>
       <div className="mt-[clamp(40px,7vh,72px)] grid grid-cols-[minmax(230px,.34fr)_1fr] [align-items:start] gap-[clamp(24px,4vw,64px)] max-[56.3125rem]:grid-cols-[1fr] max-[56.3125rem]:gap-[24px]">
         <div className={list} role="tablist" aria-label="Platform tools" aria-orientation="vertical">
           {tools.map((tool, i) => (
-            <button key={tool.id} className={tab} role="tab" id={`at-tab-${tool.id}`} aria-controls="at-panel" aria-selected={i === 0} tabIndex={i === 0 ? undefined : -1} data-src={`/images/showcase-${tool.id}.svg`} data-alt={tool.alt} data-caption={tool.caption}>
-              <strong className={name}>{tool.name}</strong><span className="text-[14px] max-[56.3125rem]:hidden">{tool.summary}</span>
+            <button key={tool.id} className={tab} role="tab" id={`at-tab-${tool.id}`} aria-controls="at-panel" aria-selected={i === 0} tabIndex={i === 0 ? undefined : -1} data-src={`/images/showcase-${tool.id}.svg`} data-alt={tool.alt}>
+              <strong className={name}>{tool.name}</strong><span className="text-[15px] leading-[1.45] max-[56.3125rem]:hidden">{tool.summary}</span>
             </button>
           ))}
         </div>
         <figure className="overflow-hidden rounded-[22px] bg-[#0f1019] [box-shadow:0_50px_90px_-50px_#2a1b4dcc] max-md:rounded-[16px]" id="at-panel" role="tabpanel" aria-labelledby={`at-tab-${first.id}`}>
           <div className="flex items-center gap-[7px] border-b border-[#ffffff12] px-[18px] py-[13px] max-md:px-[14px] max-md:py-[10px]" aria-hidden="true">
             {[0, 1, 2].map(dot => <i key={dot} className="h-[10px] w-[10px] rounded-[50%] bg-[#ffffff26]" />)}
-            <span className="ml-[14px] rounded-[6px] bg-[#ffffff0d] px-[14px] py-[4px] text-[12px] text-[#8d86a0] max-md:text-[11px]">trader.yourbrand.com</span>
+            <span className="ml-[14px] rounded-[6px] bg-[#ffffff0d] px-[14px] py-[4px] text-[12px] text-[#8d86a0] max-md:text-[11px] h-[18px] w-[150px]"></span>
           </div>
           <img className="aspect-[1280/660] w-full object-cover [transition:opacity_.25s] motion-reduce:[transition:none] [&.is-swapping]:opacity-0" id="at-tools-img" src={`/images/showcase-${first.id}.svg`} alt={first.alt} width="1280" height="660" loading="lazy" decoding="async" />
-          <figcaption className="border-t border-[#ffffff12] px-[20px] pt-[16px] pb-[18px] text-[14px] leading-[1.55] text-[#b4aec4] max-md:px-[16px] max-md:py-[14px] max-md:text-[13px]" id="at-tools-caption">{first.caption}</figcaption>
         </figure>
       </div>
     </section>
