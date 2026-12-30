@@ -1,80 +1,17 @@
-const tablist = document.querySelector('.fx-explorer-thumbnails');
-if (tablist) {
-  const tabs = [...tablist.querySelectorAll('[role="tab"]')];
-  const panel = document.querySelector('#fx-explorer-panel');
-  const preview = document.querySelector('#fx-explorer-preview');
-  const title = document.querySelector('#fx-explorer-product-title');
-  const description = document.querySelector('#fx-explorer-description');
-  const link = document.querySelector('#fx-explorer-link');
-  const view = document.querySelector('#fx-explorer-view');
-  const noteTitle = document.querySelector('#fx-explorer-note-title');
-  const note = document.querySelector('#fx-explorer-note');
-  const status = document.querySelector('#fx-explorer-status');
-  const mobile = window.matchMedia('(max-width: 767px)');
-  const cache = new Map();
-  let revision = 0;
-  const orientation = () => tablist.setAttribute('aria-orientation', 'horizontal');
-  orientation();
-  mobile.addEventListener('change', orientation);
-
-  function load(source) {
-    if (!cache.has(source)) {
-      const promise = new Promise((resolve, reject) => {
-        const image = new Image();
-        image.onload = resolve;
-        image.onerror = reject;
-        image.src = source;
-      });
-      cache.set(source, promise);
-      promise.catch(() => cache.delete(source));
-    }
-    return cache.get(source);
-  }
-  async function activate(tab, focus = false) {
-    const request = ++revision;
-    if (focus) tab.focus({ preventScroll: true });
-    panel.setAttribute('aria-busy', 'true');
-    try {
-      const source = `/images/${tab.dataset.preview}`;
-      await load(source);
-      if (request !== revision) return;
-      preview.src = source;
-      preview.alt = `${tab.dataset.label}: illustrative demo workspace.`;
-      title.textContent = tab.dataset.title;
-      view.textContent = tab.dataset.view;
-      noteTitle.textContent = tab.dataset.noteTitle;
-      note.textContent = tab.dataset.note;
-      description.textContent = tab.dataset.description;
-      link.href = tab.dataset.href;
-      link.querySelector('span').textContent = tab.dataset.link;
-      panel.setAttribute('aria-labelledby', tab.id);
-      tabs.forEach(item => {
-        const selected = item === tab;
-        item.setAttribute('aria-selected', String(selected));
-        item.tabIndex = selected ? 0 : -1;
-      });
-      panel.setAttribute('aria-busy', 'false');
-      status.textContent = `${tab.dataset.label} preview selected.`;
-    } catch {
-      if (request !== revision) return;
-      panel.setAttribute('aria-busy', 'false');
-      status.textContent = 'This preview could not load. Please try another preview.';
-    }
-  }
-  tabs.forEach(tab => tab.addEventListener('click', () => activate(tab)));
-  tablist.addEventListener('keydown', event => {
-    const index = tabs.indexOf(event.target);
-    if (index < 0) return;
-    let target;
-    if (event.key === 'ArrowDown' || event.key === 'ArrowRight') target = (index + 1) % tabs.length;
-    else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') target = (index - 1 + tabs.length) % tabs.length;
-    else if (event.key === 'Home') target = 0;
-    else if (event.key === 'End') target = tabs.length - 1;
-    else return;
-    event.preventDefault();
-    activate(tabs[target], true);
-  });
-
+// Look inside your future brokerage: one row is open at a time, and its drawing shows beside it.
+const explorer = document.querySelector('.fx-explorer');
+if (explorer) {
+  const rows = [...explorer.querySelectorAll('[data-view]')];
+  const drawings = [...explorer.querySelectorAll('[data-art]')];
+  rows.forEach(row => row.querySelector('button').addEventListener('click', () => {
+    rows.forEach(item => {
+      const open = item === row;
+      item.toggleAttribute('data-on', open);
+      item.querySelector('button').setAttribute('aria-expanded', String(open));
+      item.querySelector('[role="region"]').inert = !open;
+    });
+    drawings.forEach(drawing => drawing.toggleAttribute('data-on', drawing.dataset.art === row.dataset.view));
+  }));
 }
 const suite = document.querySelector('.fx-suite');
 if (suite) {
