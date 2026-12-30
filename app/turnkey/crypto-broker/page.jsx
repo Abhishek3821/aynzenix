@@ -29,7 +29,7 @@ export default function CryptoBrokerPage() {
         <Mosaic />
         <Blocks />
         <WeekPlan />
-        <Faq id="cb-faq" title="Crypto brokerage questions, answered." items={cryptoBroker} layout="cards" background="#e9e2f8" />
+        <Faq id="cb-faq" title="Frequently Asked Questions" items={cryptoBroker} layout="cards" background="#e9e2f8" />
         <BigCoin />
       </main>
     </SiteFrame>

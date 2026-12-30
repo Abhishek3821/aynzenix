@@ -73,13 +73,12 @@ if (tablist) {
 }
 const suite = document.querySelector('.fx-suite');
 if (suite) {
-  // Only the trading platform has its own copy. The other tabs show the product name and its role.
   const products = {
     trader: { name: 'AynX Trader', category: 'WHAT YOUR CLIENTS SEE', title: 'White label forex broker platform.', description: 'Offer charts, watchlists and order tools under your brand, with access on desktop, web and mobile.', features: ['Your name, logo and colours', 'Forex and other asset classes', 'One login across devices'], link: 'See the trading platform', image: 'forex-broker-workspace.svg', href: '/products/aynx-trader' },
-    core: { name: 'AynX Core', title: 'Teams manage', image: 'platform-accounts.svg', href: '/products/aynx-core' },
-    copy: { name: 'AynX Copy', title: 'Clients follow', image: 'platform-design.svg', href: '/products/aynx-copy' },
-    connect: { name: 'AynX Connect', title: 'Systems talk', image: 'platform-overview.svg', href: '/products/aynx-connect' },
-    pamm: { name: 'PAMM', title: 'Funds allocate', image: 'platform-chart.svg', href: '/products/pamm' },
+    core: { name: 'AynX Core', category: 'WHAT YOUR TEAM SEES', title: 'Your brokerage, in one record.', description: 'Keep clients, accounts, funding and partners together, so every team works from the same page.', features: ['Client profiles and document checks', 'Deposit and withdrawal approvals', 'Partner tracking and reports'], link: 'See the back office', image: 'platform-accounts.svg', href: '/products/aynx-core' },
+    copy: { name: 'AynX Copy', category: 'WHAT YOUR FOLLOWERS SEE', title: 'Copy trading under your brand.', description: 'Let clients choose a strategy provider and mirror their trades from their own account.', features: ['Provider profiles and performance history', 'Copy size and risk limits set by the client', 'Pause or stop copying from one screen'], link: 'See copy trading', image: 'platform-design.svg', href: '/products/aynx-copy' },
+    connect: { name: 'AynX Connect', category: 'WHAT RUNS BEHIND IT', title: 'The bridge between your systems.', description: 'Link your trading platform, back office and partner tools, so your team stops entering the same data twice.', features: ['Trading platforms and CRM', 'Payments and identity checks', 'Liquidity and partner tools'], link: 'See what connects', image: 'platform-overview.svg', href: '/products/aynx-connect' },
+    pamm: { name: 'PAMM', category: 'WHAT MANAGERS AND INVESTORS SEE', title: 'One trade. Every share, in proportion.', description: "A money manager trades one pooled account, and each investor's result follows their share.", features: ['Proportional split of each position', 'Configurable allocation and fee rules', 'Reporting for managers and investors'], link: 'See how PAMM works', image: 'platform-chart.svg', href: '/products/pamm' },
   };
   const tabs = [...suite.querySelectorAll('[role="tab"]')];
   const panel = suite.querySelector('[role="tabpanel"]');

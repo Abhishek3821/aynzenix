@@ -31,7 +31,7 @@ export default function AynxCopyPage() {
           <YourMove />
           <Faq
             id="ac-faq-heading"
-            title="Copy trading questions, answered."
+            title="Frequently Asked Questions"
             items={copy}
             closing={{ text: 'Bring your platform, client profile and fee ideas. We will walk you through AynX Copy and what setup would involve.', note: 'Past performance does not guarantee future results. Copy trading carries a risk of loss.', actions: [['/contact', 'Book a demo']] }}
             layout="rail"

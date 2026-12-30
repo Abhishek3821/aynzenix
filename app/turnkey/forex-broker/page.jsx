@@ -30,7 +30,7 @@ export default function ForexBrokerPage() {
         <Quote />
         <Explorer />
         <Foundations />
-        <Faq id="fx-faq" title="Forex brokerage setup: your questions." items={forex} closing={{ title: 'Your market is waiting.', sub: 'Let’s plan your entry.', text: 'Bring us your idea, your target region and your questions. We will talk through the platform, operations and connections your brokerage needs.', note: 'Start with a conversation. Build from there.', actions: [['/contact', 'Let’s talk']] }} />
+        <Faq id="fx-faq" title="Frequently Asked Questions" items={forex} closing={{ title: 'Your market is waiting.', sub: 'Let’s plan your entry.', text: 'Bring us your idea, your target region and your questions. We will talk through the platform, operations and connections your brokerage needs.', note: 'Start with a conversation. Build from there.', actions: [['/contact', 'Let’s talk']] }} />
       </main>
     </SiteFrame>
   );

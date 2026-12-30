@@ -33,7 +33,7 @@ export default function PammPage() {
         <Shares />
         <Faq
           id="pamm-faq-heading"
-          title="FAQ"
+          title="Frequently Asked Questions"
           items={pamm}
           closing={{ title: 'Ready to open your first pool?', text: 'Whether you are starting a brokerage or adding managed accounts, tell us where you are and we will help plan the next step.', actions: [['/contact', 'Start the conversation']] }}
           tone="dark"

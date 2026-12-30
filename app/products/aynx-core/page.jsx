@@ -27,7 +27,7 @@ export default function AynxCorePage() {
         <Linked />
         <Faq
           id="core-faq-heading"
-          title="FAQ"
+          title="Frequently Asked Questions"
           items={core}
           closing={{ title: 'See AynX Core through your own workflow.', text: 'Request a forex back office software demo and show us how your team works today. Forex CRM and back office price depends on modules, integrations and setup, so we quote around your scope.', actions: [['/contact', 'Request a demo'], ['/documentation', 'Read the documentation']] }}
           layout="cards"

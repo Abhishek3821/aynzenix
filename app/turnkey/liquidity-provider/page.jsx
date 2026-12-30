@@ -31,7 +31,7 @@ export default function LiquidityProviderPage() {
           <OrderDepth />
           <Capabilities />
           <Journey />
-          <Faq id="lp-faq" title="Broker liquidity questions, answered." items={liquidity} tone="dark" accent="#c9a8ff" panel="linear-gradient(140deg,#17757a,#123b4d)" accentSoft="#8fe3e0" closing={{ text: 'Bring your symbol list, platform and volume estimate. We will talk through the liquidity setup that suits them.', note: 'One brief to start. A feed you can test.', actions: [['/contact', 'Let’s talk']] }} />
+          <Faq id="lp-faq" title="Frequently Asked Questions" items={liquidity} tone="dark" accent="#c9a8ff" panel="linear-gradient(140deg,#17757a,#123b4d)" accentSoft="#8fe3e0" closing={{ text: 'Bring your symbol list, platform and volume estimate. We will talk through the liquidity setup that suits them.', note: 'One brief to start. A feed you can test.', actions: [['/contact', 'Let’s talk']] }} />
         </div>
       </main>
     </SiteFrame>

@@ -30,7 +30,7 @@ export default function AynxTraderPage() {
         <LockScreen />
         <Faq
           id="at-close-heading"
-          title="Before you choose, brokers ask."
+          title="Frequently Asked Questions"
           items={trader}
           closing={{ text: 'Bring your pairs and your logo. We will show you the platform around them.', actions: [['/contact', 'Book a demo'], ['/documentation', 'Read the documentation']] }}
           panel="linear-gradient(140deg,#2a1a4a,#4b2b8a 55%,#7543d6)"

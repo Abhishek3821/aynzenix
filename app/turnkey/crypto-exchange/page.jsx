@@ -32,7 +32,7 @@ export default function CryptoExchangePage() {
         </div>
         <Decisions />
         <Campaign />
-        <Faq id="ce-faq" title="Crypto exchange questions, answered." items={exchange} layout="rail" tone="dark" accent="#63e6c8" panel="linear-gradient(135deg,#7543d6,#3d2378)" closing={{ title: 'Bring the idea.', sub: 'We’ll talk it through.', text: 'Tell us who your exchange is for, where you plan to operate and what you want to offer. We will help you frame the next step.', note: 'Your market in mind. Your exchange on the table.', actions: [['/contact', 'Let’s talk']] }} />
+        <Faq id="ce-faq" title="Frequently Asked Questions" items={exchange} layout="rail" tone="dark" accent="#63e6c8" panel="linear-gradient(135deg,#7543d6,#3d2378)" closing={{ title: 'Bring the idea.', sub: 'We’ll talk it through.', text: 'Tell us who your exchange is for, where you plan to operate and what you want to offer. We will help you frame the next step.', note: 'Your market in mind. Your exchange on the table.', actions: [['/contact', 'Let’s talk']] }} />
       </main>
     </SiteFrame>
   );
