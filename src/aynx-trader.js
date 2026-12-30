@@ -94,6 +94,12 @@ function initDepth() {
   const stage = document.getElementById('at-depth-stage');
   const canvas = document.getElementById('at-depth-canvas');
   const buttons = [...document.querySelectorAll('.at-depth-switch button')];
+  const topics = [...document.querySelectorAll('.at-depth-topic')];
+  // Set up before WebGL, so the topics still change when the 3D chart cannot run.
+  buttons.forEach((button, i) => button.addEventListener('click', () => {
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    topics.forEach((topic, n) => topic.toggleAttribute('data-on', n === i));
+  }));
   if (!stage || !canvas) return;
 
   let renderer;
@@ -248,7 +254,6 @@ function initDepth() {
 
   buttons.forEach(button => button.addEventListener('click', () => {
     selected = Number(button.dataset.row);
-    buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
     kick();
   }));
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); stage.classList.add('is-fallback'); });
