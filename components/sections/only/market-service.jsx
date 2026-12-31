@@ -1,4 +1,4 @@
-import { accents, Actions, body, face, head, huge, ink, inner, Item, lead, name, Pic, Section, small } from '../kit';
+import { accents, Actions, face, head, huge, ink, inner, Item, lead, name, Pic, Section, small } from '../kit';
 
 /** A centred headline over five photos that step down and up again. */
 export function Skyline({ id, tone, h, lead: text, actions, imgs }) {
@@ -20,7 +20,7 @@ export function Rings({ id, tone, h, lead: text, items }) {
       <div className={`${inner} justify-between gap-6`}>
         <div className="flex items-end justify-between gap-8 max-lg:flex-col max-lg:items-start"><h2 id={id} className={huge}>{h}</h2><p className={lead}>{text}</p></div>
         <ul className="flex flex-1 items-center justify-center max-md:flex-col">
-          {items.map((item, i) => <li key={item[0]} className={`flex aspect-square w-[min(37%,60svh)] flex-col items-center justify-center rounded-full p-[clamp(28px,4.4vw,80px)] text-center mix-blend-screen max-md:w-[82%] ${ink} ${accents[i]} ${i ? '-ml-[5%] max-md:-mt-[9%] max-md:ml-0' : ''} ${tone === 'light' ? 'mix-blend-multiply!' : ''}`}><Item of={item} /></li>)}
+          {items.map((item, i) => <li key={item[0]} className={`flex aspect-square w-[min(37%,60svh)] flex-col items-center justify-center rounded-full p-[clamp(28px,4.4vw,80px)] text-center mix-blend-screen max-md:w-[82%] ${ink} ${accents[i]} ${i ? '-ml-[5%] max-md:-mt-[9%] max-md:ml-0' : ''} ${tone === 'light' ? 'mix-blend-multiply!' : ''}`}><Item of={item} className="max-w-[18em]" /></li>)}
         </ul>
       </div>
     </Section>
@@ -33,7 +33,7 @@ export function Lines({ id, tone, h, lead: text, items }) {
     <Section id={id} tone={tone}>
       <div className={`${inner} justify-between gap-8`}>
         <div className="flex justify-between gap-8 max-lg:flex-col max-lg:gap-3"><h2 id={id} className={`${name} max-w-[22ch]`}>{h}</h2><p className={lead}>{text}</p></div>
-        <ul>{items.map(([title, line]) => <li key={title} className="flex items-baseline justify-between gap-8 border-t border-current/25 py-[clamp(10px,2svh,22px)] max-lg:flex-col max-lg:gap-1"><h3 className={`${face} text-[clamp(40px,min(8vw,13svh),136px)] leading-[.98]`}>{title}</h3><p className={`${small} w-[24ch] shrink-0`}>{line}</p></li>)}</ul>
+        <ul>{items.map(([title, line]) => <li key={title} className="flex items-baseline justify-between gap-8 border-t border-current/25 py-[clamp(10px,2svh,22px)] max-lg:flex-col max-lg:gap-1"><h3 className={`${face} text-[clamp(40px,min(8vw,12.4svh),136px)] leading-[.98]`}>{title}</h3><p className={`${small} w-[30ch] shrink-0 max-lg:w-auto`}>{line}</p></li>)}</ul>
       </div>
     </Section>
   );
@@ -90,18 +90,6 @@ export function Month({ id, tone, h, lead: text, jobs }) {
         <ol className="grid grid-cols-5 gap-[clamp(4px,.6vw,10px)]" aria-label="Example month, twenty working days">
           {Array.from({ length: 20 }, (_, day) => { const job = jobs.findIndex(([, days]) => days.includes(day + 1)); return <li key={day} className={`flex min-h-[64px] flex-col justify-between rounded-[clamp(10px,1.1vw,18px)] p-[clamp(8px,1vw,16px)] ${job < 0 ? 'bg-(--pm-panel)' : `${accents[job]} ${ink}`}`}><span className="text-[clamp(15px,1.8vw,28px)] font-semibold">{day + 1}</span><span className="text-[13px] leading-tight max-md:sr-only">{job < 0 ? '' : jobs[job][0]}</span></li>; })}
         </ol>
-      </div>
-    </Section>
-  );
-}
-
-/** Questions in two loose columns, already answered. */
-export function OpenAnswers({ id, tone, h, items }) {
-  return (
-    <Section id={id} tone={tone}>
-      <div className={`${inner} gap-[clamp(20px,5svh,60px)]`}>
-        <h2 id={id} className={`${huge} max-w-[14ch]`}>{h}</h2>
-        <dl className="columns-2 gap-[clamp(24px,6vw,110px)] max-md:columns-1">{items.map(([q, a]) => <div key={q} className="mb-[clamp(20px,4.4svh,48px)] break-inside-avoid"><dt className={name}>{q}</dt><dd className={`${body} mt-3 max-w-[52ch] text-[clamp(15px,1.15vw,18px)]!`}>{a}</dd></div>)}</dl>
       </div>
     </Section>
   );

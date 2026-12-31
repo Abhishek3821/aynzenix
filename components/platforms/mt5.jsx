@@ -6,24 +6,24 @@ export function Hero() {
     <Screen id="mt5-heading" tone="dark" className="hero bg-black!">
       <div className={`${inner} ${gap} grid grid-cols-[1.5fr_1fr] grid-rows-[2.2fr_1fr] max-lg:grid-cols-2 max-lg:grid-rows-[auto_1fr_auto]`}>
         <div className={`${tile} flex flex-col justify-between gap-5 bg-white text-black max-lg:col-span-2`}>
-          <h1 id="mt5-heading" className="text-[clamp(38px,min(6.7vw,12svh),124px)] leading-[.94] font-black tracking-[-.065em]">The platform traders already know.</h1>
+          <h1 id="mt5-heading" className="text-[clamp(38px,min(6.7vw,12svh),124px)] leading-[.94] font-black tracking-[-.065em]">MT5 Platform for Brokers</h1>
           <div className="flex flex-wrap items-end justify-between gap-5">
-            <p className="max-w-[46ch] text-[clamp(14px,1.15vw,18px)] leading-[1.55] text-[#4a4752]">MetaTrader 5 brings currencies, stocks and futures into one terminal. We help brokers open their doors with it.</p>
+            <p className="max-w-[46ch] text-[clamp(14px,1.15vw,18px)] leading-[1.55] text-[#4a4752]">Give clients an MT5 platform for brokers that handles forex and beyond. Aynzenix plans, configures and supports your launch.</p>
             <a className={`${primary} bg-black! hover:bg-(--brand-primary)!`} href="/contact">Discuss MT5</a>
           </div>
         </div>
         <div className={`${tile} flex items-end`}>
           <Photo name="mt5-hero" alt="A laptop with floating profile cards in a rose-coloured studio" eager className="object-[50%_25%]" />
           <div className="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-[#4a1a1a] to-transparent" />
-          <p className="relative text-[clamp(20px,2.4vw,42px)] leading-[1.05] font-bold tracking-[-.04em]">Familiar from day one.</p>
+          <p className="relative text-[clamp(20px,2.4vw,42px)] leading-[1.05] font-bold tracking-[-.04em]">Recognised at first login</p>
         </div>
         <div className={`${tile} flex items-center gap-[clamp(14px,2.4vw,44px)] bg-[#f0b4aa] text-black max-lg:order-last max-lg:col-span-2`}>
           <div className="relative h-full min-h-[84px] w-[30%] shrink-0 overflow-hidden rounded-[18px]"><Photo name="mt5-support" alt="A white headset on a yellow background" className="object-[50%_38%]" /></div>
-          <div><p className="text-[clamp(20px,2.3vw,40px)] leading-[1.05] font-black tracking-[-.045em]">Setup and support, side by side</p><p className="mt-2 text-[clamp(13px,1.05vw,16px)] text-[#4b2a26]">The same team before and after launch.</p></div>
+          <div><p className="text-[clamp(20px,2.3vw,40px)] leading-[1.05] font-black tracking-[-.045em]">Build and backup together</p><p className="mt-2 text-[clamp(13px,1.05vw,16px)] text-[#4b2a26]">We configure servers, bridges and plugins, then stay within reach.</p></div>
         </div>
         <div className={`${tile} flex flex-col justify-center gap-3 bg-[#d8ff70] text-black`}>
-          <p className="text-[clamp(20px,2.1vw,36px)] leading-[1.05] font-black tracking-[-.045em]">Desktop, web and mobile</p>
-          <p className="text-[clamp(13px,1.05vw,16px)] leading-[1.45] text-[#3b4715]">One account, whichever screen is closest.</p>
+          <p className="text-[clamp(20px,2.1vw,36px)] leading-[1.05] font-black tracking-[-.045em]">Every screen covered</p>
+          <p className="text-[clamp(13px,1.05vw,16px)] leading-[1.45] text-[#3b4715]">MT5 web and mobile trading for brokers, alongside desktop terminals.</p>
         </div>
       </div>
     </Screen>
@@ -31,17 +31,17 @@ export function Hero() {
 }
 
 const path = [
-  ['Plan', 'Agree which markets, account types and regions come first.', 'lg:order-1'],
-  ['Prepare', 'Arrange groups, symbols and branding with your team.', 'lg:order-2'],
-  ['Practise', 'Run the whole journey on demo accounts before anyone pays in.', 'lg:order-4'],
-  ['Open', 'Welcome the first clients while we watch alongside you.', 'lg:order-3'],
+  ['Map', 'Planning to start a brokerage with MT5? Define markets, clients and licensing first.', 'lg:order-1'],
+  ['Build', 'We arrange servers, symbols, client groups and the liquidity bridge.', 'lg:order-2'],
+  ['Rehearse', 'Your staff run demo trades and reports until surprises disappear.', 'lg:order-4'],
+  ['Launch', 'Switch on live accounts and welcome traders, with us on call.', 'lg:order-3'],
 ];
 
 export function Path() {
   return (
     <Screen id="mt5-path" tone="light" className="bg-[#e4f7fb]!">
       <div className={`${inner} gap-[clamp(14px,3.5svh,48px)]`}>
-        <h2 id="mt5-path" className={`${sans} max-w-[20ch]`}>A calm road to opening day.</h2>
+        <h2 id="mt5-path" className={`${sans} max-w-[20ch]`}>Your MT5 Broker Solution, Step By Step</h2>
         <div className="relative flex flex-1 flex-col">
           <svg className="absolute inset-0 h-full w-full max-lg:hidden" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M20 22H98V78H2" fill="none" stroke="#4a4560" strokeWidth="2" strokeDasharray="2 8" strokeLinecap="round" vectorEffect="non-scaling-stroke" /></svg>
           <ol className="relative grid flex-1 grid-cols-2 gap-x-[clamp(24px,6vw,110px)] gap-y-[clamp(12px,3svh,48px)] pr-[4vw] pl-[4vw] max-lg:grid-cols-1 max-lg:p-0">
@@ -62,9 +62,9 @@ export function Path() {
 }
 
 const teams = [
-  ['The dealing desk', 'Sees groups, conditions and exposure in the place they are used to.', 'Steady', 'mt5-startups', '#6f7dff', '#fff'],
-  ['Relationship managers', 'Know each client’s account and can answer without passing them around.', 'Personal', 'mt5-smes', '#c8f560', '#111'],
-  ['Management', 'Gets a clear view of the business, without learning a trading terminal.', 'Informed', 'mt5-enterprises', '#d5dcff', '#111'],
+  ['Dealing room', 'Watch exposure, review order flow and tune symbol settings before spreads or volumes catch anyone off guard.', 'Alert', 'mt5-startups', '#6f7dff', '#fff'],
+  ['Client managers', 'Check account activity, notice stalled traders and follow up while a conversation can still help them.', 'Attentive', 'mt5-smes', '#c8f560', '#111'],
+  ['Leadership', 'Study volumes, revenue and risk summaries, then decide where next quarter’s effort should go.', 'Clear-sighted', 'mt5-enterprises', '#d5dcff', '#111'],
 ];
 
 export function Teams() {
@@ -72,8 +72,8 @@ export function Teams() {
     <Screen id="mt5-teams" tone="dark">
       <div className={`${inner} grid grid-cols-[1fr_2.5fr] gap-[clamp(16px,3vw,52px)] max-lg:flex`}>
         <div className="flex flex-col justify-between gap-4">
-          <h2 id="mt5-teams" className={sans}>One platform. Three working days.</h2>
-          <p className={lead}>MT5 looks different depending on where you sit. We set it up for each chair in the office.</p>
+          <h2 id="mt5-teams" className={sans}>MetaTrader 5 for Brokers: Three Desks</h2>
+          <p className={lead}>Each team meets MT5 differently, so permissions, reports and alerts should suit the job in front of them.</p>
         </div>
         <ul className={`${swipe} ${gap} flex-1 md:grid md:grid-cols-3`}>
           {teams.map(([name, text, tag, image, colour, ink]) => (
@@ -95,15 +95,15 @@ export function Everyday() {
   const photo = 'relative min-h-0 overflow-hidden rounded-[8px]';
   return (
     <Screen id="mt5-everyday" tone="light" className="bg-white!">
-      <div className={`${inner} grid grid-cols-12 grid-rows-12 gap-[clamp(8px,1vw,18px)] max-lg:grid-cols-6 max-lg:grid-rows-[auto_repeat(6,1fr)]`}>
+      <div className={`${inner} grid grid-cols-12 grid-rows-12 gap-[clamp(8px,1vw,18px)] max-lg:grid-cols-6 max-lg:grid-rows-[auto_repeat(6,1fr)_auto]`}>
         <div className="col-span-6 row-span-6 lg:col-start-1 lg:row-start-1 flex flex-col justify-center pr-[2vw] max-lg:col-span-6 max-lg:row-span-1 max-lg:pb-3">
-          <h2 id="mt5-everyday" className="text-[clamp(24px,min(3.3vw,6svh),58px)] leading-[1.16] font-normal tracking-[-.04em] text-balance">Trade by hand. Let an Expert Advisor work. Hold a position, or hedge it. MT5 leaves the choice to your client.</h2>
+          <h2 id="mt5-everyday" className="text-[clamp(24px,min(3.3vw,6svh),58px)] leading-[1.16] font-normal tracking-[-.04em] text-balance">MT5 trading platform freedom: click orders manually, automate with Expert Advisors, net positions or hedge them, as each client prefers.</h2>
         </div>
         <div className={`${photo} col-span-3 row-span-8 lg:col-start-7 lg:row-start-1 max-lg:col-span-3 max-lg:row-span-4`}><Photo name="mt5-testing" alt="Two colleagues comparing a phone and a tablet" /></div>
         <div className={`${photo} col-span-3 row-span-6 lg:col-start-10 lg:row-start-2 max-lg:col-span-3 max-lg:row-span-2`}><Photo name="mt5-hr-operations" alt="A woman thinking at her desk" className="object-[50%_25%]" /></div>
         <div className={`${photo} col-span-3 row-span-6 lg:col-start-1 lg:row-start-7 max-lg:col-span-3 max-lg:row-span-2`}><Photo name="mt5-discovery" alt="Two colleagues working through printed plans" /></div>
         <div className={`${photo} col-span-3 row-span-4 lg:col-start-4 lg:row-start-7 max-lg:col-span-6 max-lg:row-span-2`}><Photo name="mt5-team" alt="Three colleagues around a laptop" className="object-[50%_35%]" /></div>
-        <p className={`${body} col-span-6 row-span-4 lg:col-start-7 lg:row-start-9 self-end lg:pl-4 lg:text-[clamp(15px,1.3vw,21px)]! max-lg:hidden`}>Both netting and hedging accounts are supported, and automated strategies are written in MQL5, a language many traders already use.</p>
+        <p className={`${body} col-span-6 row-span-4 lg:col-start-7 lg:row-start-9 self-end lg:pl-4 lg:text-[clamp(15px,1.3vw,21px)]! max-lg:row-span-1`}>Depth of market, pending order types and a strategy tester let active traders refine ideas before risking real money.</p>
       </div>
     </Screen>
   );
@@ -116,18 +116,18 @@ export function Safety() {
     <Screen id="mt5-safety" tone="dark" className="bg-[#0a1622]!">
       <div className={`${inner} grid grid-cols-[1.1fr_1.3fr_.8fr] grid-rows-2 ${gap} max-lg:grid-cols-2 max-lg:grid-rows-[auto_1.5fr_1fr]`}>
         <div className="row-span-2 flex flex-col justify-between gap-4 pr-4 max-lg:col-span-2 max-lg:row-span-1">
-          <h2 id="mt5-safety" className={sans}>Safe hands behind a familiar screen.</h2>
+          <h2 id="mt5-safety" className={sans}>MetaTrader 5 White Label, Guarded</h2>
           <div>
-            <p className={lead}>Clients see a terminal. Behind it sit access rules, backups and people who know what to do on a difficult day.</p>
+            <p className={lead}>Your brand rests on infrastructure that demands discipline. We agree who may touch what, and how changes happen.</p>
             <a className={`${primary} mt-6 max-lg:hidden`} href="/contact">Ask about our setup</a>
           </div>
         </div>
         <div className="relative row-span-2 min-h-0 overflow-hidden rounded-[28px] max-lg:col-span-2 max-lg:row-span-1">
           <Photo name="mt5-security" alt="A glass shield with a padlock beside stacks of clear blocks" className="object-[50%_25%]" />
-          <div className="absolute right-4 bottom-4 left-4 rounded-[20px] bg-white p-[clamp(14px,1.6vw,28px)] text-(--brand-ink)"><h3 className={name}>Access by role</h3><p className="mt-1.5 text-[clamp(13px,1.05vw,16px)] leading-[1.5] text-[#55525f]">Each person can reach what their job needs, and no more.</p></div>
+          <div className="absolute right-4 bottom-4 left-4 rounded-[20px] bg-white p-[clamp(14px,1.6vw,28px)] text-(--brand-ink)"><h3 className={name}>Rights by duty</h3><p className="mt-1.5 text-[clamp(13px,1.05vw,16px)] leading-[1.5] text-[#55525f]">Staff receive only what their work requires.</p></div>
         </div>
-        <div className={`${side} bg-[#c9f57a]`}><h3 className={name}>Changes with care</h3><p className="text-[clamp(13px,1.05vw,16px)] leading-[1.5]">New settings are tried on demo first.</p></div>
-        <div className={`${side} bg-[#c3d5ff]`}><h3 className={name}>Someone to call</h3><p className="text-[clamp(13px,1.05vw,16px)] leading-[1.5]">A named contact who knows your setup.</p></div>
+        <div className={`${side} bg-[#c9f57a]`}><h3 className={name}>Tested updates</h3><p className="text-[clamp(13px,1.05vw,16px)] leading-[1.5]">Configuration changes pass demo checks before going live.</p></div>
+        <div className={`${side} bg-[#c3d5ff]`}><h3 className={name}>Humans nearby</h3><p className="text-[clamp(13px,1.05vw,16px)] leading-[1.5]">Escalate server or bridge trouble to our team.</p></div>
       </div>
     </Screen>
   );
@@ -144,11 +144,11 @@ export function Closing() {
           <span className="absolute bottom-0 left-0 font-[Georgia,serif] text-[clamp(72px,11vw,210px)] leading-[.8] tracking-[-.1em] text-[#17120f]" aria-hidden="true">MT5</span>
         </div>
         <div className="flex flex-col justify-center">
-          <h2 id="mt5-closing" className={`${serif} text-[clamp(34px,min(5.2vw,10svh),92px)]!`}>Known. Trusted. Now yours.</h2>
-          <p className={`${lead} mt-5`}>Moving to MT5, or starting with it? Bring your questions and we will talk through licensing, setup and what your team needs to learn.</p>
+          <h2 id="mt5-closing" className={`${serif} text-[clamp(34px,min(5.2vw,10svh),92px)]!`}>Your brand, Your MT5</h2>
+          <p className={`${lead} mt-5`}>An MT5 white label for forex brokers suits lean teams. Compare MT5 main label vs white label, or ask about grey label MT5.</p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <a className={primary} href="/contact">Plan your MT5 setup</a>
-            <a className={secondary} href="/products/mam">See MAM accounts</a>
+            <a className={primary} href="/contact">Map your MT5 launch</a>
+            <a className={secondary} href="/products/mam">Explore MAM tools</a>
           </div>
         </div>
       </div>

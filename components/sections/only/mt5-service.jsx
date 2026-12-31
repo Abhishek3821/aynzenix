@@ -26,11 +26,11 @@ export function Swing({ id, tone, h, items, imgs }) {
 }
 
 /** Six hexagons in a comb. */
-export function Honeycomb({ id, tone, h, items }) {
+export function Honeycomb({ id, tone, h, lead: text, items }) {
   return (
     <Section id={id} tone={tone}>
       <div className={`${inner} grid grid-cols-[.72fr_1.6fr] items-center gap-6 max-lg:grid-cols-1`}>
-        <h2 id={id} className={huge}>{h}</h2>
+        <div><h2 id={id} className={huge}>{h}</h2><p className={`${lead} mt-5`}>{text}</p></div>
         <ul className="grid grid-cols-7 gap-x-[1.2%] max-md:grid-cols-4">{items.map((item, i) => <li key={item[0]} className={`${accents[i % 4]} ${ink} col-span-2 flex aspect-[1/1.12] flex-col items-center justify-center px-[13%] text-center [clip-path:polygon(50%_0,100%_25%,100%_75%,50%_100%,0_75%,0_25%)] ${i === 3 ? 'md:col-start-2' : ''} ${i > 2 ? 'md:-mt-[24%]' : ''} max-md:mb-2`}><Item of={item} size={`${face} text-[clamp(17px,1.9vw,32px)] leading-none`} /></li>)}</ul>
       </div>
     </Section>
@@ -59,7 +59,7 @@ export function Inline({ id, tone, h, items, img }) {
   return (
     <Section id={id} tone={tone}>
       <div className={`${inner} justify-center gap-[clamp(30px,8svh,96px)]`}>
-        <h2 id={id} className={`${face} text-center text-[clamp(44px,min(8.4vw,15svh),160px)] leading-[1.04]`}>{words.slice(0, mid).join(' ')} {photo('object-left', 'rounded-full')} {words.slice(mid).join(' ')} {photo('object-right', 'rounded-[.16em]')}</h2>
+        <h2 id={id} className={`${face} text-center text-[max(36px,calc(clamp(44px,min(8.4vw,15svh),160px)*var(--fit,1)))] leading-[1.04]`}>{words.slice(0, mid).join(' ')} {photo('object-left', 'rounded-full')} {words.slice(mid).join(' ')} {photo('object-right', 'rounded-[.16em]')}</h2>
         <ul className="mx-auto flex w-full max-w-[1200px] justify-between gap-8 text-center max-md:flex-col">{items.map(item => <li key={item[0]} className="flex-1"><Item of={item} /></li>)}</ul>
       </div>
     </Section>
@@ -76,18 +76,6 @@ export function DayBar({ id, tone, h, lead: text, bands }) {
           <ol className="flex h-[clamp(200px,42svh,420px)] gap-1 max-md:h-auto max-md:flex-col">{bands.map(([title, line, hours], i) => <li key={title} style={{ flex: hours }} className={`${accents[i % 4]} ${ink} flex min-w-0 flex-col justify-between gap-4 p-[clamp(12px,1.4vw,24px)] first:rounded-l-[28px] last:rounded-r-[28px] max-md:rounded-xl!`}><span className="text-[14px] font-semibold">{hours} hours</span><Item of={[title, line]} /></li>)}</ol>
           <p className="mt-3 flex justify-between text-[14px] tabular-nums max-md:hidden" aria-hidden="true">{['00', '06', '12', '18', '24'].map(t => <span key={t}>{t}:00</span>)}</p>
         </div>
-      </div>
-    </Section>
-  );
-}
-
-/** Questions that open next to a tall photo. */
-export function AskBeside({ id, tone, h, items, img, alt }) {
-  return (
-    <Section id={id} tone={tone}>
-      <div className={`${inner} grid grid-cols-[.62fr_1fr] gap-[clamp(20px,4.6vw,84px)] max-lg:grid-cols-1`}>
-        <div className="relative min-h-[200px] overflow-hidden rounded-[clamp(20px,2.4vw,38px)] rounded-tl-[clamp(90px,14vw,240px)]"><Pic src={img} alt={alt} /></div>
-        <div className="flex flex-col justify-center gap-[clamp(18px,4svh,44px)]"><h2 id={id} className={head}>{h}</h2><div className="grid gap-2.5">{items.map(([q, a], i) => <details key={q} name={id} open={i === 0} className={`rounded-2xl bg-(--pm-panel) px-[clamp(16px,2vw,32px)] open:bg-(--c1) open:text-[#16131f]`}><summary className={`${name} cursor-pointer list-none py-[clamp(14px,2.2svh,22px)] [&::-webkit-details-marker]:hidden`}>{q}</summary><p className={`${small} max-w-[58ch] pb-5`}>{a}</p></details>)}</div></div>
       </div>
     </Section>
   );

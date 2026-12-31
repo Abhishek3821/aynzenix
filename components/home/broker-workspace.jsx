@@ -83,20 +83,19 @@ function Level({ price, label, color, ink, view }) {
   );
 }
 
-const lift = '[transition:transform_.8s_cubic-bezier(.2,.8,.2,1)] motion-reduce:[transition:none]';
 const field = 'flex items-center justify-between rounded-[10px] bg-[#0f0d1e] px-3 py-2.5 text-[14px]';
 
 export function Terminal() {
   return (
-    <div className="flex h-full flex-col gap-2 rounded-[24px] border border-[#ffffff1f] bg-[#0c0a18] p-2 text-white [box-shadow:0_50px_90px_-20px_#2b1564a6,0_0_0_1px_#0c0a18] [transform-style:preserve-3d]">
-      <div className={`${panel} ${lift} flex h-14 shrink-0 items-center gap-5 px-4 group-data-[view=design]/stage:[transform:translateZ(60px)_translateY(-10px)]`}>
+    <div className="flex h-full flex-col gap-2 rounded-[24px] border border-[#ffffff1f] bg-[#0c0a18] p-2 text-white [box-shadow:0_50px_90px_-20px_#2b1564a6,0_0_0_1px_#0c0a18]">
+      <div className={`${panel} flex h-14 shrink-0 items-center gap-5 px-4`}>
         <img src="/images/aynzenixLogo2-BY5WS16M.webp" alt="" width="1024" height="1024" className="size-10 shrink-0 object-contain" loading="lazy" decoding="async" />
         <b className="text-[17px] font-semibold whitespace-nowrap">BTC/USD</b>
         <span className="text-[17px] font-semibold tabular-nums">67,432 <span className={`ml-1 text-[14px] ${up}`}>+1.82%</span></span>
         <span className="ml-auto flex gap-1 text-[14px] max-lg:hidden">{['15m', '1h', '4h', '1d'].map(item => <span key={item} className={`rounded-[8px] px-3 py-1.5 ${item === '1h' ? 'bg-[#7543d6] font-semibold' : quiet}`}>{item}</span>)}</span>
       </div>
-      <div className="flex min-h-0 flex-1 gap-2 [transform-style:preserve-3d]">
-        <div className={`${panel} ${lift} w-[230px] shrink-0 overflow-hidden p-2 group-data-[view=design]/stage:[transform:translateZ(75px)_translateX(-12px)_translateY(14px)] max-xl:hidden`}>
+      <div className="flex min-h-0 flex-1 gap-2">
+        <div className={`${panel} w-[230px] shrink-0 overflow-hidden p-2 max-xl:hidden`}>
           <span className="block px-2.5 pt-2 pb-2 text-[15px] font-semibold">Markets</span>
           {markets.map(([pair, price, change, spark]) => (
             <div key={pair} className={`grid grid-cols-[1fr_auto] items-center gap-x-2 rounded-[11px] px-2.5 py-2 ${pair === 'BTC/USD' ? 'bg-[#7543d64d]' : ''}`}>
@@ -106,8 +105,8 @@ export function Terminal() {
             </div>
           ))}
         </div>
-        <div className={`${panel} ${lift} flex min-w-0 flex-1 flex-col overflow-hidden group-data-[view=design]/stage:[transform:translateZ(30px)]`}><Chart /></div>
-        <div className={`${panel} ${lift} flex w-[232px] shrink-0 flex-col gap-2 overflow-hidden p-3 group-data-[view=design]/stage:[transform:translateZ(75px)_translateX(12px)_translateY(14px)] max-lg:hidden`}>
+        <div className={`${panel} flex min-w-0 flex-1 flex-col overflow-hidden`}><Chart /></div>
+        <div className={`${panel} flex w-[232px] shrink-0 flex-col gap-2 overflow-hidden p-3 max-lg:hidden`}>
           <span className="grid grid-cols-2 gap-1 rounded-[11px] bg-[#0f0d1e] p-1 text-center text-[15px] font-semibold"><span className="rounded-[8px] bg-[#2fc9b2] py-2 text-[#06251f]">Buy</span><span className={`py-2 ${quiet}`}>Sell</span></span>
           {[['Amount', '0.05 BTC'], ['Price', '67,432'], ['Take profit', '68,000'], ['Stop loss', '66,700']].map(([label, value]) => <span key={label} className={field}><span className={quiet}>{label}</span><b className="font-semibold tabular-nums">{value}</b></span>)}
           <span className={`${field} mt-auto [@media(max-height:780px)]:hidden`}><span className={quiet}>Order value</span><b className="font-semibold tabular-nums">$3,371.60</b></span>

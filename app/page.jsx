@@ -10,6 +10,8 @@ import HomeMotion from '../components/home/motion';
 import PlatformGallery from '../components/home/platform-gallery';
 import Project from '../components/home/project';
 import Recurring from '../components/home/recurring';
+import Faq from '../components/faq';
+import { home } from '../components/faq-content';
 import SiteFrame from '../components/site-frame';
 
 export const metadata = { title: 'Aynzenix' };
@@ -22,15 +24,16 @@ export default function HomePage() {
       <main id="home" className="overflow-x-clip [&.scroll-stack]:relative [&.scroll-stack]:isolate">
         <Hero />
         <Recurring />
+        <AcademySection />
+        <GlobalMarkets />
+        <CourseSection />
         <Companion />
         <Broker />
-        <Project />
-        <GlobalMarkets />
         <PlatformGallery />
-        <AcademySection />
-        <CourseSection />
         <CaseSection />
         <EditorialSection />
+        <Project />
+        <Faq id="home-faq" title="Frequently Asked Questions" items={home} layout="rail" className="relative z-2" />
         <HomeMotion />
       </main>
     </SiteFrame>

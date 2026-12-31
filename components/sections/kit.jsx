@@ -17,9 +17,10 @@ export const name = `${face} text-[clamp(18px,min(2.3vw,4.6svh),42px)] leading-[
 export const small = 'text-[clamp(15px,min(1.25vw,2.5svh),20px)] leading-[1.45]';
 export const gap = 'gap-[clamp(8px,1vw,16px)]';
 
-export function Section({ id, tone, className = '', children }) {
+/** `fit` scales the `huge` headings of one section when its text is long. */
+export function Section({ id, tone, className = '', fit, children }) {
   const look = tone === 'dark' ? `${dark} bg-(--pd,var(--brand-background))!` : `${light} bg-(--pl,var(--brand-paper))!`;
-  return <section className={`${screen} isolate ${look} ${className}`} aria-labelledby={id}>{children}</section>;
+  return <section className={`${screen} isolate ${look} ${className}`} style={fit && { '--fit': fit }} aria-labelledby={id}>{children}</section>;
 }
 
 /** A title with one line under it. */
@@ -73,7 +74,7 @@ export function Poster({ id, tone, h, lead: text, actions, img, alt, at = '' }) 
       <Pic src={img} alt={alt} eager className={`-z-10 ${at}`} />
       <div className="absolute inset-0 -z-10 bg-linear-to-t from-(--pd) from-12% via-[color-mix(in_srgb,var(--pd)_45%,transparent)] to-[color-mix(in_srgb,var(--pd)_35%,transparent)]" />
       <div className={`${inner} flex-row! items-end justify-between gap-[clamp(20px,4vw,72px)] max-lg:flex-col! max-lg:items-start max-lg:justify-end max-lg:gap-5`}>
-        <h1 id={id} className={`${face} max-w-[7.2em] text-[clamp(50px,min(10.8vw,23svh),220px)] leading-[.88] text-white`}>{h}</h1>
+        <h1 id={id} className={`${face} max-w-[7.2em] text-[max(38px,calc(clamp(50px,min(10.8vw,23svh),220px)*var(--fit,1)))] leading-[.92] text-white`}>{h}</h1>
         <div className="max-w-[380px] pb-[2svh] max-lg:max-w-none">
           {text && <p className={`${lead} text-white!`}>{text}</p>}
           <Actions actions={actions} onPhoto className="mt-5" />
@@ -248,13 +249,15 @@ export function Corners({ id, tone, h, lead: text, items }) {
 }
 
 /** Four steps in order, each on its own large numeral. */
-export function Numerals({ id, tone, h, items }) {
+export function Numerals({ id, tone, h, lead: text, note, items }) {
   const drop = ['', 'lg:mt-[5svh]', 'lg:mt-[10svh]', 'lg:mt-[15svh]'];
   return (
     <Section id={id} tone={tone}>
       <div className={`${inner} gap-[clamp(10px,2svh,20px)]`}>
-        <h2 id={id} className={`${head} max-w-[20ch] lg:absolute lg:right-0 lg:left-[27%] lg:z-10 lg:max-w-none lg:text-right`}>{h}</h2>
-        <ol className={`grid flex-1 grid-cols-4 ${gap} max-lg:grid-cols-2 max-lg:grid-rows-2 lg:pt-[7svh]`}>
+        {text
+          ? <div className="flex items-end justify-between gap-8 max-lg:flex-col max-lg:items-start max-lg:gap-3"><h2 id={id} className={`${head} max-w-[18ch]`}>{h}</h2><p className={`${lead} max-w-[440px]`}>{text}</p></div>
+          : <h2 id={id} className={`${head} max-w-[20ch] lg:absolute lg:right-0 lg:left-[27%] lg:z-10 lg:max-w-none lg:text-right`}>{h}</h2>}
+        <ol className={`grid flex-1 grid-cols-4 ${gap} max-lg:grid-cols-2 max-lg:grid-rows-2 ${text ? '' : 'lg:pt-[7svh]'}`}>
           {items.map(([title, line], i) => (
             <li key={title} className={`${drop[i]} ${accents[i]} ${ink} relative flex min-w-0 flex-col justify-end overflow-hidden rounded-[clamp(18px,2vw,30px)] p-[clamp(14px,1.7vw,28px)]`}>
               <span className="absolute -top-[.12em] right-[.06em] font-[Impact,Haettenschweiler,sans-serif] text-[clamp(130px,min(19vw,38svh),350px)] leading-none text-white/65" aria-hidden="true">{i + 1}</span>
@@ -262,6 +265,7 @@ export function Numerals({ id, tone, h, items }) {
             </li>
           ))}
         </ol>
+        {note && <p className={body}>{note}</p>}
       </div>
     </Section>
   );

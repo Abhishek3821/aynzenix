@@ -2,7 +2,8 @@ import { accents, Actions, face, head, huge, ink, inner, Item, lead, name, Pic, 
 
 /** A list that grows louder, then quieter, down the middle of the screen. */
 export function Swell({ id, tone, h, lead: text, words, imgs }) {
-  const size = ['text-[clamp(26px,min(3.4vw,6svh),60px)] opacity-60', 'text-[clamp(38px,min(5.6vw,9svh),96px)] opacity-80', 'text-[clamp(56px,min(9vw,14.5svh),156px)]', 'text-[clamp(56px,min(9vw,14.5svh),156px)]', 'text-[clamp(38px,min(5.6vw,9svh),96px)] opacity-80', 'text-[clamp(26px,min(3.4vw,6svh),60px)] opacity-60'];
+  const [low, mid, loud] = ['text-[clamp(26px,min(3.4vw,6svh),60px)] opacity-60', 'text-[clamp(38px,min(5.6vw,9svh),96px)] opacity-80', 'text-[max(48px,calc(clamp(56px,min(9vw,14.5svh),156px)*var(--fit,1)))]'];
+  const size = [low, mid, loud, loud, mid, low];
   return (
     <Section id={id} tone={tone}>
       <div className={`${inner} grid grid-cols-[1fr_auto_1fr] items-center gap-6 max-lg:flex! max-lg:justify-between max-lg:text-center`}>
@@ -42,15 +43,15 @@ export function Pairs({ id, tone, h, items, imgs }) {
   );
 }
 
-/** Three promises written as comments in a cBot. */
+/** Three promises, set like the comments in a cBot. */
 export function Code({ id, tone, h, lead: text, items }) {
   return (
     <Section id={id} tone={tone}>
       <div className={`${inner} grid grid-cols-[.8fr_1.3fr] items-center gap-[clamp(20px,4.4vw,80px)] max-lg:grid-cols-1`}>
         <div><h2 id={id} className={head}>{h}</h2><p className={`${lead} mt-4`}>{text}</p></div>
         <div className="overflow-hidden rounded-[clamp(16px,1.6vw,26px)] bg-[#15101a] font-mono text-white shadow-[0_30px_70px_#0000003d]">
-          <p className="border-b border-white/15 px-6 py-4 text-[14px] text-white/75">Promises.cs</p>
-          <ol className="grid gap-[clamp(18px,4svh,42px)] p-[clamp(18px,2.6vw,46px)]">{items.map(([title, line], i) => <li key={title} className="grid grid-cols-[2ch_1fr] gap-[clamp(12px,2vw,30px)]"><span className="text-white/60" aria-hidden="true">{i * 4 + 1}</span><div><p className={`${small} text-white/75`}>{'// '}{line}</p><h3 className="mt-1.5 text-[clamp(18px,2vw,34px)] tracking-[-.03em]"><span className="text-(--c1)">keep</span> {title.replace(' ', '_')}<span className="text-(--c2)">();</span></h3></div></li>)}</ol>
+          <p className="border-b border-white/15 px-6 py-4 text-[14px] text-white/75">Commitments.cs</p>
+          <ol className="grid gap-[clamp(18px,4svh,42px)] p-[clamp(18px,2.6vw,46px)]">{items.map(([title, line], i) => <li key={title} className="grid grid-cols-[2ch_1fr] gap-[clamp(12px,2vw,30px)]"><span className="text-white/60" aria-hidden="true">{i * 4 + 1}</span><div><h3 className="text-[clamp(18px,2vw,34px)] tracking-[-.03em] text-(--c1)">{title}</h3><p className={`${small} mt-1.5 text-white/75`}><span aria-hidden="true">{'// '}</span>{line}</p></div></li>)}</ol>
         </div>
       </div>
     </Section>
@@ -99,7 +100,7 @@ export function Wedge({ id, tone, h, lead: text, actions, img }) {
   return (
     <Section id={id} tone={tone}>
       <div className={`${inner} justify-between gap-8`}>
-        <h2 id={id} className={`${face} relative flex flex-1 flex-col justify-center text-[clamp(84px,min(20vw,34svh),390px)] leading-[.84]`}><span>{h[0]}</span> <span className="text-right">{h[1]}</span><span className="absolute top-[4%] right-[4%] aspect-square h-[min(44%,24vw)] overflow-hidden rounded-full max-md:top-[14%] max-md:h-[26vw]" aria-hidden="true"><Pic src={img} /></span></h2>
+        <h2 id={id} className={`${face} relative flex flex-1 flex-col justify-center text-[max(56px,calc(clamp(84px,min(20vw,34svh),390px)*var(--fit,1)))] leading-[.84]`}><span>{h[0]}</span> <span className="text-right">{h[1]}</span><span className="absolute top-[4%] right-[4%] aspect-square h-[min(44%,24vw)] overflow-hidden rounded-full max-md:top-[14%] max-md:h-[26vw]" aria-hidden="true"><Pic src={img} /></span></h2>
         <div className="flex items-end justify-between gap-6 max-lg:flex-col max-lg:items-start"><p className={lead}>{text}</p><Actions actions={actions} /></div>
       </div>
     </Section>

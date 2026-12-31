@@ -1,4 +1,5 @@
 import siteMap from '../../site-map.cjs';
+import { policies } from '../legal/policies';
 
 const { groups } = siteMap;
 const names = { turnkey: 'Turnkey', products: 'Products', platforms: 'Platforms', services: 'Services', company: 'Company' };
@@ -27,16 +28,6 @@ const notices = [
   ['AML & Sanctions Compliance', 'The Aynzenix group maintains strict compliance with international Anti-Money Laundering (AML) and Counter-Terrorist Financing (CTF) regulations. The company reserves the right to decline services or terminate business relationships with individuals, entities, or jurisdictions subject to international sanctions or regulatory restrictions.'],
   ['Risk Disclosure', 'Trading in financial instruments including Forex, CFDs, derivatives, and leveraged financial products carries a high level of risk and may not be suitable for all investors. The value of investments may increase or decrease and investors may lose all or part of their invested capital. In leveraged trading, losses may exceed the initial invested amount.', 'Clients should ensure they fully understand the risks involved before engaging in trading activities.'],
   ['Intellectual Property', 'All trademarks, logos, and brand names appearing on this website are the property of their respective owners. Any reference to third-party trademarks is used strictly for identification purposes and does not imply endorsement or affiliation unless explicitly stated.'],
-];
-
-// Only the privacy policy has a page here so far. The others are still on the current public website.
-const policies = [
-  ['Terms & Conditions', 'https://www.aynzenix.com/terms-and-conditions'],
-  ['Privacy Policy', '/privacy-policy'],
-  ['AML & KYC Policy', 'https://www.aynzenix.com/aml-and-kyc-policy'],
-  ['Risk Disclosure', 'https://www.aynzenix.com/risk-disclosure'],
-  ['Cookie Policy', 'https://www.aynzenix.com/cookie-policy'],
-  ['Regulatory Information', 'https://www.aynzenix.com/regulatory-information'],
 ];
 
 const quiet = 'text-[#cbc6d9] underline-offset-4 transition-colors duration-200 hover:text-white hover:underline motion-reduce:transition-none';

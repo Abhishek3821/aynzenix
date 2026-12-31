@@ -1,6 +1,7 @@
 import VertexHero from '../../../components/platform-heroes/vertex';
 import { Stages, Toolkit, Confidence, Places, Closing } from '../../../components/platforms/vertex';
 import Extra from '../../../components/sections/only/vertex';
+import { Ticket } from '../../../components/sections/kit';
 import { PlatformPage } from '../../../components/platforms/shared';
 
 export const metadata = { title: 'VertexFX | Aynzenix' };
@@ -15,6 +16,9 @@ export default function Page() {
       <Places />
       <Extra />
       <Closing />
+      <div className="contents" style={{ '--fit': 0.78 }}>
+        <Ticket id="vertex-start" tone="dark" h="Share the project you wish to start." lead="Whether a broker, a trading venue or one gap, tell us and we will map out the technology." actions={[['/contact', 'Contact Us']]} img="cloud-valley" />
+      </div>
     </PlatformPage>
   );
 }

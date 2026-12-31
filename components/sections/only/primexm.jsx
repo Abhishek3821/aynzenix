@@ -1,13 +1,13 @@
 import { accents, Actions, face, head, huge, ink, inner, Item, lead, name, Pic, Section, small } from '../kit';
 
 /** The heading runs up the left edge like a sign beside the track. */
-export function Trackside({ id, tone, h, items, img }) {
-  const [first, ...rest] = h.split('. ');
+export function Trackside({ id, tone, h, lead: text, items, img }) {
+  const [first, ...rest] = h.split(': ');
   return (
     <Section id={id} tone={tone}>
       <div className={`${inner} grid grid-cols-[auto_1fr] gap-[clamp(18px,3vw,54px)] max-lg:flex!`}>
-        <h2 id={id} className={`${face} text-[clamp(36px,min(6vw,10.6svh),108px)] leading-[.98] lg:rotate-180 lg:[writing-mode:vertical-rl] lg:max-h-[78svh]`}>{first}. <span className="text-(--c1)">{rest.join('. ')}</span></h2>
-        <div className="flex flex-1 flex-col gap-6"><div className="relative min-h-[240px] flex-1 overflow-hidden rounded-[clamp(18px,2vw,32px)]"><Pic src={img} /></div><ul className="grid grid-cols-3 gap-[clamp(14px,2.4vw,44px)] max-md:grid-cols-1">{items.map(item => <li key={item[0]}><Item of={item} /></li>)}</ul></div>
+        <h2 id={id} className={`${face} text-[clamp(36px,min(6vw,10.6svh),108px)] leading-[.98] lg:rotate-180 lg:[writing-mode:vertical-rl] lg:max-h-[78svh]`}>{first}: <span className="text-(--c1)">{rest.join(': ')}</span></h2>
+        <div className="flex flex-1 flex-col gap-6"><p className={`${lead} max-w-[60ch]`}>{text}</p><div className="relative min-h-[240px] flex-1 overflow-hidden rounded-[clamp(18px,2vw,32px)]"><Pic src={img} /></div><ul className="grid grid-cols-3 gap-[clamp(14px,2.4vw,44px)] max-md:grid-cols-1">{items.map(item => <li key={item[0]}><Item of={item} /></li>)}</ul></div>
       </div>
     </Section>
   );
@@ -30,11 +30,11 @@ export function Lap({ id, tone, h, items }) {
 }
 
 /** Three units in a server rack, each with a photo window. */
-export function Rack({ id, tone, h, items, imgs }) {
+export function Rack({ id, tone, h, lead: text, items, imgs }) {
   return (
     <Section id={id} tone={tone}>
       <div className={`${inner} gap-[clamp(16px,3.6svh,40px)]`}>
-        <h2 id={id} className={head}>{h}</h2>
+        <div className="flex items-end justify-between gap-8 max-lg:flex-col max-lg:items-start max-lg:gap-3"><h2 id={id} className={`${head} max-w-[18ch]`}>{h}</h2><p className={lead}>{text}</p></div>
         <ul className="flex flex-1 flex-col gap-3 rounded-[clamp(18px,2vw,32px)] border-x-[clamp(12px,2vw,34px)] border-y-4 border-(--pd) bg-(--pd) p-2">{items.map((item, i) => <li key={item[0]} className={`grid flex-1 grid-cols-[auto_1fr_1.1fr] items-stretch gap-[clamp(14px,2.6vw,46px)] overflow-hidden rounded-xl ${accents[i]} ${ink} max-md:grid-cols-[auto_1fr]`}><span className="flex flex-col justify-center gap-2.5 pl-[clamp(14px,1.8vw,30px)]" aria-hidden="true">{[0, 1, 2].map(k => <i key={k} className={`size-3 rounded-full border border-[#16131f] ${k <= i ? 'bg-[#16131f]' : ''}`} />)}</span><Item of={item} className="self-center py-4 max-md:pr-4" size={`${face} text-[clamp(24px,3.2vw,54px)] leading-none`} /><span className="relative m-2 min-h-[90px] overflow-hidden rounded-lg max-md:hidden"><Pic src={imgs[i]} /></span></li>)}</ul>
       </div>
     </Section>
@@ -61,19 +61,7 @@ export function Weeks({ id, tone, h, lead: text, bars }) {
     <Section id={id} tone={tone}>
       <div className={`${inner} gap-[clamp(18px,4svh,48px)]`}>
         <div className="grid grid-cols-[1.4fr_1fr] items-end gap-6 max-lg:grid-cols-1"><h2 id={id} className={huge}>{h}</h2><p className={lead}>{text}</p></div>
-        <div className="flex flex-1 flex-col"><p className="grid grid-cols-6 pb-3 text-[14px]" aria-hidden="true">{[1, 2, 3, 4, 5, 6].map(w => <span key={w}>Week {w}</span>)}</p><ol className="grid flex-1 grid-cols-6 gap-y-2.5 bg-[linear-gradient(90deg,color-mix(in_srgb,currentColor_18%,transparent)_1px,transparent_1px)] bg-size-[calc(100%/6)_100%] py-2">{bars.map(([title, from, length], i) => <li key={title} className={`${start[from - 1]} ${span[length]} ${accents[i % 4]} ${ink} ${name} flex min-h-[54px] items-center rounded-full px-[clamp(14px,2vw,34px)] whitespace-nowrap max-md:text-[15px]!`}>{title}<span className="sr-only">: weeks {from} to {from + length - 1}</span></li>)}</ol></div>
-      </div>
-    </Section>
-  );
-}
-
-/** Plain questions down one side, answers across the fold. */
-export function Fold({ id, tone, h, items }) {
-  return (
-    <Section id={id} tone={tone}>
-      <div className={`${inner} gap-[clamp(18px,4svh,48px)]`}>
-        <h2 id={id} className={`${head} text-center`}>{h}</h2>
-        <dl className="grid flex-1 content-stretch overflow-hidden rounded-[clamp(20px,2.4vw,38px)]">{items.map(([q, a], i) => <div key={q} className={`grid grid-cols-2 max-md:grid-cols-1 ${i ? 'border-t-2 border-(--pl)' : ''}`}><dt className={`${name} ${accents[i % 4]} ${ink} flex items-center p-[clamp(16px,2.4vw,42px)]`}>{q}</dt><dd className={`${small} flex items-center bg-(--pm-panel) p-[clamp(16px,2.4vw,42px)]`}>{a}</dd></div>)}</dl>
+        <div className="flex flex-1 flex-col"><p className="grid grid-cols-6 pb-3 text-[14px]" aria-hidden="true">{[1, 2, 3, 4, 5, 6].map(w => <span key={w}>Week {w}</span>)}</p><ol className="grid flex-1 grid-cols-6 gap-y-2.5 bg-[linear-gradient(90deg,color-mix(in_srgb,currentColor_18%,transparent)_1px,transparent_1px)] bg-size-[calc(100%/6)_100%] py-2">{bars.map(([title, from, length], i) => <li key={title} className={`${start[from - 1]} ${span[length]} ${accents[i % 4]} ${ink} ${name} flex min-h-[54px] items-center rounded-full px-[clamp(14px,2vw,34px)] leading-tight! max-md:text-[14px]!`}>{title}<span className="sr-only">: weeks {from} to {from + length - 1}</span></li>)}</ol></div>
       </div>
     </Section>
   );

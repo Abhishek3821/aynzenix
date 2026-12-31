@@ -1,4 +1,6 @@
 const column = 'grid min-w-0 grid-rows-[1fr_1fr] gap-[clamp(14px,1.4vw,24px)] max-lg:gap-[15px] max-md:grid-cols-[1fr_1fr] max-md:grid-rows-[auto] max-md:gap-3 max-[23.1875rem]:grid-cols-[1fr]';
+const point = 'text-[clamp(22px,2vw,34px)] leading-[1.12] font-medium tracking-[-.035em] text-balance';
+const pointText = 'mt-2.5 text-[clamp(14px,1.05vw,17px)] leading-[1.55]';
 const lightCard = 'w-full rounded-[14px] border border-(--brand-border) bg-(--brand-paper) p-6 text-(--brand-ink) max-lg:p-[17px]';
 const labelRow = 'flex items-center justify-between gap-2.5';
 const labelTitle = 'text-[11px] font-semibold max-md:text-[9px]';
@@ -22,20 +24,18 @@ export default function CourseSection() {
   return (
     <section id="financial-future" aria-labelledby="course-heading" className="relative z-2 overflow-hidden px-[clamp(16px,1.5vw,28px)] pt-[65px] pb-[30px] text-(--brand-text) [background:radial-gradient(ellipse_at_15%_100%,#7543d61f,transparent_60%),linear-gradient(var(--brand-background),#181726)] max-lg:px-[18px] max-lg:pt-[50px] max-lg:pb-6 max-md:px-3.5 max-md:pt-[46px] max-md:pb-[23px] max-[23.1875rem]:px-4">
       <div data-reveal="rise" className="mx-auto max-w-[1600px] text-center">
-        <p className="mb-[22px] text-[9px] font-medium tracking-[2px] text-(--brand-violet) max-md:mb-[19px] max-md:text-[7px] max-md:tracking-[1.3px]">PERSPECTIVE. PURPOSE. POSSIBILITY.</p>
-        <h2 id="course-heading" className="text-[clamp(38px,5.1vw,84px)] leading-[1.06] font-semibold tracking-[-3.2px] text-balance max-lg:text-[61px] max-lg:tracking-[-2.8px] max-md:text-[clamp(32px,7.7vw,52px)] max-md:tracking-[-1.5px]">Charting a Course<br />Towards Financial <span className="text-[#d3c2ef]">Confidence.</span></h2>
-        <p className="mx-auto mt-6 max-w-[630px] text-[13px] leading-[1.8] text-pretty text-(--brand-muted-dark) max-md:mt-[21px] max-md:max-w-[440px] max-md:text-[12px] max-md:leading-[1.75]">Bring your goals into focus with a connected view of the markets.<br className="max-md:hidden" /> Explore the tools, build your knowledge, and take your next step.</p>
+        <p className="mb-[22px] text-[13px] font-medium tracking-[.12em] text-(--brand-violet) max-md:mb-[19px]">HOW WE WORK AT AYNZENIX</p>
+        <h2 id="course-heading" className="mx-auto max-w-[17em] text-[clamp(38px,4.6vw,78px)] leading-[1.06] font-semibold tracking-[-.045em] text-balance max-lg:text-[52px] max-md:text-[clamp(32px,7.7vw,52px)]">Brokerage technology provider <span className="text-[#d3c2ef]">for every stage</span></h2>
+        <p className="mx-auto mt-6 max-w-[630px] text-[clamp(16px,1.15vw,19px)] leading-[1.6] text-pretty text-(--brand-muted-dark) max-md:mt-[21px]">We shape end to end brokerage technology solutions and aim to be your turnkey brokerage technology partner.</p>
       </div>
 
       <div className="mx-auto mt-12 grid min-h-[clamp(620px,74svh,800px)] w-full grid-cols-[minmax(0,.95fr)_minmax(0,1.2fr)_minmax(0,.95fr)] items-stretch gap-[clamp(14px,1.4vw,24px)] max-lg:mt-[43px] max-lg:min-h-[570px] max-lg:gap-[15px] max-md:mt-[35px] max-md:min-h-0 max-md:grid-cols-[1fr] max-md:gap-[15px]">
-        <div className={`${column} max-md:row-[2]`}>
+        <div className={`${column} max-md:row-[1]`}>
           <article data-reveal="left" data-tilt className="relative flex flex-col rounded-[15px] border border-[#b899f521] bg-(--brand-surface) p-[27px] max-lg:p-[21px] max-md:px-[17px] max-md:py-5 max-[23.1875rem]:p-[25px]">
-            <span className="h-8 text-[67px] leading-none text-(--brand-violet) [font-family:Georgia,serif]" aria-hidden="true">“</span>
-            <h3 className="mt-5 text-[19px] leading-[1.35] font-medium tracking-[-.4px] max-lg:text-[17px] max-md:mt-[17px]">A clearer view.<br />A more considered approach.</h3>
-            <p className="mt-[15px] text-[12px] leading-[1.8] text-(--brand-muted-dark) max-lg:text-[11px] max-md:text-[10px] max-[23.1875rem]:text-[12px]">We bring trading tools, market perspectives, and learning together—so every next step starts with a bigger picture.</p>
-            <div className="mt-auto flex items-center gap-2.5 pt-[30px] text-[11px] text-[#e1e6da] max-md:gap-[7px] max-md:pt-[22px] max-md:text-[10px]">
-              <img className="size-9 object-contain max-md:size-7" src="/images/aynzenixLogo2-BY5WS16M.webp" alt="" width="48" height="48" loading="lazy" />
-              <div>Aynzenix<span className="mt-[5px] block text-[9px] text-(--brand-muted-dark) max-md:text-[7px]">Built around your next move.</span></div>
+            <svg className="text-(--brand-violet)" width="52" height="52" viewBox="0 0 52 52" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8 44V32h10v12M21 44V22h10v22M34 44V10h10v34M4 44h44" /></svg>
+            <div className="mt-auto pt-8">
+              <h3 className={point}>Room to grow</h3>
+              <p className={`${pointText} text-(--brand-muted-dark)`}>Explore FX, equities, crypto and beyond.</p>
             </div>
           </article>
 
@@ -46,7 +46,7 @@ export default function CourseSection() {
               <strong className="mt-1 text-[22px] font-medium tracking-[-.7px] text-(--brand-white)">$34,852</strong>
               <svg className="absolute top-[23px] right-[13px] text-[#ede4ff] max-md:hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">{arrow}</svg>
             </div>
-            <p className="mt-[15px] text-[6px] tracking-[.8px] text-(--brand-muted)">A CONNECTED VIEW</p>
+            <p className="mt-[15px] text-[6px] tracking-[.8px] text-(--brand-muted)">SAMPLE SPLIT</p>
             <ul className="mt-[13px] flex list-none flex-col gap-[11px] p-0 max-md:gap-[15px]">
               {assets.map(asset => (
                 <li key={asset.name} className="flex items-center gap-[7px] text-[8px] text-(--brand-ink) max-md:text-[7px]">
@@ -57,11 +57,11 @@ export default function CourseSection() {
           </article>
         </div>
 
-        <figure data-reveal="deep" className="relative min-w-0 overflow-hidden rounded-2xl bg-[#343c35] after:pointer-events-none after:absolute after:inset-0 after:content-[''] after:[background:linear-gradient(transparent_55%,#0b0c14c9)] max-md:row-[1] max-md:min-h-[380px]">
+        <figure data-reveal="deep" className="relative min-w-0 overflow-hidden rounded-2xl bg-[#343c35] after:pointer-events-none after:absolute after:inset-0 after:content-[''] after:[background:linear-gradient(transparent_55%,#0b0c14c9)] max-md:row-[2] max-md:min-h-[380px]">
           <img data-pan className="absolute inset-0 h-full w-full object-cover object-[54%_center] max-md:object-center" src="/images/project-team.jpg" alt="A team sharing ideas and reviewing work together around a laptop." width="1200" height="720" loading="lazy" decoding="async" />
-          <figcaption className="absolute right-6 bottom-[26px] left-6 z-1 flex items-center gap-[13px] text-[11px] leading-[1.7] text-[#dce3d9]">
-            <span className="grid h-[47px] w-[47px] place-items-center rounded-[50%] bg-(--brand-surface) text-(--brand-text)" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">{arrow}</svg></span>
-            <span>Better perspectives.<br /><strong className="font-medium text-[#fff]">Built together.</strong></span>
+          <figcaption className="absolute right-6 bottom-[26px] left-6 z-1 flex items-center gap-[13px] text-[#dce3d9]">
+            <span className="grid h-[47px] w-[47px] shrink-0 place-items-center rounded-[50%] bg-(--brand-surface) text-(--brand-text)" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">{arrow}</svg></span>
+            <div><h3 className={`${point} text-white`}>Parts that cooperate</h3><p className={pointText}>Charts, insight and learning stay linked.</p></div>
           </figcaption>
         </figure>
 
@@ -81,14 +81,13 @@ export default function CourseSection() {
           <article data-reveal="right" data-tilt className="relative flex flex-col justify-between gap-[35px] rounded-[15px] p-[29px] text-(--brand-ink) [background:linear-gradient(135deg,#ede4ff,#e6dcf7)] max-lg:p-[21px] max-md:min-h-[275px] max-md:gap-6 max-md:px-[17px] max-md:py-[22px] max-[23.1875rem]:min-h-[255px] max-[23.1875rem]:p-[26px]">
             <svg className="h-[54px] w-[45px] text-(--brand-primary) max-md:h-[43px] max-md:w-[35px]" width="57" height="70" viewBox="0 0 57 70" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="12" height="30" rx="6" /><rect x="0" y="34" width="12" height="31" rx="6" /><rect x="22" y="17" width="12" height="30" rx="6" /><rect x="43" y="0" width="12" height="30" rx="6" /><rect x="43" y="34" width="12" height="31" rx="6" /></svg>
             <div>
-              <strong className="text-[clamp(27px,2.7vw,40px)] leading-[1.08] font-medium tracking-[-1.3px] max-lg:text-[29px] max-md:text-[26px] max-md:tracking-[-.9px] max-[23.1875rem]:text-[35px]">One<br />connected world.</strong>
-              <h3 className="mt-[17px] text-[12px] leading-normal font-medium max-md:mt-[15px] max-md:text-[10px]">Your markets. Your perspective.</h3>
-              <p className="mt-[9px] text-[11px] leading-[1.65] text-(--brand-purple-ink) max-md:text-[9px] max-[23.1875rem]:text-[11px]">Tools, insights, and learning.<br />Brought together by Aynzenix.</p>
+              <h3 className={point}>For newcomers</h3>
+              <p className={`${pointText} text-(--brand-purple-ink)`}>Ask us about all in one brokerage software for new brokers.</p>
             </div>
           </article>
         </div>
       </div>
-      <p className="mx-auto mt-[18px] text-right text-[8px] text-(--brand-muted-dark) max-md:max-w-[520px] max-md:text-[7px]">Portfolio figures and charts are illustrative demo data.</p>
+      <p className="mx-auto mt-[18px] text-right text-[13px] text-(--brand-muted-dark)">Portfolio figures and charts are illustrative demo data.</p>
     </section>
   );
 }

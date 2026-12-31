@@ -1,4 +1,4 @@
-import SiteFrame from '../../components/site-frame';
+import LegalPage from '../../components/legal/page';
 
 export const metadata = { title: 'Privacy Policy | Aynzenix' };
 
@@ -42,43 +42,6 @@ const sections = [
   ] },
 ];
 
-const shell = 'mx-auto grid max-w-[1320px] grid-cols-[minmax(230px,.42fr)_minmax(0,1fr)] gap-x-[clamp(32px,6vw,110px)] max-lg:grid-cols-1';
-const edge = 'px-[clamp(20px,5vw,88px)]';
-
 export default function PrivacyPolicyPage() {
-  return (
-    <SiteFrame route="/privacy-policy">
-      <main className="bg-(--brand-paper) text-(--brand-ink)">
-        <header className={`${edge} bg-(--brand-background) pt-[clamp(40px,8svh,84px)] pb-[clamp(48px,9svh,92px)] text-(--brand-text)`}>
-          <div className={`${shell} gap-y-7`}>
-            <h1 className="text-[clamp(42px,5vw,80px)] leading-[1] font-bold tracking-[-.045em] text-white">Privacy Policy</h1>
-            <div className="grid max-w-[68ch] gap-4 text-[17px] leading-[1.65] text-[#d3cee0]">
-              {intro.map((line, i) => <p key={line} className={i ? '' : 'text-[clamp(18px,1.45vw,22px)] leading-[1.55] text-white'}>{line}</p>)}
-            </div>
-          </div>
-        </header>
-        <div className={`${edge} pt-[clamp(40px,7svh,76px)] pb-[clamp(64px,10svh,120px)]`}>
-          <div className={shell}>
-            <nav className="sticky top-[134px] self-start max-lg:hidden" aria-label="Sections of this policy">
-              <ul className="grid gap-1 border-l border-[#2a1a4024]">
-                {sections.map(({ id, title }) => <li key={id}><a href={`#${id}`} className="-ml-px block border-l-2 border-transparent py-2 pl-5 text-[16px] leading-[1.35] text-[#55495f] transition-colors duration-200 hover:border-(--brand-primary) hover:text-(--brand-ink) focus-visible:outline-2 focus-visible:outline-(--brand-primary) motion-reduce:transition-none">{title}</a></li>)}
-              </ul>
-            </nav>
-            <div className="grid gap-[clamp(36px,6svh,58px)]">
-              {sections.map(({ id, title, blocks }) => (
-                <section key={id} id={id} className="scroll-mt-[134px]" aria-labelledby={`${id}-title`}>
-                  <h2 id={`${id}-title`} className="text-[clamp(26px,2.3vw,36px)] leading-[1.12] font-bold tracking-[-.035em]">{title}</h2>
-                  <div className="mt-4 grid max-w-[68ch] gap-4 text-[17px] leading-[1.7] text-[#463b52]">
-                    {blocks.map(block => Array.isArray(block)
-                      ? <ul key={block[0]} className="grid list-disc gap-2 pl-6 marker:text-(--brand-primary)">{block.map(line => <li key={line} className="pl-1">{line}</li>)}</ul>
-                      : <p key={block}>{block}</p>)}
-                  </div>
-                </section>
-              ))}
-            </div>
-          </div>
-        </div>
-      </main>
-    </SiteFrame>
-  );
+  return <LegalPage route="/privacy-policy" title="Privacy Policy" intro={intro} sections={sections} />;
 }

@@ -4,12 +4,10 @@ import { useEffect, useRef, useState } from 'react';
 import { Account, Alert, Phone, Terminal } from './broker-workspace';
 
 const features = [
-  { key: 'overview', title: 'Aynzenix Platform', text: 'Markets, charts, orders and accounts, working together in one place.' },
-  { key: 'design', title: 'Intuitive Design', text: 'Separate panels for markets, chart and orders, so everything has its own place.' },
-  { key: 'accounts', title: 'Flexible Accounts', text: 'Keep separate accounts for separate plans, and see them side by side.' },
-  { key: 'chart', title: 'Chart Trading', text: 'See your target and your stop on the chart while you plan the order.' },
-  { key: 'alerts', title: 'Smart Alerts', text: 'Choose a price that matters and hear about it when the market gets there.' },
-  { key: 'mobile', title: 'Mobile Access', text: 'The same markets, prices and orders on your phone, wherever you go.' },
+  { key: 'overview', title: 'Trading software for brokers', text: 'Give traders clear charts, quick order entry and access from desktop or mobile. Choose from platforms including AynX Trader, MT5, cTrader and nTrader.' },
+  { key: 'chart', title: 'Multi asset trading technology', text: 'Offer forex, stocks, crypto, commodities and indices as your setup and liquidity allow, so clients have fewer reasons to look elsewhere.' },
+  { key: 'accounts', title: 'Fintech solutions for brokers', text: 'AynX Core for brokerage management, AynX Copy for copy trading, PAMM and MAM for managed accounts, and AynX Connect for integrations.' },
+  { key: 'alerts', title: 'An AI trading companion platform', text: 'Help users make sense of market movement with added context in plain language. It supports their thinking; it does not give financial advice or promise results.' },
 ];
 
 /**
@@ -18,16 +16,16 @@ const features = [
  */
 const away = { left: [-62, 20, .7, -14, 0, 1], right: [64, 0, .8, 10, 0, 1], down: [0, 80, .8, 0, 0, 1] };
 const wide = {
-  terminal: { overview: [0, 0, .95, 0, 1, 2], design: [0, 0, .86, 0, 1, 2], accounts: [0, 0, .84, 0, .2, 1], chart: [0, 0, 1, 0, 1, 2], alerts: [0, 3, .95, 0, 1, 2], mobile: [0, 0, .84, 0, .2, 1] },
-  phone: { overview: [38, 4, .92, 5, 1, 4], mobile: [0, 0, 1.04, 0, 1, 5] },
+  terminal: { overview: [0, 0, .95, 0, 1, 2], accounts: [0, 0, .84, 0, .2, 1], chart: [0, 0, 1, 0, 1, 2], alerts: [0, 3, .95, 0, 1, 2] },
+  phone: { overview: [38, 4, .92, 5, 1, 4] },
   main: { overview: [-37, 25, .88, -7, 1, 5], accounts: [-25, 4, 1.3, -5, 1, 5] },
   euro: { overview: [-39, 9, .88, -13, 1, 4], accounts: [0, -4, 1.3, 0, 1, 6] },
   strategy: { overview: [-40, -7, .88, -18, 1, 3], accounts: [25, 4, 1.3, 5, 1, 5] },
   alert: { alerts: [0, 31, 1.2, 0, 1, 6] },
 };
 const narrow = {
-  terminal: { overview: [0, 0, 1, 0, 1, 2], design: [0, 0, .84, 0, 1, 2], accounts: [0, 0, .9, 0, .2, 1], chart: [0, 0, 1, 0, 1, 2], alerts: [0, 4, .96, 0, 1, 2], mobile: [0, 0, .9, 0, .2, 1] },
-  phone: { mobile: [0, 0, 1, 0, 1, 5] },
+  terminal: { overview: [0, 0, 1, 0, 1, 2], accounts: [0, 0, .9, 0, .2, 1], chart: [0, 0, 1, 0, 1, 2], alerts: [0, 4, .96, 0, 1, 2] },
+  phone: {},
   main: { overview: [-14, 36, .86, -5, 1, 5], accounts: [-4, 27, 1.1, -3, 1, 6] },
   euro: { accounts: [4, 0, 1.1, 2, 1, 5] },
   strategy: { accounts: [-4, -27, 1.1, -3, 1, 4] },
@@ -49,14 +47,14 @@ function Piece({ name, view, className, children }) {
 
 /**
  * On large screens (`pin:` in input.css) the section stays in place and scrolling moves through the
- * six features; elsewhere the buttons change them. navigation.js looks for
+ * four features; elsewhere the buttons change them. navigation.js looks for
  * `.broker-section.is-scroll-driven .broker-scroll-track`.
  */
 export default function Broker() {
   const track = useRef(null);
   const [active, setActive] = useState(0);
   const [pinned, setPinned] = useState(false);
-  const { key: view, text, title } = features[active];
+  const { key: view, title } = features[active];
 
   useEffect(() => {
     const media = window.matchMedia('(min-width: 1024px) and (min-height: 640px)');
@@ -92,19 +90,22 @@ export default function Broker() {
 
   return (
     <section id="broker-platform" aria-labelledby="broker-heading" className={`broker-section relative z-2 bg-[#f4f0fd] text-(--brand-ink) ${pinned ? 'is-scroll-driven' : ''}`}>
-      <div ref={track} className="broker-scroll-track relative pin:h-[340svh]">
+      <div ref={track} className="broker-scroll-track relative pin:h-[260svh]">
         <div className="flex flex-col items-center overflow-hidden px-5 py-14 [background:radial-gradient(ellipse_46%_52%_at_34%_66%,#a67ff29e,transparent),radial-gradient(ellipse_40%_48%_at_70%_62%,#6fdcd999,transparent)] pin:sticky pin:top-0 pin:h-svh pin:pt-[clamp(20px,4.2svh,44px)] pin:pb-[clamp(14px,2.4svh,26px)]">
-          <h2 id="broker-heading" className="text-center text-[clamp(36px,3.9vw,72px)] leading-[1.04] font-[700] tracking-[-.04em] text-balance">Designed for Brokers. <br className="lg:hidden" />Built for Traders.</h2>
-          <div className="mt-[clamp(16px,2.6svh,28px)] flex max-w-full gap-1 rounded-[18px] bg-white p-1.5 max-lg:grid max-lg:w-full max-lg:max-w-[620px] max-lg:grid-cols-2 md:max-lg:grid-cols-3" role="group" aria-label="Platform features">
+          <h2 id="broker-heading" className="text-center text-[clamp(34px,min(3.6vw,6.4svh),66px)] leading-[1.04] font-[700] tracking-[-.04em] text-balance">What you can build with us</h2>
+          <p className="mt-[clamp(8px,1.4svh,16px)] max-w-[760px] text-center text-[clamp(16px,1.15vw,20px)] leading-[1.5] text-balance text-[#4d4661]">Whether you are launching a new brokerage or scaling an established one, Aynzenix Technology Limited gives you the building blocks to move faster.</p>
+          <div className="mt-[clamp(16px,2.6svh,28px)] flex max-w-full gap-1 rounded-[18px] bg-white p-1.5 max-lg:grid max-lg:w-full max-lg:max-w-[620px] max-lg:grid-cols-1 md:max-lg:grid-cols-2" role="group" aria-label="Platform features">
             {features.map((feature, index) => (
               <button key={feature.key} type="button" aria-pressed={active === index} onClick={() => show(index)} className={`min-h-11 cursor-pointer rounded-[13px] px-[clamp(10px,1.3vw,24px)] text-[clamp(15px,1.05vw,18px)] font-semibold whitespace-nowrap [transition:background_.3s,color_.3s] ${active === index ? 'bg-(--brand-primary) text-white' : 'text-[#4d4661] hover:bg-[#ece4fc]'}`}>{feature.title}</button>
             ))}
           </div>
-          <p aria-live="polite" className="mt-[clamp(10px,1.8svh,18px)] flex min-h-[1.5em] items-start justify-center text-center text-[clamp(17px,1.15vw,20px)] leading-[1.5] text-balance text-[#4d4661] max-lg:min-h-[3em] max-lg:max-w-[460px]">{text}</p>
+          <div aria-live="polite" className="mt-[clamp(10px,1.8svh,18px)] grid max-w-[900px] text-center text-[clamp(16px,1.15vw,20px)] leading-[1.5] text-balance text-[#4d4661]">
+            {features.map((feature, index) => <p key={feature.key} className={`col-start-1 row-start-1 [transition:opacity_.3s] motion-reduce:[transition:none] ${active === index ? '' : 'invisible opacity-0'}`}>{feature.text}</p>)}
+          </div>
 
           <div data-view={view} role="img" aria-label={`${title}: an example trading workspace.`} className="group/stage relative mt-[clamp(10px,2svh,24px)] h-[540px] w-full max-w-[1760px] [container-type:size] pin:h-auto pin:min-h-0 pin:flex-1">
-            <Piece name="terminal" view={view} className="h-[96cqh] w-[96cqw] max-w-[720px] [perspective:1500px] lg:w-[66cqw] lg:max-w-[1200px]">
-              <div className="h-full [transform-style:preserve-3d] [transition:transform_.85s_cubic-bezier(.2,.8,.2,1)] group-data-[view=design]/stage:[transform:rotateX(16deg)_rotateY(-20deg)_rotateZ(3deg)] motion-reduce:[transition:none]"><Terminal /></div>
+            <Piece name="terminal" view={view} className="h-[96cqh] w-[96cqw] max-w-[720px] lg:w-[66cqw] lg:max-w-[1200px]">
+              <Terminal />
             </Piece>
             <Piece name="strategy" view={view} className="w-[clamp(200px,17cqw,290px)]"><Account name="Strategy" currency="USD" balance="5,000.00" className="bg-[#2c1c5c] text-white" /></Piece>
             <Piece name="euro" view={view} className="w-[clamp(200px,17cqw,290px)]"><Account name="Euro" currency="EUR" balance="10,000.00" className="bg-[#7fe0dc] text-[#0b2f33]" /></Piece>

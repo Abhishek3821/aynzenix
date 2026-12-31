@@ -42,8 +42,7 @@ export default function EditorialSection() {
   return (
     <section id="perspectives" aria-labelledby="editorial-heading" className="relative z-2 overflow-hidden bg-(--brand-paper) px-[clamp(20px,2.7vw,52px)] pt-[46px] pb-[42px] text-(--brand-ink) max-md:px-[18px] max-md:pt-[37px] max-md:pb-8">
       <div data-reveal="rise" className="mx-auto mb-[29px] max-w-[1200px] text-center max-md:mb-6">
-        <p className="text-[8px] font-medium tracking-[1.8px] text-(--brand-muted) max-md:text-[6px] max-md:tracking-[1.2px]">INDIVIDUAL PERSPECTIVES. SHARED POSSIBILITIES.</p>
-        <h2 id="editorial-heading" className="mt-3.5 text-[clamp(30px,3.7vw,58px)] leading-[1.12] font-semibold tracking-[-2px] text-balance max-md:text-[32px] max-md:tracking-[-1.2px]">A world of <span className="text-(--brand-purple-ink)">bold perspectives.</span></h2>
+        <h2 id="editorial-heading" className="text-[clamp(30px,3.7vw,58px)] leading-[1.12] font-semibold tracking-[-2px] text-balance max-md:text-[32px] max-md:tracking-[-1.2px]">Fintech Solutions for Brokers <span className="text-(--brand-purple-ink)">Planning Ahead</span></h2>
       </div>
       <div className="mx-auto grid h-[clamp(460px,61svh,700px)] w-full max-w-[1800px] grid-cols-5 gap-[clamp(14px,1.65vw,27px)] max-lg:h-[480px] max-lg:gap-3.5 max-md:h-auto max-md:max-w-[650px] max-md:grid-cols-3 max-md:grid-rows-[330px_240px] max-md:gap-[13px]">
         {columns.map(column => (

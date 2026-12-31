@@ -29,7 +29,7 @@ export function Fan({ id, tone, h, items }) {
     <Section id={id} tone={tone}>
       <div className={`${inner} items-center gap-[clamp(18px,4svh,44px)]`}>
         <h2 id={id} className={`${head} text-center`}>{h}</h2>
-        <ul className="flex w-full max-w-[1240px] flex-1 justify-center pb-[5svh] max-lg:flex-col max-lg:gap-3 max-lg:pb-0 lg:-space-x-[2vw]">{items.map(([title, line, img], i) => <li key={title} className={`${turn[i]} ${ink} ${accents[i]} flex min-h-[200px] flex-1 flex-col overflow-hidden rounded-[clamp(20px,2.2vw,36px)] border-4 border-(--pl) shadow-[0_24px_60px_#00000059] max-lg:flex-row`}><div className="relative flex-[1.5] max-lg:flex-1"><Pic src={img} /></div><Item of={[title, line]} className="flex-1 p-[clamp(16px,1.9vw,32px)]" /></li>)}</ul>
+        <ul className="flex w-full max-w-[1240px] flex-1 justify-center pb-[5svh] max-lg:flex-col max-lg:gap-3 max-lg:pb-0 lg:-space-x-[2vw]">{items.map(([title, line, img], i) => <li key={title} className={`${turn[i]} ${ink} ${accents[i]} flex min-h-[200px] flex-1 flex-col overflow-hidden rounded-[clamp(20px,2.2vw,36px)] border-4 border-(--pl) shadow-[0_24px_60px_#00000059] max-lg:flex-row`}><div className="relative flex-[1.5] max-lg:flex-1"><Pic src={img} /></div><Item of={[title, line]} className={`flex-1 p-[clamp(16px,1.9vw,32px)] ${i === 2 ? 'lg:pl-[clamp(40px,4.4vw,72px)]' : ''}`} /></li>)}</ul>
       </div>
     </Section>
   );
@@ -82,7 +82,7 @@ export function Labels({ id, tone, h, lead: text, words }) {
     <Section id={id} tone={tone}>
       <div className={`${inner} justify-between gap-8`}>
         <h2 id={id} className={huge}>{h}</h2>
-        <ul className="flex flex-1 flex-wrap content-center justify-around gap-x-6 gap-y-[clamp(14px,3svh,36px)]">{words.map((word, i) => <li key={word} className={`${lay[i]} ${accents[i % 4]} ${ink} ${face} relative py-[.35em] pr-[.7em] pl-[1.3em] text-[clamp(30px,min(5.4vw,10svh),96px)] leading-none [clip-path:polygon(.5em_0,100%_0,100%_100%,.5em_100%,0_50%)] before:absolute before:top-1/2 before:left-[.55em] before:size-[.24em] before:-translate-y-1/2 before:rounded-full before:bg-(--pd)`}>{word}?</li>)}</ul>
+        <ul className="flex flex-1 flex-wrap content-center items-start justify-around gap-x-6 gap-y-[clamp(14px,3svh,36px)]">{words.map((word, i) => <li key={word} className={`${lay[i]} ${accents[i % 4]} ${ink} ${face} relative py-[.35em] pr-[.7em] pl-[1.3em] text-[max(26px,calc(clamp(30px,min(5.4vw,10svh),96px)*var(--fit,1)))] leading-none [clip-path:polygon(.5em_0,100%_0,100%_100%,.5em_100%,0_50%)] before:absolute before:top-1/2 before:left-[.55em] before:size-[.24em] before:-translate-y-1/2 before:rounded-full before:bg-(--pd)`}>{word}</li>)}</ul>
         <p className={`${lead} max-w-[44ch]`}>{text}</p>
       </div>
     </Section>
@@ -95,7 +95,7 @@ export function Owners({ id, tone, h, lead: text, people, jobs }) {
     <Section id={id} tone={tone}>
       <div className={`${inner} grid grid-cols-[.7fr_1.4fr] items-center gap-[clamp(20px,4vw,72px)] max-lg:grid-cols-1`}>
         <div><h2 id={id} className={head}>{h}</h2><p className={`${lead} mt-4`}>{text}</p></div>
-        <table className="w-full table-fixed border-collapse text-left text-[clamp(13px,1.2vw,19px)]"><thead><tr><th scope="col" className="w-[38%]"><span className="sr-only">Job</span></th>{people.map(person => <th key={person} scope="col" className="px-1 pb-4 text-center align-bottom font-semibold">{person}</th>)}</tr></thead><tbody>{jobs.map(([job, owner], r) => <tr key={job} className="border-t border-current/20"><th scope="row" className="py-[clamp(14px,3svh,32px)] pr-3 font-semibold">{job}</th>{people.map((person, i) => <td key={person} className="px-1 text-center">{owner === i ? <><span className="sr-only">Owner</span><span className={`mx-auto block h-[clamp(26px,3vw,46px)] w-[78%] rounded-full ${accents[r % 4]}`} aria-hidden="true" /></> : <span className="sr-only">No</span>}</td>)}</tr>)}</tbody></table>
+        <table className="w-full table-fixed border-collapse text-left text-[clamp(13px,1.2vw,19px)]"><thead><tr><th scope="col" className="w-[34%] pb-4 align-bottom font-semibold">Task</th>{people.map(person => <th key={person} scope="col" className="px-1 pb-4 text-center align-bottom font-semibold">{person}</th>)}</tr></thead><tbody>{jobs.map(([job, owner], r) => <tr key={job} className="border-t border-current/20"><th scope="row" className="py-[clamp(14px,3svh,32px)] pr-3 font-semibold">{job}</th>{people.map((person, i) => <td key={person} className="px-1 text-center">{owner === i ? <span className={`mx-auto grid h-[clamp(28px,3vw,46px)] w-[78%] place-items-center rounded-full font-semibold ${ink} ${accents[r % 4]}`}>Lead</span> : <span className="opacity-70">No</span>}</td>)}</tr>)}</tbody></table>
       </div>
     </Section>
   );

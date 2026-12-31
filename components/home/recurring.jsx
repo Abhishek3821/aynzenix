@@ -17,18 +17,18 @@ const coin = (x, y, fill = '#7543d6') => <circle key={`${x}-${y}`} cx={x} cy={y}
 
 const notes = [
   {
-    title: 'You choose the amount',
-    text: 'Start with a figure that fits your budget. It stays the same for every purchase in the plan.',
+    title: 'Set your sum',
+    text: 'Pick a comfortable figure that repeats each time.',
     art: <svg {...drawing}>{[46, 38, 30, 22, 14].map((y, i) => <g key={y}><ellipse cx="30" cy={y} rx="24" ry="8" fill={i === 4 ? '#3acac8' : '#7543d6'} stroke="#ece4fc" strokeWidth="2" /></g>)}</svg>,
   },
   {
-    title: 'The schedule does the remembering',
-    text: 'Purchases follow the dates you set, so there is no need to pick a moment each time.',
+    title: 'Let dates lead',
+    text: 'The calendar triggers each buy, so you need not choose the moment.',
     art: <svg {...drawing}><path d="M8 28h116" stroke="#7543d6" strokeWidth="2" />{[12, 39, 66, 93].map(x => coin(x, 28))}{coin(120, 28, '#3acac8')}</svg>,
   },
   {
-    title: 'Your purchases are spread out',
-    text: 'Some land when prices are higher, some when they are lower, instead of all on one day.',
+    title: 'Spread the entry',
+    text: 'Prices will differ from one purchase to the next.',
     art: <svg {...drawing}><path d="M14 32C20 24 24 14 38 14s16 30 28 30 18-28 30-28 14 13 24 13" stroke="#7543d6" strokeWidth="2" />{[[14, 32], [38, 15], [66, 44], [96, 17]].map(([x, y]) => coin(x, y))}{coin(120, 29, '#3acac8')}</svg>,
   },
 ];
@@ -87,14 +87,14 @@ export default function Recurring() {
         </div>
 
         <div className="flex min-w-0 flex-col justify-center max-lg:order-1">
-          <h2 id="recurring-heading" className="text-[clamp(40px,5vw,84px)] leading-[1] font-[750] tracking-[-.035em] text-(--brand-ink)">SET IT, AND<br />FORGET IT</h2>
-          <p className="mt-6 max-w-[540px] text-[clamp(16px,1.25vw,20px)] leading-[1.6] text-pretty text-[#5b5470]">Make recurring investing part of your routine. Pick an amount and a schedule, and watch how small purchases add up over 24 weeks.</p>
+          <h2 id="recurring-heading" className="text-balance text-[clamp(40px,5vw,84px)] leading-[1] font-[750] tracking-[-.035em] text-(--brand-ink)">Small steps, on repeat</h2>
+          <p className="mt-6 max-w-[540px] text-[clamp(16px,1.25vw,20px)] leading-[1.6] text-pretty text-[#5b5470]">Turn regular buying into a habit. Choose a sum and a rhythm, then see 24 weeks of purchases stack up.</p>
           <div className="mt-8 grid max-w-[540px] gap-6">
             <Choice legend="Amount each time" name="recurring-amount" value={amount} onChange={setAmount} options={amounts.map(id => ({ id, label: money(id) }))} />
             <Choice legend="How often" name="recurring-schedule" value={scheduleId} onChange={setScheduleId} options={schedules} />
           </div>
-          <output className="mt-8 block max-w-[540px] text-balance text-[clamp(20px,1.7vw,28px)] leading-[1.3] font-semibold tracking-[-.015em] text-(--brand-ink)">After 24 weeks you have made {purchases} purchases and put in {total}.</output>
-          <p className="mt-3 max-w-[540px] text-[14px] leading-[1.55] text-[#5b5470]">Example only. This is the money you put in, not a return. Investments can go down as well as up.</p>
+          <output className="mt-8 block max-w-[540px] text-balance text-[clamp(20px,1.7vw,28px)] leading-[1.3] font-semibold tracking-[-.015em] text-(--brand-ink)">Across 24 weeks, {purchases} buys add up to {total} paid in.</output>
+          <p className="mt-3 max-w-[540px] text-[14px] leading-[1.55] text-[#5b5470]">Illustration only. The total shows your contributions, not profit. Asset values may fall or rise.</p>
         </div>
       </div>
 

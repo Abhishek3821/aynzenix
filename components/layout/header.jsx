@@ -4,8 +4,8 @@ const { groups } = siteMap;
 
 const introductions = {
   turnkey: [['Your vision.', 'Ready to launch.'], 'Explore technology solutions for your next brokerage or exchange.'],
-  products: [['One ecosystem.', 'More possibilities.'], 'Discover the building blocks of a connected trading business.'],
-  platforms: [['Your markets.', 'Your workspace.'], 'Find a trading platform that fits your business and your traders.'],
+  products: [['A Unified Suite,', 'Wider Potential'], 'Meet the components behind an integrated dealing operation.', 'Speak with us'],
+  platforms: [['Choose Where', 'Business Happens'], 'Select terminals suited to your company and clientele.', 'Get in touch'],
   services: [['Expertise for', 'your next move.'], 'Explore platform support, integrations, and technology services.'],
   company: [['The people.', 'The possibilities.'], 'Get to know Aynzenix, our ideas, and the ways we can grow together.'],
 };
@@ -31,7 +31,7 @@ const chevron = "after:size-1.5 after:border-r after:border-b after:border-curre
 const summaryBase = `${chevron} inline-flex cursor-pointer list-none items-center gap-2 rounded-[15px] px-[19px] py-[17px] text-[12px] font-semibold select-none transition-colors hover:bg-[#cfddf21c] hover:text-white group-open:bg-[#cfddf21c] group-open:text-white lg:max-xl:px-[13px] lg:max-xl:text-[11px] [&::-webkit-details-marker]:hidden`;
 
 function MegaMenu({ group, current }) {
-  const [title, text] = introductions[group.slug];
+  const [title, text, action = 'Let’s talk'] = introductions[group.slug];
   const hasCurrent = group.items.some(item => current === `/${group.slug}/${item.slug}`);
 
   return (
@@ -43,7 +43,7 @@ function MegaMenu({ group, current }) {
             <span className="text-[8px] font-medium tracking-[1.8px] text-(--brand-violet)">EXPLORE {group.label}</span>
             <h2 className="mt-[21px] text-[29px] leading-[1.12] font-medium tracking-[-1.2px] text-[#f2eef8]">{title[0]}<br />{title[1]}</h2>
             <p className="mt-[15px] max-w-[210px] text-[12px] leading-[1.7] text-(--brand-muted-dark)">{text}</p>
-            <a className="mt-7 inline-flex items-center gap-[38px] text-[11px] text-(--brand-violet)" href="/contact">Let&apos;s talk</a>
+            <a className="mt-7 inline-flex items-center gap-[38px] text-[11px] text-(--brand-violet)" href="/contact">{action}</a>
           </div>
           <div className="grid grid-cols-[repeat(2,minmax(0,1fr))] content-start gap-x-3 gap-y-[7px] pb-[21px] lg:max-xl:gap-1.5">
             {group.items.map(item => {
