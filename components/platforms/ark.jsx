@@ -115,10 +115,10 @@ export function Steps() {
     <Screen id="ark-steps" tone="dark" className="bg-[#0d1033]!">
       <div className={`${inner} ${gap} grid grid-cols-12 grid-rows-3 max-lg:flex`}>
         <h2 id="ark-steps" className={`${sans} ${light} col-span-6 self-center max-lg:pb-2`}>How the Ark Trader Platform is Built, Step By Step</h2>
-        <div className={`${slab} col-span-6 bg-[#f3962b] text-[#2b1700]`}><h3 className={name}>Expansion comes last</h3><p className={text}>New markets and partners join a base that already works.</p></div>
-        <div className={`${slab} col-span-7 col-start-4 bg-[#3a3ab8]`}><h3 className={name}>Daily operations next</h3><p className={text}>Support, payments and reports are rehearsed before launch.</p></div>
-        <div className={`${slab} col-span-7 bg-[#2f64f0]`}><h3 className={name}>Foundations come first</h3><p className={text}>Accounts, permissions and terms are tested with your team.</p></div>
-        <p className="col-span-5 flex items-center rounded-[22px] bg-[#fff9e6] p-[clamp(16px,2vw,34px)] font-[Georgia,serif] text-[clamp(18px,1.8vw,30px)] leading-[1.3] text-[#0d1033]">An enterprise grade trading platform for brokerages is a promise to still be working tomorrow.</p>
+        <div className={`${slab} col-span-6 bg-[#f3962b] text-[#2b1700] max-lg:order-last`}><h3 className={name}>Expansion comes last</h3><p className={text}>New markets and partners join a base that already works.</p></div>
+        <div className={`${slab} col-span-7 col-start-4 bg-[#3a3ab8] max-lg:order-2`}><h3 className={name}>Daily operations next</h3><p className={text}>Support, payments and reports are rehearsed before launch.</p></div>
+        <div className={`${slab} col-span-7 bg-[#2f64f0] max-lg:order-1`}><h3 className={name}>Foundations come first</h3><p className={text}>Accounts, permissions and terms are tested with your team.</p></div>
+        <p className="col-span-5 flex items-center rounded-[22px] bg-[#fff9e6] p-[clamp(16px,2vw,34px)] font-[Georgia,serif] text-[clamp(18px,1.8vw,30px)] leading-[1.3] text-[#0d1033] max-lg:order-last">An enterprise grade trading platform for brokerages is a promise to still be working tomorrow.</p>
       </div>
     </Screen>
   );

@@ -86,13 +86,10 @@ export function Month({ id, tone, h, lead: text, jobs }) {
   return (
     <Section id={id} tone={tone}>
       <div className={`${inner} grid grid-cols-[1fr_1.6fr] gap-[clamp(20px,4vw,72px)] max-lg:grid-cols-1`}>
-        <div className="flex flex-col justify-between gap-6"><h2 id={id} className={huge}>{h}</h2><div><p className={lead}>{text}</p><p className="mt-5 font-semibold">Activities:</p><ul className="mt-3 grid gap-2.5">{jobs.map(([job], i) => <li key={job} className="flex items-center gap-3"><span className={`size-5 rounded-md ring-1 ring-current/30 ${accents[i]}`} />{job}</li>)}</ul></div></div>
-        <div className="self-center">
-        <p className="mb-3 flex gap-6 text-[15px] font-semibold"><span>Day</span><span>Task</span></p>
-          <ol className="grid grid-cols-5 gap-[clamp(4px,.6vw,10px)]" aria-label="Example month, twenty working days">
+        <div className="flex flex-col justify-between gap-6"><h2 id={id} className={huge}>{h}</h2><div><p className={lead}>{text}</p><ul className="mt-5 grid gap-2.5">{jobs.map(([job], i) => <li key={job} className="flex items-center gap-3"><span className={`size-5 rounded-md ring-1 ring-current/30 ${accents[i]}`} />{job}</li>)}</ul></div></div>
+        <ol className="grid grid-cols-5 gap-[clamp(4px,.6vw,10px)]" aria-label="Example month, twenty working days">
           {Array.from({ length: 20 }, (_, day) => { const job = jobs.findIndex(([, days]) => days.includes(day + 1)); return <li key={day} className={`flex min-h-[64px] flex-col justify-between rounded-[clamp(10px,1.1vw,18px)] p-[clamp(8px,1vw,16px)] ${job < 0 ? 'bg-(--pm-panel)' : `${accents[job]} ${ink}`}`}><span className="text-[clamp(15px,1.8vw,28px)] font-semibold">{day + 1}</span><span className="text-[13px] leading-tight max-md:sr-only">{job < 0 ? '' : jobs[job][0]}</span></li>; })}
         </ol>
-        </div>
       </div>
     </Section>
   );

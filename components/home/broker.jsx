@@ -94,13 +94,13 @@ export default function Broker() {
         <div className="flex flex-col items-center overflow-hidden px-5 py-14 [background:radial-gradient(ellipse_46%_52%_at_34%_66%,#a67ff29e,transparent),radial-gradient(ellipse_40%_48%_at_70%_62%,#6fdcd999,transparent)] pin:sticky pin:top-0 pin:h-svh pin:pt-[clamp(20px,4.2svh,44px)] pin:pb-[clamp(14px,2.4svh,26px)]">
           <h2 id="broker-heading" className="text-center text-[clamp(34px,min(3.6vw,6.4svh),66px)] leading-[1.04] font-[700] tracking-[-.04em] text-balance">What you can build with us</h2>
           <p className="mt-[clamp(8px,1.4svh,16px)] max-w-[760px] text-center text-[clamp(16px,1.15vw,20px)] leading-[1.5] text-balance text-[#4d4661]">Whether you are launching a new brokerage or scaling an established one, Aynzenix Technology Limited gives you the building blocks to move faster.</p>
-          <div className="mt-[clamp(14px,2.4svh,26px)] grid w-full max-w-[1560px] grid-cols-1 gap-2.5 md:grid-cols-2 lg:grid-cols-4" role="group" aria-label="Platform features">
+          <div className="mt-[clamp(16px,2.6svh,28px)] flex max-w-full gap-1 rounded-[18px] bg-white p-1.5 max-lg:grid max-lg:w-full max-lg:max-w-[620px] max-lg:grid-cols-1 md:max-lg:grid-cols-2" role="group" aria-label="Platform features">
             {features.map((feature, index) => (
-              <button key={feature.key} type="button" aria-pressed={active === index} onClick={() => show(index)} className={`flex cursor-pointer flex-col rounded-[18px] p-[clamp(13px,1.1vw,20px)] text-left [transition:background_.3s,color_.3s] focus-visible:[outline:3px_solid_#9a7ad8] focus-visible:[outline-offset:3px] motion-reduce:[transition:none] ${active === index ? 'bg-(--brand-primary) text-white' : 'bg-white text-[#4d4661] hover:bg-[#ece4fc]'}`}>
-                <span className="text-[clamp(16px,1.15vw,20px)] leading-[1.25] font-semibold tracking-[-.02em]">{feature.title}</span>
-                <span className="mt-1.5 text-[clamp(14px,.95vw,16px)] leading-[1.45] text-pretty">{feature.text}</span>
-              </button>
+              <button key={feature.key} type="button" aria-pressed={active === index} onClick={() => show(index)} className={`min-h-11 cursor-pointer rounded-[13px] px-[clamp(10px,1.3vw,24px)] text-[clamp(15px,1.05vw,18px)] font-semibold whitespace-nowrap [transition:background_.3s,color_.3s] ${active === index ? 'bg-(--brand-primary) text-white' : 'text-[#4d4661] hover:bg-[#ece4fc]'}`}>{feature.title}</button>
             ))}
+          </div>
+          <div aria-live="polite" className="mt-[clamp(10px,1.8svh,18px)] grid max-w-[900px] text-center text-[clamp(16px,1.15vw,20px)] leading-[1.5] text-balance text-[#4d4661]">
+            {features.map((feature, index) => <p key={feature.key} className={`col-start-1 row-start-1 [transition:opacity_.3s] motion-reduce:[transition:none] ${active === index ? '' : 'invisible opacity-0'}`}>{feature.text}</p>)}
           </div>
 
           <div data-view={view} role="img" aria-label={`${title}: an example trading workspace.`} className="group/stage relative mt-[clamp(10px,2svh,24px)] h-[540px] w-full max-w-[1760px] [container-type:size] pin:h-auto pin:min-h-0 pin:flex-1">

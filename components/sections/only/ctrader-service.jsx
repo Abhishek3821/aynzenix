@@ -60,11 +60,12 @@ export function Code({ id, tone, h, lead: text, items }) {
 
 /** Four photos. The chosen one opens wide, the others wait as slim doors. */
 export function Doors({ id, tone, h, items }) {
+  const open = ['has-checked:flex-[5]', 'has-checked:flex-[5]', 'has-checked:flex-[5]', 'has-checked:flex-[5]'];
   return (
     <Section id={id} tone={tone}>
       <div className={`${inner} gap-[clamp(16px,3.6svh,40px)]`}>
         <h2 id={id} className={huge}>{h}</h2>
-        <div role="radiogroup" aria-label="Choose a step to open it" className="flex min-h-[420px] min-w-0 flex-1 gap-2 max-md:flex-col">{items.map(([title, line, img], i) => <label key={title} className={`relative flex flex-1 cursor-pointer items-end overflow-hidden rounded-[clamp(18px,2vw,32px)] text-white transition-[flex] duration-500 has-focus-visible:outline-3 has-focus-visible:outline-offset-2 motion-reduce:transition-none has-checked:flex-[1.7]`}><input type="radio" name={id} defaultChecked={i === 0} className="sr-only" /><Pic src={img} /><span className="absolute inset-0 bg-linear-to-t from-black/85 to-black/15" /><span className="relative block w-full p-[clamp(16px,1.8vw,32px)]"><span className={`${name} block`}>{title}</span><span className={`${small} mt-2 block`}>{line}</span></span></label>)}</div>
+        <div role="radiogroup" aria-label="Choose a step to open it" className="flex min-h-[420px] min-w-0 flex-1 gap-2 max-md:flex-col">{items.map(([title, line, img], i) => <label key={title} className={`group relative flex flex-1 cursor-pointer items-end overflow-hidden rounded-[clamp(18px,2vw,32px)] text-white transition-[flex] duration-500 has-focus-visible:outline-3 has-focus-visible:outline-offset-2 motion-reduce:transition-none ${open[i]}`}><input type="radio" name={id} defaultChecked={i === 0} className="peer sr-only" /><Pic src={img} /><span className="absolute inset-0 bg-linear-to-t from-black/85 to-black/15" /><span className={`${name} absolute bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap peer-checked:hidden [writing-mode:vertical-rl] max-md:static max-md:translate-x-0 max-md:p-4 max-md:[writing-mode:horizontal-tb] relative`}>{title}</span><span className="relative hidden w-full p-[clamp(18px,2.6vw,44px)] peer-checked:block"><span className={`${huge} block`}>{title}</span><span className={`${small} mt-3 block`}>{line}</span></span></label>)}</div>
       </div>
     </Section>
   );
