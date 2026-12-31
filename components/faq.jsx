@@ -38,19 +38,41 @@ function Closing({ title, sub, text, note, actions = [], wide }) {
   );
 }
 
-export default function Faq({ id, title, items, closing, layout = 'split', tone = 'light', accent = '#7543d6', accentSoft = '#d9c4ff', background, panel = 'linear-gradient(135deg,#1f1636,#4b2b8a)', className = '' }) {
+/** The closing as a section of its own, for pages where other sections come between it and the questions. */
+export function ClosingBand({ id, tone = 'light', background, accentSoft = '#d9c4ff', panel, ...closing }) {
+  return (
+    <section id={id} className={`px-[clamp(18px,4vw,76px)] py-[clamp(44px,8svh,90px)] ${tones[tone]}`} style={{ '--faq-accent-soft': accentSoft, '--faq-panel': panel, ...(background && { '--faq-bg': background }) }}>
+      <div className="mx-auto max-w-[1700px]"><Closing {...closing} wide /></div>
+    </section>
+  );
+}
+
+/** `closingAt` puts the closing on its own row, "before" or "after" the questions; without it the closing sits beside them. */
+export default function Faq({ id, title, items, closing, closingAt, layout = 'split', tone = 'light', accent = '#7543d6', accentSoft = '#d9c4ff', background, panel = 'linear-gradient(135deg,#1f1636,#4b2b8a)', className = '' }) {
   const style = { '--faq-accent': accent, '--faq-accent-soft': accentSoft, '--faq-panel': panel, ...(background && { '--faq-bg': background }) };
   const h = <h2 id={id} className={heading}>{title}</h2>;
-  const cta = closing && <Closing {...closing} wide={layout === 'cards'} />;
+  const cta = closing && <Closing {...closing} wide={layout === 'cards' || Boolean(closingAt)} />;
   const shell = `px-[clamp(18px,4vw,76px)] pt-[clamp(90px,13svh,120px)] pb-[clamp(44px,7svh,90px)] ${tones[tone]} ${className}`;
 
   if (layout === 'cards') {
     return (
       <section className={shell} style={style} aria-labelledby={id}>
         <div className="mx-auto grid max-w-[1700px] gap-[clamp(22px,4svh,44px)]">
+          {closingAt === 'before' && cta}
           {h}
           <div className={`${items.length === 3 ? 'columns-3 max-lg:columns-1' : 'columns-2'} gap-4 max-md:columns-1`}>{items.map(([question, answer]) => <article key={question} className="mb-4 break-inside-avoid rounded-[22px] border border-(--faq-line) bg-(--faq-card) p-[clamp(18px,1.8vw,32px)]"><h3 className="text-[clamp(18px,1.4vw,24px)] leading-[1.25] font-semibold tracking-[-.025em]">{question}</h3><p className={`${copy} mt-3 text-(--faq-soft)`}>{answer}</p></article>)}</div>
-          {cta}
+          {closingAt !== 'before' && cta}
+        </div>
+      </section>
+    );
+  }
+  if (closingAt) {
+    return (
+      <section className={shell} style={style} aria-labelledby={id}>
+        <div className="mx-auto grid max-w-[1700px] gap-[clamp(40px,8svh,84px)]">
+          {closingAt === 'before' && cta}
+          <div className="grid grid-cols-[.8fr_1.2fr] items-start gap-[clamp(28px,5vw,96px)] max-lg:grid-cols-1">{h}<Accordion items={items} name={id} /></div>
+          {closingAt === 'after' && cta}
         </div>
       </section>
     );

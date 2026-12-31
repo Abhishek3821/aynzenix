@@ -1,4 +1,4 @@
-import Faq from '../faq';
+import Faq, { ClosingBand } from '../faq';
 import * as answers from '../faq-content';
 import * as Guide from './only/docs';
 import * as Pair from './only/partnership';
@@ -43,8 +43,9 @@ export const marketService = {
     [Market.Funnel, { h: 'How a Request Becomes an Improvement', lead: 'Our trading platform migration service and routine change requests follow one disciplined path.', items: [['Share it', 'Describe a fault, goal or suggestion.'], ['Diagnose it', 'We trace the root before proposing a remedy.'], ['Test it', 'Trials happen safely, apart from real accounts.'], ['Sign off', 'Release waits for your approval.']] }],
     [Market.Notebook, { h: 'Trading Platform Onboarding for Brokers', lead: 'Strong software needs confident people. We coach each department using familiar, everyday language.', img: 'sticky-notes', alt: 'A team arranging coloured notes on a wall', items: [['Helpdesk agents', 'Frequent queries with concise responses.'], ['Sales executives', 'Highlights worth demonstrating early.'], ['Supervisors', 'A weekly inspection checklist.']] }],
     [Market.Month, { fit: .74, h: 'A Sample Maintenance Calendar', lead: 'This illustrative month shows one possible rhythm. Your actual schedule is agreed upon together.', jobs: [['Verify quotes', [1, 6, 11, 16]], ['Audit symbols', [3, 13]], ['Minor repairs', [8, 9, 18]], ['Review call', [5, 20]]] }],
+    [Faq, { title: 'Frequently Asked Questions', items: answers.marketService, layout: 'rail', background: '#f3f7ef', accent: '#17664f' }],
     [Letter, { h: 'Broker, What Would You Fix First?', lead: 'Tell us your top three priorities for your workspace. We will say frankly which can be handled quickly.', actions: [['/contact', 'Send your list']], img: 'coffee-desk' }],
-    [Faq, { title: 'Frequently Asked Questions', items: answers.marketService, closing: { title: 'Ready for Your Next Launch?', text: 'Whether it is a brokerage, an exchange or a single missing component, outline your plan, and we will help map the technology.', actions: [['/contact', 'Contact Us']] }, background: '#0f2a26', accent: '#b7f06a', accentSoft: '#d7f7ae', panel: 'linear-gradient(140deg,#2c6f5f,#143f38)' }],
+    [ClosingBand, { title: 'Ready for Your Next Launch?', text: 'Whether it is a brokerage, an exchange or a single missing component, outline your plan, and we will help map the technology.', actions: [['/contact', 'Contact Us']], background: '#f3f7ef', accentSoft: '#d7f7ae', panel: 'linear-gradient(140deg,#2c6f5f,#143f38)' }],
   ],
 };
 
@@ -60,8 +61,9 @@ export const mt5Service = {
     [Mt5.Switches, { fit: .66, h: 'MT5 Technical Support With Rules For Every Change', lead: 'Real money runs on this system, so nothing is altered casually.', items: [['Record it', 'The purpose, method and rollback are noted.'], ['Trial it', 'A demo copy mirrors your configuration.'], ['Approve it', 'Your chosen decision-maker signs off.'], ['Schedule it', 'Work stays clear of heavy trading.']] }],
     [Mt5.DayBar, { fit: .74, h: 'A Day Inside Our MT5 Administration Service', lead: 'A sample schedule showing when adjustments fit best.', bands: [['Still', 'Patches and inspections', 4], ['Tokyo and Sydney', 'Quotes begin flowing', 5], ['London', 'Volume builds', 6], ['London meets New York', 'Configuration stays untouched', 4], ['Evening', 'Statements and housekeeping', 5]] }],
     [Mt5.Inline, { fit: .72, h: 'What outsourced MT5 server management gives you', img: 'towers-up', items: [['Calmer weeks', 'Updates arrive as planned.'], ['Quicker answers', 'History is already documented.'], ['Restful nights', 'Another team shares the watch.']] }],
+    [Faq, { title: 'Frequently Asked Questions', items: answers.mt5Service, layout: 'rail', background: '#0b1730', accent: '#8fc1ff' }],
     [Mt5.Tilt, { h: 'Put Your MT5 Question To Us', lead: 'Starting fresh, repairing an old configuration or planning a move? Describe your position today.', actions: [['/contact', 'Ask your question'], ['/platforms/mt5', 'About MT5']], img: 'grey-towers' }],
-    [Faq, { title: 'Frequently Asked Questions', items: answers.mt5Service, closing: { title: 'Ready for Your Next Launch?', text: 'Whether it is a brokerage, an exchange or a single missing component, outline your plan, and we will help map the technology.', actions: [['/contact', 'Contact Us']] }, layout: 'rail', background: '#eef3fc', accent: '#1f5fb8', accentSoft: '#bcd9ff', panel: 'linear-gradient(140deg,#1f4f94,#0b1730)' }],
+    [ClosingBand, { title: 'Ready for Your Next Launch?', text: 'Whether it is a brokerage, an exchange or a single missing component, outline your plan, and we will help map the technology.', actions: [['/contact', 'Contact Us']], background: '#0b1730', accentSoft: '#bcd9ff', panel: 'linear-gradient(140deg,#1f4f94,#0b1730)' }],
   ],
 };
 
@@ -79,7 +81,7 @@ export const ctraderService = {
     [Ct.BeforeAfter, { h: 'Your Opening Thirty Days', labels: ['Typical situation', 'Intended outcome'], rows: [['Overcrowded instrument menu', 'Focused, sensible market selection'], ['Configuration lives in someone’s head', 'Written records for both sides'], ['Rushed live edits', 'Demo trials before release'], ['Scattered vendor emails', 'A single accountable contact']] }],
     [Ct.Bubbles, { h: 'Questions Brokers Raise With Us', items: [['May our users run personal robots?', 'You decide. We draft the policy and communicate it clearly.'], ['Could the apps display our company identity?', 'Yes, cTrader offers white-label branding. We produce assets and verify every view.'], ['Our platform is running already. Can you still help?', 'Certainly. Plenty of engagements involve improving existing deployments, or planning an MT5 to cTrader migration.']] }],
     [Ct.Wedge, { fit: .58, h: ['Begin With', 'One Priority'], lead: 'Share your clients’ biggest request, such as cTrader CRM integration or deeper pricing, and we’ll start there.', actions: [['/contact', 'Start the conversation'], ['/platforms/ctrader', 'About cTrader']], img: 'wing' }],
-    [Faq, { title: 'Frequently Asked Questions', items: answers.ctraderService, closing: { title: 'Describe Your Next Project', text: 'New venture, expansion or a single gap: outline it, and we’ll map suitable technology, from cTrader liquidity integration for brokers to a clear estimate of cTrader setup cost for brokers.', actions: [['/contact', 'Contact Us']] }, layout: 'cards', background: '#fdf1f3', accent: '#b3304c', accentSoft: '#ffc9d3', panel: 'linear-gradient(120deg,#1f0f18,#8a2a45)' }],
+    [Faq, { title: 'Frequently Asked Questions', items: answers.ctraderService, closingAt: 'before', closing: { title: 'Describe Your Next Project', text: 'New venture, expansion or a single gap: outline it, and we’ll map suitable technology, from cTrader liquidity integration for brokers to a clear estimate of cTrader setup cost for brokers.', actions: [['/contact', 'Contact Us']] }, layout: 'cards', background: '#fdf1f3', accent: '#b3304c', accentSoft: '#ffc9d3', panel: 'linear-gradient(120deg,#1f0f18,#8a2a45)' }],
   ],
 };
 
@@ -97,7 +99,7 @@ export const oneZero = {
     [Zero.Owners, { h: 'Clear duties, no overlap', lead: 'A sample division. Yours is agreed in writing before we start.', people: ['Broker', 'Aynzenix', 'Liquidity partner'], jobs: [['Select partners', 0], ['Build configuration', 1], ['Supply rates', 2], ['Sign off logic', 0], ['Review after go-live', 1]] }],
     [Zero.Ripples, { h: 'Begin narrow, then expand', items: [['A single instrument', 'Send one pair through and observe it for several sessions.'], ['A chosen segment', 'Include those accounts that deal in it most.'], ['The whole book', 'Scale up once statistics match your expectations.']] }],
     [Zero.Sunset, { fit: .84, h: 'Review your order flow with us', lead: 'Tell us about your platform, current partners and biggest headache. That gives our first conversation a solid start.', actions: [['/contact', 'Describe your setup'], ['/turnkey/liquidity-provider', 'Liquidity solutions']], img: 'shoreline' }],
-    [Faq, { title: 'Frequently Asked Questions', items: answers.oneZero, closing: { title: 'Share the project you have in mind', text: 'A new brokerage, an exchange or a single gap to fill. Outline it, and we will map the technology together.', actions: [['/contact', 'Contact Us']] }, layout: 'rail', background: '#14142b', accent: '#b9a8ff', accentSoft: '#dcd3ff', panel: 'linear-gradient(140deg,#4b3fa3,#262350)' }],
+    [Faq, { title: 'Frequently Asked Questions', items: answers.oneZero, closingAt: 'before', closing: { title: 'Share the project you have in mind', text: 'A new brokerage, an exchange or a single gap to fill. Outline it, and we will map the technology together.', actions: [['/contact', 'Contact Us']] }, layout: 'rail', background: '#14142b', accent: '#b9a8ff', accentSoft: '#dcd3ff', panel: 'linear-gradient(140deg,#4b3fa3,#262350)' }],
   ],
 };
 
@@ -113,8 +115,9 @@ export const primeXm = {
     [Xm.Rack, { h: 'PrimeXM Support Services for Every Team.', lead: 'Our PrimeXM XCore monitoring and maintenance keeps daily responsibilities visible.', imgs: ['pair-work', 'code-red', 'laptop-group'], items: [['Dealers', 'Current exposure and execution at a glance.'], ['Engineers', 'Change history plus rollback guidance.'], ['Leadership', 'Brief, jargon-free progress reports.']] }],
     [Xm.Warnings, { fit: .8, h: 'Is Your Configuration Asking for Help?', lead: 'Recognise a couple of these? Request a review before small issues grow.', items: [['Knowledge sits with one employee', 'Their absence stalls decisions.'], ['Forgotten settings linger', 'Their purpose remains a mystery.'], ['Notifications become noise', 'Urgent ones get missed.'], ['Edits skip rehearsal', 'Clients discover mistakes first.']] }],
     [Xm.Weeks, { fit: .86, h: 'A sample six‑week roadmap.', lead: 'Timelines vary with provider numbers, platforms and approvals. PrimeXM XCore cost also depends on scope.', bars: [['Discovery and mapping', 1, 2], ['Provider onboarding', 2, 2], ['Routing configuration', 3, 2], ['Execution testing', 4, 2], ['Phased release', 5, 2]] }],
+    [Faq, { title: 'Frequently Asked Questions', items: answers.primeXm, layout: 'rail', background: '#f5f6ec', accent: '#56702a' }],
     [Xm.Postcard, { h: 'Bring us your XCore puzzle.', lead: 'Share your present arrangement and biggest frustration. We will recommend a practical starting point for improving it.', actions: [['/contact', 'Describe your setup']], img: 'circuit' }],
-    [Faq, { title: 'Frequently Asked Questions', items: answers.primeXm, closing: { title: 'Share the project you have in mind', text: 'A new brokerage, an exchange or a single gap to fill. Outline it, and we will map the technology together.', actions: [['/contact', 'Contact Us']] }, background: '#161a12', accent: '#d4ec5c', accentSoft: '#e9f7a8', panel: 'linear-gradient(140deg,#56702a,#2a3818)' }],
+    [ClosingBand, { title: 'Share the project you have in mind', text: 'A new brokerage, an exchange or a single gap to fill. Outline it, and we will map the technology together.', actions: [['/contact', 'Contact Us']], background: '#f5f6ec', accentSoft: '#e9f7a8', panel: 'linear-gradient(140deg,#56702a,#2a3818)' }],
   ],
 };
 

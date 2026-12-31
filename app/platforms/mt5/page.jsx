@@ -16,7 +16,7 @@ export default function Page() {
       <Safety />
       <Extra />
       <Closing />
-      <Faq id="mt5-faq" title="Frequently Asked Questions" items={mt5} closing={{ title: 'Describe The Brokerage You’re Picturing', text: 'We’ll outline your MT5 white label cost and an MT5 platform with CRM and liquidity to match.', actions: [['/contact', 'Contact Us']] }} tone="dark" layout="rail" accent="#d8ff70" accentSoft="#d8ff70" background="#0a1622" panel="linear-gradient(140deg,#6a22d8,#33107f)" />
+      <Faq id="mt5-faq" title="Frequently Asked Questions" items={mt5} closingAt="before" closing={{ title: 'Describe The Brokerage You’re Picturing', text: 'We’ll outline your MT5 white label cost and an MT5 platform with CRM and liquidity to match.', actions: [['/contact', 'Contact Us']] }} tone="dark" layout="rail" accent="#d8ff70" accentSoft="#d8ff70" background="#0a1622" panel="linear-gradient(140deg,#6a22d8,#33107f)" />
     </PlatformPage>
   );
 }

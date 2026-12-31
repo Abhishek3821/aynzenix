@@ -28,13 +28,13 @@ export function Desk() {
       <div className={`${inner} grid grid-cols-[1.15fr_1fr] gap-[clamp(14px,2.6vw,48px)] max-lg:flex`}>
         <div className="relative min-h-0 flex-1 basis-0 overflow-hidden"><Photo name="ntrader-hero-design-studio" alt="A person working at a desk by the window, in black and white" className="object-[50%_35%]" /></div>
         <div className="flex flex-col justify-between gap-5">
+          <h2 id="ntrader-desk" className={`${poster} text-[clamp(44px,min(6.8vw,13.5svh),130px)] leading-[.94]! text-balance`}>The <span className="normal-case">n</span>Trader Trading Platform, Close at Hand</h2>
           <div>
             <p className={`${body} max-w-[52ch] lg:text-[clamp(16px,1.3vw,21px)]!`}>Small interruptions cost experienced users dearly: buried controls, shifting panels, forgotten symbols. nTrader keeps things where people expect them, so habit handles the clicks while attention remains on price.</p>
             <ul className="mt-5 flex flex-wrap gap-2 text-[clamp(13px,1vw,15px)]">
               <li className="rounded-full bg-[#22241d] px-5 py-2 text-white">Quick to pick up</li><li className="rounded-full bg-[#c3c08a] px-5 py-2">Consistent through sessions</li><li className="rounded-full border border-[#22241d] px-5 py-2">Shaped your way</li>
             </ul>
           </div>
-          <h2 id="ntrader-desk" className={`${poster} text-[clamp(44px,min(6.8vw,13.5svh),130px)] leading-[.94]! text-balance`}>The <span className="normal-case">n</span>Trader Trading Platform, Close at Hand</h2>
         </div>
       </div>
     </Screen>
@@ -78,7 +78,7 @@ export function Plan() {
           ))}
         </ol>
         <div className="relative row-span-2 min-h-0 overflow-hidden max-lg:flex-1 max-md:hidden"><Photo name="ntrader-recruitment-onboarding" alt="A golden path leading through an archway" /></div>
-        <h2 id="ntrader-plan" className={`${poster} text-[clamp(44px,min(7vw,14svh),134px)] leading-[.94]! text-balance max-lg:order-first`}><span className="normal-case">n</span>Trader White Label Software: Rollout</h2>
+        <h2 id="ntrader-plan" className={`${poster} text-[clamp(44px,min(7vw,14svh),134px)] leading-[.94]! text-balance`}><span className="normal-case">n</span>Trader White Label Software: Rollout</h2>
       </div>
     </Screen>
   );

@@ -73,6 +73,7 @@ export function DayBar({ id, tone, h, lead: text, bands }) {
       <div className={`${inner} justify-between gap-8`}>
         <div className="flex items-end justify-between gap-8 max-lg:flex-col max-lg:items-start"><h2 id={id} className={huge}>{h}</h2><p className={lead}>{text}</p></div>
         <div>
+          <p className="mb-3 flex gap-6 text-[15px] font-semibold"><span>Window</span><span>Stage</span><span>Focus</span></p>
           <ol className="flex h-[clamp(200px,42svh,420px)] gap-1 max-md:h-auto max-md:flex-col">{bands.map(([title, line, hours], i) => <li key={title} style={{ flex: hours }} className={`${accents[i % 4]} ${ink} flex min-w-0 flex-col justify-between gap-4 p-[clamp(12px,1.4vw,24px)] first:rounded-l-[28px] last:rounded-r-[28px] max-md:rounded-xl!`}><span className="text-[14px] font-semibold">{hours} hours</span><Item of={[title, line]} /></li>)}</ol>
           <p className="mt-3 flex justify-between text-[14px] tabular-nums max-md:hidden" aria-hidden="true">{['00', '06', '12', '18', '24'].map(t => <span key={t}>{t}:00</span>)}</p>
         </div>

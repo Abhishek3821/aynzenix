@@ -24,9 +24,9 @@ export default function CourseSection() {
   return (
     <section id="financial-future" aria-labelledby="course-heading" className="relative z-2 overflow-hidden px-[clamp(16px,1.5vw,28px)] pt-[65px] pb-[30px] text-(--brand-text) [background:radial-gradient(ellipse_at_15%_100%,#7543d61f,transparent_60%),linear-gradient(var(--brand-background),#181726)] max-lg:px-[18px] max-lg:pt-[50px] max-lg:pb-6 max-md:px-3.5 max-md:pt-[46px] max-md:pb-[23px] max-[23.1875rem]:px-4">
       <div data-reveal="rise" className="mx-auto max-w-[1600px] text-center">
-        <p className="mb-[22px] text-[13px] font-medium tracking-[.12em] text-(--brand-violet) max-md:mb-[19px]">HOW WE WORK AT AYNZENIX</p>
         <h2 id="course-heading" className="mx-auto max-w-[17em] text-[clamp(38px,4.6vw,78px)] leading-[1.06] font-semibold tracking-[-.045em] text-balance max-lg:text-[52px] max-md:text-[clamp(32px,7.7vw,52px)]">Brokerage technology provider <span className="text-[#d3c2ef]">for every stage</span></h2>
-        <p className="mx-auto mt-6 max-w-[630px] text-[clamp(16px,1.15vw,19px)] leading-[1.6] text-pretty text-(--brand-muted-dark) max-md:mt-[21px]">We shape end to end brokerage technology solutions and aim to be your turnkey brokerage technology partner.</p>
+        <p className="mt-6 text-[13px] font-medium tracking-[.12em] text-(--brand-violet)">HOW WE WORK AT AYNZENIX</p>
+        <p className="mx-auto mt-4 max-w-[630px] text-[clamp(16px,1.15vw,19px)] leading-[1.6] text-pretty text-(--brand-muted-dark)">We shape end to end brokerage technology solutions and aim to be your turnkey brokerage technology partner.</p>
       </div>
 
       <div className="mx-auto mt-12 grid min-h-[clamp(620px,74svh,800px)] w-full grid-cols-[minmax(0,.95fr)_minmax(0,1.2fr)_minmax(0,.95fr)] items-stretch gap-[clamp(14px,1.4vw,24px)] max-lg:mt-[43px] max-lg:min-h-[570px] max-lg:gap-[15px] max-md:mt-[35px] max-md:min-h-0 max-md:grid-cols-[1fr] max-md:gap-[15px]">

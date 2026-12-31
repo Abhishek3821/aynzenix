@@ -20,10 +20,9 @@ export default function Companion() {
   return (
     <section id="ai-companion" aria-labelledby="companion-heading" className="relative z-2 bg-(--brand-background) px-[clamp(18px,2.5vw,48px)] py-[clamp(28px,4svh,48px)] max-md:px-[18px] max-md:pt-7 max-md:pb-[52px] max-[23.1875rem]:px-3.5">
       <div className="relative mx-auto grid h-[clamp(600px,78svh,760px)] w-full grid-cols-[1fr_1.1fr_1.1fr_1fr] grid-rows-[1fr_1.15fr_1.4fr_.8fr] gap-[clamp(12px,1.2vw,20px)] max-md:h-auto max-md:grid-cols-2 max-md:grid-rows-[280px_auto_150px_150px_200px_210px_76px] max-md:gap-3 max-[23.1875rem]:gap-2.5">
-        <article data-reveal="left" data-tilt className={`${card} ${plain} ${padding} col-[1] row-[1/3] flex flex-col items-start max-md:row-[3/5]`}>
-          <svg className="mb-5 shrink-0 [filter:drop-shadow(0_0_9px_#b6a0ff30)] max-lg:mb-[15px] max-lg:size-[29px]" width="37" height="37" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M9 14c0-7 8-10 15-7 6 3 6 11 1 14-3 2-6 1-8 5l-3 7" stroke="#b7a1f9" strokeWidth="6" strokeLinecap="round" /><circle className="fill-(--brand-cyan)" cx="8" cy="19" r="4" /></svg>
-          <p className="mt-auto text-[clamp(14px,1.2vw,20px)] leading-[1.4] font-medium tracking-[-.01em] text-pretty">Help users make sense of market movement with added context in plain language. It supports their thinking; it does not give financial advice or promise results.</p>
-        </article>
+        <div data-reveal="left" data-tilt className={`${card} ${plain} ${padding} col-[1] row-[1/3] grid place-items-center max-md:row-[3/5]`} aria-hidden="true">
+          <svg className="h-auto w-[clamp(70px,8vw,140px)] [filter:drop-shadow(0_0_18px_#b6a0ff40)]" width="37" height="37" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M9 14c0-7 8-10 15-7 6 3 6 11 1 14-3 2-6 1-8 5l-3 7" stroke="#b7a1f9" strokeWidth="6" strokeLinecap="round" /><circle className="fill-(--brand-cyan)" cx="8" cy="19" r="4" /></svg>
+        </div>
 
         <div data-reveal="deep" className={`${card} ${padding} col-[2/4] row-[1/3] text-center [background:radial-gradient(ellipse_at_50%_100%,#b899f54d,transparent_70%),linear-gradient(125deg,#7543d6,#5f3aab)] max-md:col-[1/3] max-md:row-[1] max-md:pt-[27px] max-[23.1875rem]:pt-7`}>
           <h2 id="companion-heading" className="mx-auto max-w-[13em] text-balance text-[clamp(28px,3.3vw,50px)] leading-[1.06] font-normal tracking-[-1.6px] text-[#faf4ff] max-lg:text-[clamp(28px,3.8vw,36px)] max-md:text-[clamp(31px,8.5vw,41px)] max-md:tracking-[-1px]">Meet our AI trading companion platform</h2>

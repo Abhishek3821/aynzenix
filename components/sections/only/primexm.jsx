@@ -15,13 +15,13 @@ export function Trackside({ id, tone, h, lead: text, items, img }) {
 
 /** One lap with four stops. */
 export function Lap({ id, tone, h, items }) {
-  const at = ['lg:top-[-4%] lg:left-[12%]', 'lg:top-[-4%] lg:right-[12%]', 'lg:right-[12%] lg:bottom-[-4%]', 'lg:bottom-[-4%] lg:left-[12%]'];
+  const at = ['lg:top-[-4%] lg:left-[12%]', 'lg:top-[-4%] lg:right-[12%]', 'lg:bottom-[-4%] lg:left-[12%]', 'lg:right-[12%] lg:bottom-[-4%]'];
   return (
     <Section id={id} tone={tone}>
       <div className={`${inner} justify-center`}>
-        <div className="relative mx-auto my-[7svh] flex w-[94%] flex-1 items-center justify-center rounded-[999px] border-[clamp(22px,3vw,52px)] border-(--c2) max-lg:my-0 max-lg:w-full max-lg:flex-col max-lg:gap-5 max-lg:rounded-[44px] max-lg:p-5">
+        <h2 id={id} className={`${huge} text-center`}>{h}</h2>
+        <div className="relative mx-auto mt-[7svh] mb-[4svh] flex w-[94%] flex-1 items-center justify-center rounded-[999px] border-[clamp(22px,3vw,52px)] border-(--c2) max-lg:mt-6 max-lg:mb-0 max-lg:w-full max-lg:flex-col max-lg:gap-5 max-lg:rounded-[44px] max-lg:p-5">
           <span className="absolute -inset-[clamp(13px,1.8vw,30px)] rounded-[inherit] border-2 border-dashed border-[#16131f]/60 max-lg:hidden" />
-          <h2 id={id} className={`${huge} text-center`}>{h}</h2>
           <ol className="contents max-lg:grid max-lg:w-full max-lg:gap-3">{items.map(([title, line], i) => <li key={title} className={`${at[i]} ${accents[[0, 2, 3, 0][i]]} ${ink} w-[min(27%,360px)] rounded-[clamp(18px,1.8vw,30px)] p-[clamp(14px,1.6vw,26px)] max-lg:w-full lg:absolute`}><h3 className={name}>{i + 1}. {title}</h3><p className={`${small} mt-1.5`}>{line}</p></li>)}</ol>
         </div>
       </div>

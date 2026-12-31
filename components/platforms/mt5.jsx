@@ -12,13 +12,13 @@ export function Hero() {
             <a className={`${primary} bg-black! hover:bg-(--brand-primary)!`} href="/contact">Discuss MT5</a>
           </div>
         </div>
-        <div className={`${tile} flex items-end`}>
+        <div className={`${tile} flex items-end max-lg:col-span-2`}>
           <Photo name="mt5-hero" alt="A laptop with floating profile cards in a rose-coloured studio" eager className="object-[50%_25%]" />
           <div className="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-[#4a1a1a] to-transparent" />
           <p className="relative text-[clamp(20px,2.4vw,42px)] leading-[1.05] font-bold tracking-[-.04em]">Recognised at first login</p>
         </div>
-        <div className={`${tile} flex items-center gap-[clamp(14px,2.4vw,44px)] bg-[#f0b4aa] text-black max-lg:order-last max-lg:col-span-2`}>
-          <div className="relative h-full min-h-[84px] w-[30%] shrink-0 overflow-hidden rounded-[18px]"><Photo name="mt5-support" alt="A white headset on a yellow background" className="object-[50%_38%]" /></div>
+        <div className={`${tile} flex items-center gap-[clamp(14px,2.4vw,44px)] bg-[#f0b4aa] text-black`}>
+          <div className="relative h-full min-h-[84px] w-[30%] shrink-0 overflow-hidden rounded-[18px] max-lg:hidden"><Photo name="mt5-support" alt="A white headset on a yellow background" className="object-[50%_38%]" /></div>
           <div><p className="text-[clamp(20px,2.3vw,40px)] leading-[1.05] font-black tracking-[-.045em]">Build and backup together</p><p className="mt-2 text-[clamp(13px,1.05vw,16px)] text-[#4b2a26]">We configure servers, bridges and plugins, then stay within reach.</p></div>
         </div>
         <div className={`${tile} flex flex-col justify-center gap-3 bg-[#d8ff70] text-black`}>
@@ -31,10 +31,10 @@ export function Hero() {
 }
 
 const path = [
-  ['Map', 'Planning to start a brokerage with MT5? Define markets, clients and licensing first.', 'lg:order-1'],
-  ['Build', 'We arrange servers, symbols, client groups and the liquidity bridge.', 'lg:order-2'],
-  ['Rehearse', 'Your staff run demo trades and reports until surprises disappear.', 'lg:order-4'],
-  ['Launch', 'Switch on live accounts and welcome traders, with us on call.', 'lg:order-3'],
+  ['Map', 'Planning to start a brokerage with MT5? Define markets, clients and licensing first.'],
+  ['Build', 'We arrange servers, symbols, client groups and the liquidity bridge.'],
+  ['Rehearse', 'Your staff run demo trades and reports until surprises disappear.'],
+  ['Launch', 'Switch on live accounts and welcome traders, with us on call.'],
 ];
 
 export function Path() {
@@ -43,10 +43,10 @@ export function Path() {
       <div className={`${inner} gap-[clamp(14px,3.5svh,48px)]`}>
         <h2 id="mt5-path" className={`${sans} max-w-[20ch]`}>Your MT5 Broker Solution, Step By Step</h2>
         <div className="relative flex flex-1 flex-col">
-          <svg className="absolute inset-0 h-full w-full max-lg:hidden" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M20 22H98V78H2" fill="none" stroke="#4a4560" strokeWidth="2" strokeDasharray="2 8" strokeLinecap="round" vectorEffect="non-scaling-stroke" /></svg>
+          <svg className="absolute inset-0 h-full w-full max-lg:hidden" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M20 22H98V50H2V78H80" fill="none" stroke="#4a4560" strokeWidth="2" strokeDasharray="2 8" strokeLinecap="round" vectorEffect="non-scaling-stroke" /></svg>
           <ol className="relative grid flex-1 grid-cols-2 gap-x-[clamp(24px,6vw,110px)] gap-y-[clamp(12px,3svh,48px)] pr-[4vw] pl-[4vw] max-lg:grid-cols-1 max-lg:p-0">
-            {path.map(([name, text, order], i) => (
-              <li key={name} className={`relative flex pt-[clamp(10px,3svh,30px)] pl-[clamp(34px,3.4vw,60px)] ${order}`}>
+            {path.map(([name, text], i) => (
+              <li key={name} className={`relative flex pt-[clamp(10px,3svh,30px)] pl-[clamp(34px,3.4vw,60px)]`}>
                 <span className="absolute top-0 left-0 grid h-[clamp(64px,7.5vw,130px)] w-[clamp(64px,7.5vw,130px)] rounded-[22px] bg-linear-to-br from-[#6a22d8] to-[#3a118f] p-[clamp(9px,1vw,18px)] text-[clamp(18px,2vw,34px)] text-white">{i + 1}</span>
                 <div className="relative flex flex-1 flex-col justify-center rounded-[26px] border border-white/80 bg-linear-to-br from-white/60 to-[#cfcde4d9] px-[clamp(16px,2.6vw,46px)] py-[clamp(12px,3svh,40px)] max-md:py-2.5 pl-[clamp(44px,5vw,90px)]! shadow-[0_18px_36px_#3a2d6622] backdrop-blur-[10px]">
                   <h3 className="text-[clamp(23px,2.7vw,46px)] tracking-[-.02em]">{name}</h3>

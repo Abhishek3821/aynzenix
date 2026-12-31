@@ -16,7 +16,7 @@ export default function Page() {
       <Time />
       <Extra />
       <Closing />
-      <Faq id="ntrader-faq" title="Frequently Asked Questions" items={ntrader} closing={{ title: 'Share your launch plans', text: 'New exchange, fresh brokerage or a single gap? Outline it, and our team will map suitable technology.', actions: [['/contact', 'Contact Us']] }} tone="dark" layout="rail" accent="#ffb31a" accentSoft="#ffb31a" background="#1a1b15" panel="linear-gradient(140deg,#5d5a2c,#34351f)" />
+      <Faq id="ntrader-faq" title="Frequently Asked Questions" items={ntrader} closingAt="before" closing={{ title: 'Share your launch plans', text: 'New exchange, fresh brokerage or a single gap? Outline it, and our team will map suitable technology.', actions: [['/contact', 'Contact Us']] }} tone="dark" layout="rail" accent="#ffb31a" accentSoft="#ffb31a" background="#1a1b15" panel="linear-gradient(140deg,#5d5a2c,#34351f)" />
     </PlatformPage>
   );
 }
